@@ -1,0 +1,566 @@
+[
+  {
+    "id": "s01",
+    "name": "Torneira Certa",
+    "category": "casa",
+    "district": "lisboa",
+    "town": "lisboa",
+    "summary": "Canalização e pequenas fugas",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 35,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s02",
+    "name": "Fio Terra",
+    "category": "casa",
+    "district": "porto",
+    "town": "porto",
+    "summary": "Instalações elétricas e quadros",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 40,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s03",
+    "name": "Parede Nova",
+    "category": "casa",
+    "district": "braga",
+    "town": "braga",
+    "summary": "Pintura interior e exterior",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 120,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s04",
+    "name": "Chão Limpo",
+    "category": "casa",
+    "district": "faro",
+    "town": "faro",
+    "summary": "Limpezas regulares e pós-obra",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 28,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s05",
+    "name": "Oficina do Lar",
+    "category": "casa",
+    "district": "coimbra",
+    "town": "coimbra",
+    "summary": "Montagem de móveis e reparações",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 25,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s06",
+    "name": "Lição Aberta",
+    "category": "aulas",
+    "district": "lisboa",
+    "town": "lisboa",
+    "summary": "Explicações de matemática e física",
+    "modes": [
+      "presencial",
+      "online"
+    ],
+    "priceFrom": 18,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s07",
+    "name": "Compasso Livre",
+    "category": "aulas",
+    "district": "porto",
+    "town": "matosinhos",
+    "summary": "Aulas de guitarra e piano",
+    "modes": [
+      "presencial",
+      "online"
+    ],
+    "priceFrom": 22,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s08",
+    "name": "Língua Solta",
+    "category": "aulas",
+    "district": "coimbra",
+    "town": "coimbra",
+    "summary": "Inglês, francês e português",
+    "modes": [
+      "online"
+    ],
+    "priceFrom": 16,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s09",
+    "name": "Caderno Azul",
+    "category": "aulas",
+    "district": "braga",
+    "town": "guimaraes",
+    "summary": "Apoio ao estudo do 1.º ao 9.º ano",
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 14,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s10",
+    "name": "Bit a Bit",
+    "category": "tecnologia",
+    "district": "lisboa",
+    "town": "sintra",
+    "summary": "Reparação de computadores",
+    "modes": [
+      "presencial",
+      "domicilio"
+    ],
+    "priceFrom": 30,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s11",
+    "name": "Rede Fina",
+    "category": "tecnologia",
+    "district": "porto",
+    "town": "gaia",
+    "summary": "Redes Wi-Fi para casa e loja",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 45,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s12",
+    "name": "Página Um",
+    "category": "tecnologia",
+    "district": "braga",
+    "town": "braga",
+    "summary": "Sites para pequenos negócios",
+    "modes": [
+      "online"
+    ],
+    "priceFrom": 250,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s13",
+    "name": "Ecrã Inteiro",
+    "category": "tecnologia",
+    "district": "faro",
+    "town": "loule",
+    "summary": "Reparação de telemóveis",
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 35,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s14",
+    "name": "Mesa Posta",
+    "category": "eventos",
+    "district": "lisboa",
+    "town": "oeiras",
+    "summary": "Catering para grupos pequenos",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 180,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s15",
+    "name": "Luz de Sala",
+    "category": "eventos",
+    "district": "porto",
+    "town": "porto",
+    "summary": "Fotografia de eventos",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 150,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s16",
+    "name": "Fita e Festa",
+    "category": "eventos",
+    "district": "coimbra",
+    "town": "figueira",
+    "summary": "Decoração e organização de festas",
+    "modes": [
+      "presencial",
+      "domicilio"
+    ],
+    "priceFrom": 90,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s17",
+    "name": "Coreto",
+    "category": "eventos",
+    "district": "faro",
+    "town": "faro",
+    "summary": "Som e música ao vivo",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 200,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s18",
+    "name": "Pata Larga",
+    "category": "animais",
+    "district": "lisboa",
+    "town": "lisboa",
+    "summary": "Passeios e visitas ao domicílio",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 12,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s19",
+    "name": "Bigodes",
+    "category": "animais",
+    "district": "porto",
+    "town": "gaia",
+    "summary": "Tosquia e banho",
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 25,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s20",
+    "name": "Casota Feliz",
+    "category": "animais",
+    "district": "braga",
+    "town": "guimaraes",
+    "summary": "Alojamento de cães e gatos",
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 20,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s21",
+    "name": "Pedal Norte",
+    "category": "mobilidade",
+    "district": "porto",
+    "town": "porto",
+    "summary": "Oficina de bicicletas",
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 15,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s22",
+    "name": "Caixa Leve",
+    "category": "mobilidade",
+    "district": "lisboa",
+    "town": "oeiras",
+    "summary": "Mudanças e pequenos transportes",
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 60,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 18
+    }
+  },
+  {
+    "id": "s23",
+    "name": "Roda Viva",
+    "category": "mobilidade",
+    "district": "coimbra",
+    "town": "coimbra",
+    "summary": "Revisões e pneus",
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 45,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s24",
+    "name": "Quilómetro Zero",
+    "category": "mobilidade",
+    "district": "faro",
+    "town": "loule",
+    "summary": "Aluguer de bicicletas",
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 12,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    }
+  }
+]

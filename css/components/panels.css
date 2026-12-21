@@ -1,0 +1,24 @@
+.painel{width:min(420px,100vw);height:100dvh;max-height:none;max-width:none;margin:0 0 0 auto;padding:0;border:0;background:var(--superficie);color:var(--tinta);overscroll-behavior:contain}
+.painel::backdrop{background:rgb(5 15 16/.55)}
+.painel-topo{display:flex;align-items:center;gap:14px;padding:16px 16px 14px 24px;border-bottom:1px solid var(--linha)}
+.painel-topo img{border-radius:var(--raio)}.painel-topo [data-fechar]{margin-left:auto}
+.painel-corpo{display:grid;gap:22px;padding:24px}
+.painel fieldset{margin:0;padding:0;border:0;min-width:0}.painel legend{padding:0;margin-bottom:9px;font-weight:650}
+.painel fieldset label{position:relative}.painel input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.painel fieldset label:has(:focus-visible){outline:3px solid var(--acao);outline-offset:2px}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.temas legend{grid-column:1/-1}
+.temas span{display:grid;gap:7px;padding:6px 6px 9px;border:2px solid var(--linha);border-radius:var(--raio);text-align:center;font-weight:600}.temas i{height:56px;border-radius:max(0px,calc(var(--raio) - 5px))}.temas :checked+span{border-color:var(--acao)}
+.segmentos{display:flex}.segmentos label{flex:1}.segmentos span{display:block;padding:11px 4px;border:1px solid var(--contorno);margin-right:-1px;text-align:center;font-size:.92rem}.segmentos :checked+span{background:var(--acao);color:var(--sobre-acao);font-weight:650}
+.cor{display:flex;align-items:center;justify-content:space-between;font-weight:650}.cor input{width:72px;height:44px;padding:3px;border:1px solid var(--contorno);border-radius:var(--raio);background:none}
+.conversa[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.mensagens{overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:20px 24px}
+.mensagem{max-width:88%;align-self:flex-start;overflow-wrap:anywhere;padding:10px 14px;border-radius:var(--raio-g);background:var(--suave-luz)}.minha{align-self:flex-end;padding:10px 14px;border-radius:var(--raio-g);background:var(--suave)}
+.mensagem a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;font-weight:650;text-underline-offset:4px}
+.ideias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 24px}.ideias button{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--contorno);border-radius:var(--raio);background:none}
+.conversa form{display:flex;gap:8px;padding:10px 24px calc(18px + var(--seguro))}.conversa input{flex:1;min-width:0;min-height:48px;padding:10px 14px;border:1px solid var(--contorno);border-radius:var(--raio);background:var(--fundo);font-size:max(16px,1rem)}
+.mostrar{position:sticky;bottom:calc(16px + var(--seguro));width:calc(100% - 48px);margin:0 24px 24px}
+@media(max-width:56.25em){
+  .painel{width:100vw;height:auto;max-height:88dvh;margin:auto 0 0;border-radius:var(--raio-g) var(--raio-g) 0 0}.painel-corpo{padding-bottom:calc(24px + var(--seguro))}
+  .painel-topo{position:sticky;top:0;z-index:1;background:var(--superficie)}.conversa{height:88dvh}
+}
+@media(prefers-reduced-motion:no-preference){.painel[open]{animation:entrar .22s ease-out}@keyframes entrar{from{opacity:0;translate:0 24px}}}

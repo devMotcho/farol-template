@@ -1,0 +1,197 @@
+{
+  "categories": [
+    {
+      "id": "casa",
+      "name": "Casa e reparações",
+      "icon": "casa",
+      "keywords": [
+        "casa",
+        "canalizador*",
+        "eletric*",
+        "pint*",
+        "obra*",
+        "limpeza*"
+      ]
+    },
+    {
+      "id": "aulas",
+      "name": "Aulas e explicações",
+      "icon": "livro",
+      "keywords": [
+        "aula*",
+        "explica*",
+        "professor*",
+        "música",
+        "línguas",
+        "curso*",
+        "guitarra",
+        "piano",
+        "inglês"
+      ]
+    },
+    {
+      "id": "tecnologia",
+      "name": "Tecnologia",
+      "icon": "ecra",
+      "keywords": [
+        "tecnologia",
+        "computador*",
+        "informática",
+        "telemóve*",
+        "site",
+        "sites"
+      ]
+    },
+    {
+      "id": "eventos",
+      "name": "Eventos",
+      "icon": "festa",
+      "keywords": [
+        "evento*",
+        "festa*",
+        "fotograf*",
+        "catering",
+        "casamento*"
+      ]
+    },
+    {
+      "id": "animais",
+      "name": "Animais",
+      "icon": "pata",
+      "keywords": [
+        "animal",
+        "animais",
+        "cão",
+        "cães",
+        "gato*",
+        "veterinári*",
+        "passear",
+        "tosquia*"
+      ]
+    },
+    {
+      "id": "mobilidade",
+      "name": "Mobilidade",
+      "icon": "roda",
+      "keywords": [
+        "mobilidade",
+        "bicicleta*",
+        "carro*",
+        "mudança*",
+        "transporte*",
+        "oficina*",
+        "pneu*"
+      ]
+    }
+  ],
+  "districts": [
+    {
+      "id": "lisboa",
+      "name": "Lisboa",
+      "towns": [
+        {
+          "id": "lisboa",
+          "name": "Lisboa",
+          "lat": 38.72,
+          "lng": -9.14
+        },
+        {
+          "id": "sintra",
+          "name": "Sintra",
+          "lat": 38.8,
+          "lng": -9.38
+        },
+        {
+          "id": "oeiras",
+          "name": "Oeiras",
+          "lat": 38.69,
+          "lng": -9.31
+        }
+      ]
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "towns": [
+        {
+          "id": "porto",
+          "name": "Porto",
+          "lat": 41.15,
+          "lng": -8.61
+        },
+        {
+          "id": "gaia",
+          "name": "Vila Nova de Gaia",
+          "lat": 41.13,
+          "lng": -8.61,
+          "alias": [
+            "Gaia"
+          ]
+        },
+        {
+          "id": "matosinhos",
+          "name": "Matosinhos",
+          "lat": 41.18,
+          "lng": -8.69
+        }
+      ]
+    },
+    {
+      "id": "braga",
+      "name": "Braga",
+      "towns": [
+        {
+          "id": "braga",
+          "name": "Braga",
+          "lat": 41.55,
+          "lng": -8.42
+        },
+        {
+          "id": "guimaraes",
+          "name": "Guimarães",
+          "lat": 41.44,
+          "lng": -8.29
+        }
+      ]
+    },
+    {
+      "id": "coimbra",
+      "name": "Coimbra",
+      "towns": [
+        {
+          "id": "coimbra",
+          "name": "Coimbra",
+          "lat": 40.21,
+          "lng": -8.43
+        },
+        {
+          "id": "figueira",
+          "name": "Figueira da Foz",
+          "lat": 40.15,
+          "lng": -8.86,
+          "alias": [
+            "Figueira"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faro",
+      "name": "Faro",
+      "towns": [
+        {
+          "id": "faro",
+          "name": "Faro",
+          "lat": 37.02,
+          "lng": -7.93
+        },
+        {
+          "id": "loule",
+          "name": "Loulé",
+          "lat": 37.14,
+          "lng": -8.02
+        }
+      ]
+    }
+  ]
+}

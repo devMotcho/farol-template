@@ -1,0 +1,23 @@
+/* Medidas e cores derivadas. As cores de cada marca vivem em themes.css. */
+:root{
+  color-scheme:light dark;
+  --letra:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --fundo:light-dark(var(--fundo-claro),var(--fundo-escuro));
+  --superficie:light-dark(#fff,color-mix(in oklab,var(--fundo-escuro),white 7%));
+  --tinta:light-dark(var(--tinta-clara),#f1f5f4);
+  --tinta-2:light-dark(color-mix(in oklab,var(--tinta-clara),white 28%),#bac6c5);
+  --linha:light-dark(color-mix(in oklab,var(--tinta-clara),white 80%),color-mix(in oklab,var(--fundo-escuro),white 22%));
+  --contorno:light-dark(color-mix(in oklab,var(--tinta-clara),white 42%),#899796);
+  --acao:light-dark(var(--marca),var(--luz));
+  --sobre-acao:light-dark(#fff,#111b1c);
+  --suave:light-dark(color-mix(in oklab,var(--marca),white 89%),color-mix(in oklab,var(--fundo-escuro),white 14%));
+  --suave-luz:light-dark(color-mix(in oklab,var(--luz),white 72%),color-mix(in oklab,var(--fundo-escuro),var(--luz) 20%));
+  --positivo:light-dark(#176337,#83d9a2);
+  --erro:light-dark(#a02222,#ffaaa2);
+  --raio:10px;--raio-g:18px;
+  --topo:68px;--abas:0px;--seguro:env(safe-area-inset-bottom,0px);
+}
+[data-mode=claro]{color-scheme:light}[data-mode=escuro]{color-scheme:dark}
+[data-radius=reto]{--raio:0px;--raio-g:0px}[data-radius=redondo]{--raio:22px;--raio-g:30px}
+[data-text=grande]{font-size:112.5%}[data-text=maior]{font-size:125%}
+@media(max-width:56.25em){:root{--topo:58px;--abas:64px}}
