@@ -67,3 +67,6 @@ test('a aparência guardada aplica-se antes da primeira pintura', () => {
     assert.ok(script.index < html.indexOf('rel="stylesheet"'), page);
   }
 });
+test('um observador usa o último registo que recebe, e não o primeiro, que pode já não ser verdade', () => {
+  for (const f of parts) assert.doesNotMatch(read(f), /Observer\(\(\[/, f);
+});

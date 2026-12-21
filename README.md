@@ -6,7 +6,7 @@ Template para diretórios de serviços em HTML, CSS e JavaScript, sem compilaç�
 
 ## Começar
 
-Precisa de Python 3 para o servidor local e de Node 20 ou superior para os testes.
+Precisa de Python 3 para o servidor local e de Node 20 ou superior para os testes. Os testes num navegador real, `npm run test:browser`, precisam do Node 22 e do Chrome.
 
 ```bash
 npm start

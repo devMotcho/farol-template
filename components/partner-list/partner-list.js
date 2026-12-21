@@ -51,8 +51,9 @@ customElements.define('partner-list', class extends HTMLElement {
       AutoScroll({ speed: 0.7, startDelay: 0, direction: i % 2 ? 'backward' : 'forward', playOnInit: false, stopOnInteraction: true, stopOnFocusIn: false }),
     ]));
     this.waiting = false;
+    // Podem chegar vários registos de uma vez: vale o último.
     // Só se move quando está à vista e ninguém está a ler ou a escolher um cartão.
-    this.watcher = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.update(); });
+    this.watcher = new IntersectionObserver((list) => { this.visible = list.at(-1).isIntersecting; this.update(); });
     this.watcher.observe(this.querySelector('.parceiros-filas'));
     const area = this.querySelector('.parceiros-filas');
     const wait = (value) => () => { this.waiting = value; this.update(); };

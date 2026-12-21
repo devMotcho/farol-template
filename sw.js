@@ -1,5 +1,5 @@
 // Aumente a versão em cada publicação, mesmo que só mude um texto: quem já visitou o site só recebe a versão completa seguinte.
-const CACHE = 'farol-v12';
+const CACHE = 'farol-v13';
 const FILES = [
   './', // index.html. Pedido assim porque alguns alojamentos redirecionam o nome completo.
   './catalogo.html',

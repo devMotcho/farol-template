@@ -52,7 +52,7 @@ customElements.define('app-footer', class extends Bar {
   // Esconde o botão flutuante quando a página já mostra a mesma ação, num elemento com data-tapa-flutuante.
   connectedCallback() {
     super.connectedCallback();
-    this.watcher = new IntersectionObserver(([e]) => this.querySelector('.flutuante')?.toggleAttribute('hidden', e.isIntersecting));
+    this.watcher = new IntersectionObserver((list) => this.querySelector('.flutuante')?.toggleAttribute('hidden', list.at(-1).isIntersecting));
     this.onPage = () => {
       this.watcher.disconnect();
       this.querySelector('.flutuante')?.removeAttribute('hidden');
