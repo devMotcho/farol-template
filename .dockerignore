@@ -1,0 +1,5 @@
+.git
+tests
+ferramentas
+*.md
+.DS_Store

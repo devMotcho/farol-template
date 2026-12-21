@@ -108,7 +108,7 @@ export const searchView = { render(root, query) {
       mapBox.addEventListener('focusin', () => { if (folha.active && folha.level === 'alta') folha.level = 'meia'; });
     }
     folha.active = on && phone.matches;
-    if (map) map.element.inset = { bottom: folha.active ? folha.height : 0 };
+    if (map) map.element.inset = { top: folha.active ? 0 : 48, bottom: folha.active ? folha.height : 0 };
     swapLabel();
   };
   const swapLabel = () => { const toList = filters.mapa && folha.level !== 'alta'; swap.innerHTML = `${icon(toList ? 'lista' : 'mapa')}<span>${toList ? 'Lista' : 'Mapa'}</span>`; };

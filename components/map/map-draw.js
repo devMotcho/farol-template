@@ -123,9 +123,12 @@ export function createPainter(canvas, host) {
       write(text.toUpperCase(), (at.x - view.x) * scale + view.width / 2, (at.y - view.y) * scale + view.height / 2);
       if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     }
+    const limitY = view.height - 32 - font.high / 2;
     for (const n of namesFor(view, avoid)) {
+      const px = Math.round((left + n.x) * ratio) / ratio, py = Math.round((top + n.y) * ratio) / ratio;
+      if (py > limitY) continue;
       ctx.font = font[n.kind]; ctx.fillStyle = colors[n.kind === 'capital' ? 'nome' : 'nome-fraco'];
-      write(n.text, Math.round((left + n.x) * ratio) / ratio, Math.round((top + n.y) * ratio) / ratio, 'terra');
+      write(n.text, px, py, 'terra');
     }
   }
   return {
