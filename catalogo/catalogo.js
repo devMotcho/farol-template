@@ -10,7 +10,7 @@ import { emptyState } from '../components/empty-state/empty-state.js';
 import { field, requiredNote, watchFields } from '../components/field/field.js';
 import { helpBanner } from '../components/help-banner/help-banner.js';
 import { hero } from '../components/hero/hero.js';
-import { brandMark, categoryScene } from '../components/illustration/illustration.js';
+import { brandMark, categoryScene, sceneSet } from '../components/illustration/illustration.js';
 import { pageBand } from '../components/page-band/page-band.js';
 import { changePage } from '../components/page-transition/page-transition.js';
 import { calm } from '../components/reveal/reveal.js';
@@ -27,7 +27,7 @@ import { openStatus } from '../js/core/hours.js';
 import { createThread } from '../js/core/reviews-session.js';
 import { startTheme } from '../js/core/theme.js';
 import { isInternal } from '../js/routes.js';
-import { categoryLinks, renderListings, startFilterForm, startSearchBox, startShell, startSupportForm, supportLink, supportMenu } from '../js/wiring.js';
+import { categoryLinks, mapPointOf, renderListings, startFilterForm, startMap, startSearchBox, startShell, startSupportForm, supportLink, supportMenu } from '../js/wiring.js';
 
 const listing = () => data.listings[0];
 const at = (hour) => new Date(2026, 11, 21, hour);
@@ -67,9 +67,12 @@ const items = [
   ['empty-state', 'Estado vazio', 'Explica porque não há nada e o que fazer a seguir.', () => emptyState({ title: 'Nada encontrado', text: 'Experimente outra zona.', action: { label: 'Limpar filtros' } }), 'emptyState({ title, text, action })'],
   ['category-card', 'Cartão de categoria', 'Entrada visual para um grupo de serviços.', () => categoryLinks(data.taxonomy.categories, () => 4), 'categoryGrid([{ id, name, href, icon, total }])'],
   ['listing-card', 'Cartão de prestador', 'O essencial para comparar e avançar.', () => '<p class="nota">Em linhas</p><div class="lista" data-lista></div><p class="nota">Em colunas, com .lista-grelha</p><div class="lista lista-grelha" data-lista></div>', '<div class="lista lista-grelha"></div>  →  renderCards(container, listings)'],
+  ['map', 'Mapa', 'Formas geográficas, pontos com preço e cartão de detalhe, sem serviços externos.', () => '<area-map class="cat-mapa" sem-aumentar></area-map>', 'map.options = { map, home, credit, card }; map.points = [{ id, lat, lng, label, name }]'],
+  ['pull-sheet', 'Folha deslizante', 'No telemóvel, põe a lista por cima do mapa e deixa ajustar a altura.', () => '<pull-sheet><p class="nota">Em ecrã estreito, o atributo ativa transforma este bloco numa folha com pega.</p></pull-sheet>', '<pull-sheet ativa><section>…</section></pull-sheet>'],
   ['rating', 'Classificação', 'Uma nota de 1 a 5: média, nota de uma pessoa e escolha.', () => `${rating({ average: 4.6, count: 18 })}${grade(3)}<form>${ratingInput({ name: 'nota', label: 'A sua nota' })}</form>`, 'rating({ average: 4.6, count: 18 })', true],
   ['reviews', 'Avaliações', 'Média, quantas há em cada nota e o que cada pessoa escreveu. Este exemplo não guarda nada.', () => '<div data-avaliacoes></div>', '<review-thread></review-thread>'],
   ['comments', 'Comentários', 'Um fio com respostas a um nível. Este exemplo não guarda nada.', () => '<div data-comentarios></div>', '<comment-thread></comment-thread>'],
+  ['gallery', 'Galeria', 'Imagens em mosaico. Toque numa para a ver em grande, ou abra todas.', () => '<image-gallery nome="Imagens de exemplo"></image-gallery>', 'gallery.images = [{ src, alt, caption, group, width, height }]'],
   ['compare', 'Comparação', 'Duas ou três opções lado a lado, com a mesma informação na mesma linha.', () => compare({ label: 'Comparação de 2 prestadores', items: [{ name: 'Torneira Certa' }, { name: 'Fio Terra' }], rows: [{ name: 'Preço', values: ['desde 35 €', 'desde 40 €'] }, { name: 'Zona', values: ['Lisboa', 'Porto'] }] }), 'compare({ label, items, rows })'],
   ['page-band', 'Faixa de página', 'Título das páginas interiores.', () => pageBand('Serviços', 'Filtre por zona e horário.'), "pageBand('Serviços', 'Filtre por zona.')"],
   ['hero', 'Abertura', 'Primeira mensagem da página inicial.', () => hero('Quem resolve, perto de si.', 'Tudo num só sítio.'), "hero(título, texto, '<search-box></search-box>')"],
@@ -108,6 +111,8 @@ try {
   const example = (tag, session) => Object.assign(document.createElement(tag), { session });
   main.querySelector('[data-avaliacoes]').append(example('review-thread', createThread({ items: data.reviews.s02?.reviews, rated: true })));
   main.querySelector('[data-comentarios]').append(example('comment-thread', createThread({ items: data.reviews.s01?.questions })));
+  Object.assign(main.querySelector('image-gallery'), { note: 'Ilustrações de exemplo.', images: sceneSet('canalizacao', 'casa', 'Canalização') });
+  startMap(main.querySelector('area-map')).then(() => { main.querySelector('area-map').points = data.listings.map(mapPointOf).filter(Boolean); }).catch(() => {});
   main.querySelector('service-carousel').items = serviceSlides(data);
   Object.assign(main.querySelector('partner-list'), { kinds: config.partnerKinds, partners: data.partners });
   main.querySelector('fact-explorer').facts = homeFacts(data);

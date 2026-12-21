@@ -42,6 +42,12 @@ export const config = {
   ],
   // Páginas legais do rodapé: { label: 'Privacidade', href: 'https://…' }
   legal: [],
+  // Mapa. home: o que se vê sem resultados. credit: menção obrigatória dos limites (CC BY 4.0). Ver docs/MAPA.md.
+  map: {
+    home: { south: 36.9, west: -9.6, north: 42.2, east: -6.1 },
+    credit: 'Fonte: DGT, CAOP 2025 (CC BY 4.0), limites simplificados',
+    endpoint: '', // Servidor seu para moradas exatas. Vazio: só concelhos e freguesias, no próprio dispositivo.
+  },
   // Avaliações e perguntas em cada ficha. Formatos e deveres legais em docs/AVALIACOES.md.
   reviews: {
     endpoint: '', // Vazio: mostra data/reviews.json e o que se escrever fica só no dispositivo.

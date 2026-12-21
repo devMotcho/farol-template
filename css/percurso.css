@@ -268,7 +268,7 @@
 }
 .ficha {
   display: grid;
-  grid-template: "voltar voltar" auto "topo lado" auto "partes lado" 1fr / minmax(0, 1fr) 360px;
+  grid-template: "voltar voltar" auto "topo acoes" auto "galeria galeria" auto "partes lado" 1fr / minmax(0, 1fr) 360px;
   gap: 0 var(--e-8);
   align-items: start;
   padding-bottom: var(--e-7);
@@ -279,16 +279,40 @@
 }
 .ficha-topo {
   grid-area: topo;
-  display: grid;
-  gap: var(--e-2);
-  padding-block: var(--e-4) var(--e-6);
+  padding-bottom: var(--e-5);
 }
 .ficha-topo h1 {
-  margin-bottom: var(--e-2);
+  margin-bottom: var(--e-3);
   font-size: var(--t-pagina);
 }
-.ficha-topo p {
-  font-size: var(--t-destaque);
+/* Zona, estado e nota numa só linha, que se parte quando não cabe. */
+.ficha-factos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-1) var(--e-5);
+}
+.ficha-acoes {
+  grid-area: acoes;
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  gap: var(--e-1);
+  padding-bottom: var(--e-4);
+  margin-right: calc(-1 * var(--e-3)); /* O texto, e não o botão, alinha com a margem. */
+}
+.ficha-acoes .botao-discreto {
+  color: var(--tinta);
+  font-size: var(--t-normal);
+}
+.ficha-acoes .botao-discreto span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ficha > image-gallery {
+  grid-area: galeria;
+  min-width: 0;
+  margin-bottom: var(--e-5);
 }
 .ficha-topo .estado::before {
   margin-inline: .3em .35em;
@@ -297,17 +321,9 @@
   grid-area: lado;
   position: sticky;
   top: calc(var(--preso-topo) + var(--e-4));
+  margin-top: var(--e-4);
   border-radius: var(--raio-g);
   background: var(--superficie);
-  overflow: hidden;
-}
-.ficha-imagem {
-  background: var(--suave);
-}
-.ficha-imagem .cena-cartao {
-  width: min(78%, 280px);
-  margin: auto;
-  padding-top: var(--e-5);
 }
 .ficha-acao {
   display: grid;
@@ -404,6 +420,8 @@
 }
 /* A média, junto da zona e do estado: leva à secção. */
 .ficha-nota button {
+  display: flex;
+  align-items: center;
   min-height: 44px;
   margin-block: calc(-1 * var(--e-2));
   padding: 0;
@@ -581,12 +599,9 @@
     --preso-fundo: calc(var(--abas) + var(--seguro) + var(--esbate) + var(--barra));
   }
   .ficha {
-    grid-template: "voltar voltar" auto "topo lado" auto "partes partes" auto / minmax(0, 1fr) minmax(112px, 30%);
+    grid-template: "voltar voltar" auto "topo acoes" auto "galeria galeria" auto "lado lado" auto "partes partes" auto / minmax(0, 1fr) auto;
     column-gap: var(--e-4);
     padding-bottom: 0;
-  }
-  .ficha-topo {
-    padding-block: 0 var(--e-5);
   }
   .ficha-topo h1 {
     overflow-wrap: break-word;
@@ -596,14 +611,19 @@
   }
   .ficha-lado {
     position: static;
-    margin-top: var(--e-1);
+    margin: 0;
+    background: none;
   }
-  .ficha-imagem .cena-cartao {
-    width: 88%;
-    padding-top: var(--e-4);
-  }
-  /* A ação está na barra, sempre à vista. */
+  /* O preço, pedir contacto e guardar estão na barra, sempre à vista. Aqui ficam só o telefone e o email, se existirem. */
   .ficha-acao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e-5);
+    padding: 0 0 var(--e-3);
+  }
+  .ficha-acao > :not(.ligacao),
+  .ficha-lado:not(:has(.ligacao)),
+  .ficha-acoes .guardar {
     display: none;
   }
   .ficha-barra {
@@ -685,11 +705,43 @@
     grid-template-columns: 84px minmax(0, 1fr);
     align-items: start;
   }
-  .ficha {
-    grid-template: "voltar" auto "topo" auto "lado" auto "partes" auto / minmax(0, 1fr);
+}
+/* Telemóvel: a galeria vem primeiro, de lado a lado, com voltar e partilhar por cima dela. */
+@media (max-width: 40em) {
+  .ficha.com-galeria {
+    grid-template: "galeria galeria" auto "topo topo" auto "lado lado" auto "partes partes" auto / minmax(0, 1fr) auto;
+    reading-flow: grid-order;
   }
-  .ficha-lado {
-    margin-bottom: var(--e-5);
+  .com-galeria > image-gallery {
+    margin: 0 calc(-1 * max(var(--margem), env(safe-area-inset-right))) var(--e-4) calc(-1 * max(var(--margem), env(safe-area-inset-left)));
+  }
+  .com-galeria .galeria > .galeria-nota {
+    padding-inline: var(--margem);
+  }
+  .com-galeria > :is(.voltar, .ficha-acoes) {
+    grid-area: galeria;
+    z-index: 1;
+    align-self: start;
+    margin: var(--e-3) calc(-1 * var(--e-2));
+    padding: 0;
+  }
+  .com-galeria > .voltar,
+  .com-galeria .ficha-acoes .botao-discreto {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--superficie);
+  }
+  /* O nome fica para leitores de ecrã. */
+  .com-galeria > .voltar span,
+  .com-galeria .ficha-acoes span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 @media (max-width: 30em) {
@@ -717,5 +769,226 @@
   }
   .mostrar {
     margin-block: var(--e-2) calc(var(--e-2) + var(--seguro));
+  }
+}
+
+/* Pesquisar com mapa. Em ecrã largo, a lista fica à esquerda e o mapa, preso, à direita. */
+.trocar-vista {
+  display: none;
+}
+.pesquisa-mapa {
+  position: relative;
+  min-width: 0;
+}
+.pesquisa-mapa area-map {
+  height: 100%;
+}
+.ver-mapa {
+  flex: none;
+  margin-left: auto;
+}
+.mapa-acoes {
+  position: absolute;
+  z-index: 2;
+  top: var(--e-3);
+  left: var(--e-3);
+  right: calc(44px + 2 * var(--e-3));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  pointer-events: none;
+}
+.mapa-acoes > * {
+  pointer-events: auto;
+}
+.mapa-procurar {
+  border-radius: 24px;
+  box-shadow: 0 3px 12px rgb(8 28 31/.25);
+}
+.mapa-seguir {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  padding: 0 var(--e-4) 0 var(--e-3);
+  border-radius: 22px;
+  background: light-dark(var(--superficie), color-mix(in oklab, var(--fundo-escuro), white 19%));
+  box-shadow: 0 1px 2px rgb(8 28 31/.18), 0 3px 10px rgb(8 28 31/.14);
+  font-size: var(--t-pequeno);
+}
+.mapa-seguir input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--acao);
+}
+.mapa-espera {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  border-radius: var(--raio-g);
+  background: var(--suave);
+  text-align: center;
+}
+.mapa-espera[hidden] {
+  display: none;
+}
+listing-card.apontado h3 a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+listing-card.apontado .servico-imagem {
+  outline: 3px solid var(--escolha);
+}
+.ficha-mapa {
+  height: 16rem;
+  margin-block: var(--e-3) var(--e-2);
+}
+.procura.com-mapa .cena-faixa {
+  display: none;
+}
+.procura.com-mapa .procura-texto {
+  max-width: none;
+  padding-block: var(--e-3);
+}
+.procura.com-mapa .procura-campo {
+  min-height: 48px;
+  margin-top: 0;
+}
+.procura.com-mapa .procura-campo input {
+  min-height: 40px;
+}
+.com-mapa .abrir-filtros {
+  display: inline-flex;
+  flex: none;
+}
+@media (min-width: 56.26em) {
+  /* A página toda alarga, com o cabeçalho, para os lados ficarem alinhados. */
+  :root:has(.procura.com-mapa) {
+    --largura: 1720px;
+  }
+  .com-mapa .pesquisa-barra {
+    grid-area: 2/1/auto/-1;
+    margin-top: var(--e-1);
+  }
+  .procura.com-mapa .procura-texto {
+    display: grid;
+    grid-template-columns: auto minmax(0, 40rem);
+    align-items: center;
+    gap: var(--e-6);
+  }
+  .procura.com-mapa h1 {
+    font-size: var(--t-seccao);
+  }
+  .com-mapa.pesquisa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+    gap: var(--e-6);
+    padding-top: var(--e-4);
+  }
+  .com-mapa .filtros-lado,
+  .so-mapa > pull-sheet {
+    display: none;
+  }
+  .com-mapa.so-mapa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .com-mapa > .pesquisa-mapa {
+    height: calc(100dvh - var(--preso-topo) - 2 * var(--e-4));
+    min-height: 20rem;
+  }
+}
+@media (min-width: 56.26em) and (min-height: 25.01em) {
+  :root:has(.procura.com-mapa) {
+    --preso-topo: calc(var(--topo) + env(safe-area-inset-top, 0px) + 72px);
+  }
+  .procura.com-mapa {
+    position: sticky;
+    z-index: 11;
+    top: calc(var(--topo) + env(safe-area-inset-top, 0px));
+  }
+  .com-mapa > .pesquisa-mapa {
+    position: sticky;
+    z-index: 11; /* Acima do esbatido do fundo da página: a fonte dos limites tem de se ler. */
+    top: calc(var(--preso-topo) + var(--e-4));
+  }
+}
+/* Telemóvel: o mapa enche o ecrã e a lista sobe por cima dele. */
+@media (max-width: 56.25em) {
+  .procura.com-mapa h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .com-mapa.pesquisa {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+  .com-mapa > .pesquisa-mapa {
+    position: sticky;
+    z-index: 1;
+    top: var(--preso-topo);
+    order: -1;
+    flex: none;
+    height: calc(100dvh - var(--preso-topo) - var(--abas) - var(--seguro) - 72px);
+  }
+  .com-mapa area-map,
+  .com-mapa .mapa-espera {
+    border-radius: 0;
+  }
+  .com-mapa [data-mapa=aumentar],
+  .mapa-seguir {
+    display: none;
+  }
+  .com-mapa .resultados {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 var(--margem) var(--e-7);
+    reading-flow: flex-visual;
+  }
+  /* A folha começa por dizer quantos são. */
+  .com-mapa .pesquisa-topo {
+    order: -1;
+    margin: 0 0 var(--e-2);
+  }
+  .ver-mapa {
+    display: none;
+  }
+  .trocar-vista {
+    position: fixed;
+    z-index: 12;
+    bottom: calc(var(--abas) + var(--seguro) + var(--e-3));
+    left: 50%;
+    translate: -50% 0;
+    display: inline-flex;
+    border-radius: 24px;
+    background: var(--escolha);
+    color: var(--sobre-escolha);
+    box-shadow: 0 3px 14px rgb(8 28 31/.3);
+  }
+}
+@media (max-width: 56.25em) and (min-height: 25.01em) {
+  /* O foco e os avisos param acima do botão flutuante de vista. */
+  :root:has(.trocar-vista) {
+    --preso-fundo: calc(var(--abas) + var(--seguro) + var(--e-3) + 44px + var(--e-3));
+  }
+}
+@media (max-height: 25em) {
+  .trocar-vista {
+    display: none;
+  }
+  .ver-mapa {
+    display: inline-flex;
   }
 }

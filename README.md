@@ -25,8 +25,8 @@ npm test
 
 | Área | Funções |
 |---|---|
-| Pesquisa | Filtros, ordenação, proximidade e endereço partilhável |
-| Prestadores | Cartões, página própria, horário, avaliações, perguntas e guardados |
+| Pesquisa | Filtros, ordenação, proximidade, mapa e endereço partilhável |
+| Prestadores | Cartões, página própria com galeria, horário, avaliações, perguntas e guardados |
 | Aparência | Três temas, claro e escuro, cor da marca, cantos e texto |
 | Mobile | Barra inferior, painéis e instalação a partir do navegador |
 | Página inicial | Carrossel, factos, parceiros, app e redes sociais |
@@ -56,6 +56,8 @@ npm test
 - [Chat do assistente](docs/CHAT.md): regras da conversa e como ligar um servidor
 - [Formulários](docs/FORMULARIOS.md): regras e tipos de campo
 - [Avaliações e comentários](docs/AVALIACOES.md): regras, dados, servidor e deveres legais
+- [Galeria](docs/GALERIA.md): imagens de cada prestador, medidas e direitos
+- [Mapa e localização](docs/MAPA.md): mapa próprio, limites oficiais, coordenadas e geocoding
 - [Categorias](docs/CATEGORIAS.md): como organizar e ilustrar o que o negócio oferece
 - [Migrar um projeto](docs/MIGRAR.md): trazer outro projeto para este formato, por fases
 - [Arquitetura](docs/ARQUITETURA.md): como o projeto está organizado

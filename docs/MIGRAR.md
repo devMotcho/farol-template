@@ -26,6 +26,8 @@ Antes de escrever código, liste no projeto antigo:
 | Perguntas frequentes | [Perguntas](../components/accordion/README.md) |
 | Janelas, menus laterais e popups | [Painel](../components/panel/README.md) |
 | Lista de resultados | [Cartão de prestador](../components/listing-card/README.md) e [filtros](../components/filter-form/README.md) |
+| Mapa de resultados ou localização | [Mapa](../components/map/README.md) e [folha deslizante](../components/pull-sheet/README.md), com [MAPA.md](MAPA.md) |
+| Galeria ou álbum de fotografias | [Galeria](../components/gallery/README.md), com [GALERIA.md](GALERIA.md) |
 | Testemunhos e avaliações | [Avaliações](../components/reviews/README.md) |
 | Comentários ou perguntas de clientes | [Comentários](../components/comments/README.md) |
 | Formulário de contacto | [Pedido de apoio](../components/support-form/README.md) |
@@ -53,6 +55,8 @@ Por esta ordem. Os componentes não mudam.
 | 11 | Textos das páginas | `js/views/` |
 | 12 | Assistente: saudação e sugestões; palavras que reconhece; resposta de exemplo | `assistant`, em `js/config.js`; `js/core/assistant-engine.js`; `js/core/chat-example.js` |
 | 13 | Avaliações: retire as de exemplo, diga se as confirma e ligue o servidor | `data/reviews.json` e `reviews`, em `js/config.js`, com [AVALIACOES.md](AVALIACOES.md) |
+| 14 | Imagens de cada prestador, com direitos para as usar | `images`, em `data/listings.json`, com [GALERIA.md](GALERIA.md) |
+| 15 | Limites geográficos, coordenadas e geocoding opcional | `data/mapa/`, `config.map` em `js/config.js` e `lat`/`lng` em `data/listings.json`, com [MAPA.md](MAPA.md) |
 
 Mude o `id` e o prefixo da cópia offline antes de publicar. Depois, quem já usa o site perde os guardados e as preferências.
 

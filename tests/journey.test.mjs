@@ -41,7 +41,7 @@ test('a pesquisa proposta dá exatamente os aproximados mostrados', () => {
 test('a causa de não haver resultados é a que se pode resolver', () => {
   const night = near('q=canalizador&aberto=1', at(21, '23:00'));
   assert.deepEqual(kinds(night), ['aberto']);
-  assert.deepEqual(names(night).sort(), ['Cano Direito', 'Torneira Certa']);
+  assert.deepEqual(names(night).sort(), ['Cano Direito', 'Cano da Serra', 'Torneira Certa', 'Água Vai']);
   assert.deepEqual(kinds(near('q=canalizador em Braga')), ['zona']);
   assert.deepEqual(kinds(near('cat=animais&distrito=faro')), ['zona']);
   assert.deepEqual(kinds(near('cat=casa&distrito=lisboa&concelho=sintra')), ['concelho']);

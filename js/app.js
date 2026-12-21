@@ -26,6 +26,7 @@ const ask = lastWins();
 const pages = trackHistory({ order: ORDER, home: to.home() });
 const address = () => readRoute(location.hash);
 let asked = null; // Último destino pedido, mesmo que ainda não esteja à vista.
+let drawn = null; // A página à vista: { name, id }.
 let started = false; // Já há uma página à vista.
 let chosen = {}; // Última escolha na sidebar.
 
@@ -35,6 +36,7 @@ async function render(move) {
   const { name, id, query } = address();
   const page = PAGES.find((p) => p.name === name) ?? LOST_PAGE, view = views[name] ?? lostView;
   asked = name;
+  drawn = null;
   const draw = (fill) => {
     if (!isLast()) return;
     document.querySelectorAll('dialog[open]').forEach((d) => d.close());
@@ -45,6 +47,7 @@ async function render(move) {
     document.dispatchEvent(new CustomEvent('rota', { detail: tab }));
     scrollTo({ top: move.top, behavior: 'instant' });
     pages.drawn();
+    drawn = { name, id };
     if (move !== pages.start) main.focus({ preventScroll: true });
     started = true;
   };
@@ -103,6 +106,9 @@ startReveal(main);
 addEventListener('popstate', (e) => {
   const move = pages.visit({ from: asked, to: address().name, menu: chosen.hash === location.hash && performance.now() < chosen.until });
   chosen = {};
+  // A mesma página, vista de mais perto, como uma imagem aberta: não se redesenha.
+  const { name, id, query } = address();
+  if (drawn?.name === name && drawn.id === id && views[name]?.follow?.(main, query)) { pages.drawn(); return; }
   // Alguns navegadores já animam o gesto de voltar; nesse caso não se anima duas vezes.
   render(e.hasUAVisualTransition ? { ...move, kind: '' } : move);
 });

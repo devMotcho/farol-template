@@ -1,0 +1,55 @@
+pull-sheet {
+  display: block;
+  min-width: 0;
+}
+.folha-pega {
+  display: none;
+}
+pull-sheet[ativa] {
+  --folha-alto: var(--folha-meia, 42dvh);
+  position: relative;
+  z-index: 5;
+  min-height: calc(100dvh - var(--preso-topo) - var(--abas) - var(--seguro));
+  margin-top: calc(-1 * var(--folha-alto));
+  border-radius: var(--raio-g) var(--raio-g) 0 0;
+  background: var(--fundo);
+  box-shadow: 0 -4px 20px rgb(8 28 31/.16);
+}
+pull-sheet[altura=baixa] {
+  --folha-alto: var(--folha-baixa, 136px);
+}
+pull-sheet[ativa] > .folha-pega {
+  position: sticky;
+  z-index: 6;
+  top: var(--preso-topo);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: var(--fundo);
+  cursor: grab;
+  touch-action: none;
+}
+.folha-traco {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--contorno);
+}
+.folha-pega:hover .folha-traco {
+  background: var(--tinta);
+}
+.folha-pega:focus-visible {
+  outline-offset: -4px;
+}
+@media (forced-colors: active) {
+  pull-sheet[ativa] {
+    border-top: 1px solid;
+  }
+  .folha-traco {
+    background: ButtonText;
+  }
+}

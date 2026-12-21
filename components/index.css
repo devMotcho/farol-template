@@ -16,7 +16,10 @@
 @import "./comments/comments.css";
 @import "./reviews/reviews.css";
 @import "./listing-card/listing-card.css";
+@import "./map/map.css";
+@import "./pull-sheet/pull-sheet.css";
 @import "./compare/compare.css";
+@import "./gallery/gallery.css";
 @import "./page-band/page-band.css";
 @import "./hero/hero.css";
 @import "./steps/steps.css";

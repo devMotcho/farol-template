@@ -26,7 +26,8 @@ export const ORDER = MENU.map((p) => p.id);
 export const to = {
   home: () => address(NAMES.home),
   search: (filters = '') => address(NAMES.search, typeof filters === 'string' ? filters : new URLSearchParams(Object.entries(filters).filter(([, v]) => v)).toString()),
-  listing: (listing) => address(`${NAMES.listing}/${id(listing)}`),
+  /** view, opcional: o que está aberto na galeria, { imagens: 'todas', imagem: 3 }. */
+  listing: (listing, view = {}) => address(`${NAMES.listing}/${id(listing)}`, new URLSearchParams(Object.entries(view).filter(([, v]) => v)).toString()),
   contact: (listing) => address(NAMES.contact, `servico=${id(listing)}`),
   saved: () => address(NAMES.saved),
   compare: (listings) => address(NAMES.saved, `comparar=${listings.map(id).join(',')}`),

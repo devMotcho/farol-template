@@ -6,11 +6,10 @@ import { ratingOf } from '../core/reviews.js';
 import { MODES } from '../core/search.js';
 import { store } from '../core/store.js';
 import { to } from '../routes.js';
-import { categoryLinks, placeOf, priceTag, renderListings, setTitle } from '../wiring.js';
+import { categoryLinks, pictureOf, placeOf, priceTag, renderListings, setTitle } from '../wiring.js';
 import { compare } from '../../components/compare/compare.js';
 import { emptyState } from '../../components/empty-state/empty-state.js';
 import { countText, decimal } from '../../components/rating/rating.js';
-import { specialtyScene } from '../../components/illustration/illustration.js';
 import { pageBand } from '../../components/page-band/page-band.js';
 import { recall, remember } from '../../components/page-transition/page-transition.js';
 import { arrival, backLink, leaveTrail, restoreFocus, startBack } from './journey.js';
@@ -23,7 +22,7 @@ export function compareData(items, now = new Date()) {
   const trade = (l) => data.taxonomy.specialties.find((s) => s.id === l.specialty)?.name;
   return {
     label: `Comparação de ${items.length} prestadores`,
-    items: items.map((l) => ({ name: l.name, href: to.listing(l.id), image: specialtyScene(l.specialty, l.category), action: { label: config.contact.action, href: to.contact(l.id) } })),
+    items: items.map((l) => ({ name: l.name, href: to.listing(l.id), image: pictureOf(l), action: { label: config.contact.action, href: to.contact(l.id) } })),
     rows: [
       ['Preço', (l) => plain(priceTag(l))], ...(rated ? [['Avaliações', grade]] : []), ['Agora', (l) => openStatus(l, now).text], ['Horário', (l) => weekSummary(l)],
       ['Zona', (l) => placeOf(l)], ['Atendimento', (l) => (l.modes ?? []).map((m) => MODES[m] ?? m)], ['Especialidade', trade],

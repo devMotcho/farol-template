@@ -1,7 +1,7 @@
 import { data } from '../core/data.js';
 import { esc, options } from '../core/dom.js';
 import { icon } from '../core/icons.js';
-import { activeFilters, checkFilters, dropFilter, fromQuery, inZone, nearest, ORDERS, searchListings, toQuery } from '../core/search.js';
+import { activeFilters, checkFilters, dropFilter, fromQuery, inZone, nearest, ORDERS, parseQuery, searchListings, toQuery } from '../core/search.js';
 import { rankings } from '../core/reviews.js';
 import { to } from '../routes.js';
 import { categoryLinks, FLAGS, renderListings, startFilterForm, supportLink } from '../wiring.js';
@@ -10,9 +10,11 @@ import { heroScene } from '../../components/illustration/illustration.js';
 import { recall, remember } from '../../components/page-transition/page-transition.js';
 import { closeOnBackdrop, panelHeader } from '../../components/panel/panel.js';
 import { later, leaveTrail, restoreFocus } from './journey.js';
+import { placeHint, searchMap } from './search-map.js';
 const PAGE = 12;
 const QUICK = FLAGS.map(([name, text]) => [name, '1', text]);
-const CLEAR = { cat: '', distrito: '', concelho: '', modo: '', aberto: '', perto: '' };
+const CLEAR = { cat: '', distrito: '', concelho: '', modo: '', aberto: '', perto: '', zona: '' };
+const PHONE = '(max-width: 56.25em)'; // Como em css/percurso.css: o mapa fica por cima e a lista é uma folha.
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const list = (items) => new Intl.ListFormat('pt', { type: 'conjunction' }).format(items);
 const address = (filters) => to.search(toQuery(filters));
@@ -31,6 +33,7 @@ export function noResults(filters, near, taxonomy) {
   }
   const count = plural(near.items.length, 'prestador corresponde', 'prestadores correspondem');
   if (only?.kind === 'aberto') return box('Ninguém está aberto agora', `${count} ao resto do pedido. Estão pela ordem em que abrem.`, link('Ver quem abre a seguir', near.filters));
+  if (only?.kind === 'mapa') return box('Ninguém nesta zona do mapa', `${count} fora dela. Estão do mais perto para o mais longe.`, link('Mostrar os mais próximos', near.filters));
   if (only?.kind === 'zona' || only?.kind === 'concelho') {
     // Cada zona com resultados é um passo seguinte; nenhuma é escolhida pela pessoa.
     const zones = taxonomy.districts.map((d) => [d, near.items.filter((l) => l.district === d.id).length]).filter(([, n]) => n);
@@ -50,17 +53,20 @@ export const searchView = { render(root, query) {
   root.innerHTML = `<section class="procura"><div class="contentor"><div class="procura-texto"><h1 id="procura-titulo" tabindex="-1">Que serviço procura?</h1>
       <form class="procura-campo" role="search">${icon('pesquisar')}<input type="search" name="q" aria-labelledby="procura-titulo" value="${esc(filters.q)}" placeholder="Ex.: canalizador em Lisboa" enterkeyhint="search" autocomplete="off" maxlength="120"><button type="button" class="botao-icone" aria-label="Apagar o texto" hidden>${icon('fechar')}</button></form></div>${heroScene('cena-faixa')}</div></section>
     <div class="contentor pesquisa"><aside class="filtros-lado" aria-labelledby="filtros-lado-titulo"><h2 id="filtros-lado-titulo">Filtros</h2></aside>
-    <section class="resultados" aria-labelledby="total">
-      <div class="pesquisa-barra"><button type="button" class="botao botao-suave abrir-filtros" aria-haspopup="dialog">${icon('filtros')}<span>Filtros</span></button>${chips('Filtros rápidos', QUICK)}</div>
+    <pull-sheet><section class="resultados" aria-labelledby="total">
+      <div class="pesquisa-barra"><button type="button" class="botao botao-suave abrir-filtros" aria-haspopup="dialog">${icon('filtros')}<span>Filtros</span></button>${chips('Filtros rápidos', QUICK)}<button type="button" class="botao botao-contorno ver-mapa">${icon('mapa')}<span></span></button></div>
       <div class="pesquisa-topo"><h2 class="total" id="total" tabindex="-1"></h2><span class="so-leitor" role="status" data-total></span><label class="ordenar"><span>Ordenar</span><select>${options(Object.entries(ORDERS).map(([id, name]) => ({ id, name })), filters.ordem, 'Sugestão')}</select></label></div>
       <p class="nota onde" role="status"></p><div class="ativos" role="group" aria-label="Filtros ativos"></div>
-      <div class="explica"></div><div class="lista"></div><button type="button" class="botao botao-contorno mais" hidden>Mostrar mais</button></section>
+      <div class="explica"></div><div class="lista"></div><button type="button" class="botao botao-contorno mais" hidden>Mostrar mais</button></section></pull-sheet>
+    <section class="pesquisa-mapa" aria-label="Mapa" hidden></section><button type="button" class="botao trocar-vista"></button>
     <dialog class="painel folha" aria-labelledby="filtros-titulo">${panelHeader({ id: 'filtros-titulo', title: 'Filtros' })}<div class="painel-corpo" data-desvanecer="y"></div><button type="button" class="botao mostrar" data-fechar></button></dialog></div>`;
   const $ = (s) => root.querySelector(s);
   const form = document.createElement('filter-form'), sheet = $('dialog'), cards = $('.lista'), aside = $('aside'), more = $('.mais'), field = $('.procura-campo input'), active = $('.ativos'), where = $('.onde');
   const here = root.firstElementChild; // Deixa de estar na página quando se muda de página.
   aside.append(form);
   startFilterForm(form, filters);
+  const results = $('.pesquisa'), band = $('.procura'), folha = $('pull-sheet'), mapBox = $('.pesquisa-mapa'), swap = $('.trocar-vista'), phone = matchMedia(PHONE);
+  let map = null;
 
   // O endereço espera por uma pausa na escrita: o Safari bloqueia muitas mudanças seguidas.
   const save = later(() => { if (recall().pagina === page) history.replaceState({ ...history.state, limite: limit, foco: '' }, '', address(filters)); }, 400);
@@ -84,11 +90,38 @@ export const searchView = { render(root, query) {
     $('.explica').innerHTML = near ? noResults(filters, near, data.taxonomy) : '';
     cards.classList.toggle('aproximados', !!near);
     renderListings(cards, items.slice(0, limit));
+    if (filters.mapa) map?.show(filters, items, !!near);
+    if (near && near.ignored.every((x) => ['palavras', 'assunto'].includes(x.kind))) hintSoon();
   };
+  /** O que se escreveu pode ser uma freguesia, ou uma morada. Os nomes só se carregam se for preciso. */
+  const hintSoon = later(() => { const asked = filters; placeHint(asked).then((html) => { if (html && here.isConnected && asked === filters) $('.explica').innerHTML = html; }).catch((e) => console.warn('Sítios:', e.message)); }, 350);
+  /** Põe a página com ou sem mapa. O mapa fica no endereço, por isso voltar e partilhar funcionam. */
+  const layout = () => {
+    const on = !!filters.mapa;
+    for (const el of [results, band]) el.classList.toggle('com-mapa', on);
+    cards.classList.toggle('lista-grelha', on);
+    mapBox.hidden = !on;
+    $('.ver-mapa span').textContent = on ? 'Esconder mapa' : 'Mostrar mapa';
+    if (on && !map) {
+      map = searchMap(mapBox, { search: (patch) => { field.value = patch.q; change(patch); }, point: (ids) => cards.querySelectorAll('listing-card').forEach((c) => c.classList.toggle('apontado', ids.includes(c.dataset.id))) });
+      // Um ponto escondido pela folha não pode ficar com o foco.
+      mapBox.addEventListener('focusin', () => { if (folha.active && folha.level === 'alta') folha.level = 'meia'; });
+    }
+    folha.active = on && phone.matches;
+    if (map) map.element.inset = { bottom: folha.active ? folha.height : 0 };
+    swapLabel();
+  };
+  const swapLabel = () => { const toList = filters.mapa && folha.level !== 'alta'; swap.innerHTML = `${icon(toList ? 'lista' : 'mapa')}<span>${toList ? 'Lista' : 'Mapa'}</span>`; };
+  const toggleMap = () => { change({ mapa: filters.mapa ? '' : '1' }, { redraw: false }); };
+
   /** Muda filtros. typing: ainda está a escrever, por isso o endereço pode esperar. */
   const change = (patch, { typing = false, redraw = true } = {}) => {
+    const before = filters, places = patch.distrito || patch.concelho || (patch.q !== undefined && parseQuery(patch.q, data.taxonomy).places.length);
     filters = { ...filters, ...patch };
-    limit = PAGE;
+    // Escolher um sítio substitui a zona do mapa.
+    if (places && !patch.zona && ['q', 'distrito', 'concelho'].some((k) => filters[k] !== before[k])) filters.zona = '';
+    if (filters.mapa !== before.mapa) layout();
+    else limit = PAGE;
     if (redraw) form.value = filters;
     save();
     if (!typing) save.now();
@@ -128,13 +161,25 @@ export const searchView = { render(root, query) {
     // O botão tocado desapareceu: o foco passa para o seguinte, ou para o total.
     (active.querySelector('button') ?? $('.total')).focus({ preventScroll: true });
   });
+  $('.ver-mapa').onclick = () => { toggleMap(); if (scrollY > results.offsetTop) scrollTo({ top: 0, behavior: 'instant' }); };
+  swap.onclick = () => {
+    if (!filters.mapa) { toggleMap(); folha.level = 'meia'; scrollTo({ top: 0, behavior: 'instant' }); } else folha.level = folha.level === 'alta' ? 'meia' : 'alta';
+  };
+  folha.addEventListener('altura', ({ detail }) => { swapLabel(); if (map && detail.level !== 'alta') map.element.inset = { bottom: detail.height }; });
+  mapBox.addEventListener('escolher', (e) => { if (folha.active && e.detail.by === 'pessoa') folha.level = 'baixa'; });
+  const resized = () => { if (!here.isConnected) return phone.removeEventListener('change', resized); layout(); };
+  phone.addEventListener('change', resized);
+  const cardAt = (e) => map?.highlight(e.target.closest('listing-card')?.dataset.id ?? null);
+  for (const name of ['pointerover', 'focusin']) cards.addEventListener(name, cardAt);
+  for (const name of ['pointerleave', 'focusout']) cards.addEventListener(name, () => map?.highlight(null));
   more.onclick = () => { const next = limit; limit += PAGE; remember({ limite: limit }); show(); cards.children[next]?.querySelector('a').focus(); };
   // O mesmo formulário muda de sítio: não há dois estados para sincronizar.
   $('.abrir-filtros').onclick = () => { $('.painel-corpo').append(form); sheet.showModal(); };
   sheet.addEventListener('close', () => aside.append(form));
   closeOnBackdrop(sheet);
   $('.resultados').addEventListener('click', () => save.now(), true);
-  leaveTrail($('.resultados'), () => ({ nome: 'Voltar aos resultados', hash: address(filters) }));
+  for (const area of [$('.resultados'), mapBox]) leaveTrail(area, () => ({ nome: 'Voltar aos resultados', hash: address(filters) }));
+  layout();
   show();
   restoreFocus(cards);
   if (filters.perto && !origin) useLocation();

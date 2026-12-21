@@ -7,7 +7,7 @@ import { ROOT, startSite } from './site.mjs';
 
 const LIMIT = 10000; // Tempo máximo à espera de uma condição, em milissegundos.
 const pause = () => new Promise((ok) => setTimeout(ok, 20)); // Entre duas verificações da mesma condição.
-const KEYS = { Tab: 9, Enter: 13, Escape: 27, ArrowUp: 38, ArrowDown: 40, Home: 36, End: 35 };
+const KEYS = { Tab: 9, Enter: 13, Escape: 27, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Home: 36, End: 35 };
 const same = (name, wanted) => (wanted instanceof RegExp ? wanted.test(name) : name === wanted);
 
 /** Onde carregar no elemento, ou o motivo de ainda não se poder. Corre na página. */

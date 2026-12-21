@@ -92,6 +92,9 @@ body {
   display: grid;
   height: 36rem;
 }
+.cat-mapa {
+  height: 24rem;
+}
 .cat-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));

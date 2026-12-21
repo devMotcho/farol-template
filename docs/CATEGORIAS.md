@@ -48,5 +48,6 @@ Como desenhar: [Ilustração](../components/illustration/README.md).
 | Ícone | `js/core/icons.js` |
 | Cena da categoria | `components/illustration/illustration.js` |
 | Cena da especialidade | `components/illustration/specialties.js` |
+| Cenas da galeria | `components/illustration/gallery-scenes.js` |
 
 `npm test` avisa se faltar um ícone, um texto ou uma cena, ou se uma especialidade apontar para uma categoria que não existe.

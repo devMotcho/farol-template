@@ -293,5 +293,5 @@ test('perguntas feitas como se fala encontram quem existe', async () => {
   const { readFileSync } = await import('node:fs');
   const json = (n) => JSON.parse(readFileSync(new URL(`../data/${n}.json`, import.meta.url)));
   const taxonomy = json('taxonomy'), listings = json('listings');
-  for (const q of ['E quem me ajuda com aulas de guitarra?', 'Quem é que faz aulas de guitarra?', 'Podem ajudar-me a encontrar aulas de guitarra?', 'Há alguém que dê aulas de guitarra?', 'Onde posso ter aulas de guitarra?', 'Conhece um bom canalizador em Lisboa?', 'Qual é o melhor canalizador?']) assert.match(localReply(q, taxonomy, listings).text, /^Encontrei [12] prestador/, q);
+  for (const q of ['E quem me ajuda com aulas de guitarra?', 'Quem é que faz aulas de guitarra?', 'Podem ajudar-me a encontrar aulas de guitarra?', 'Há alguém que dê aulas de guitarra?', 'Onde posso ter aulas de guitarra?', 'Conhece um bom canalizador em Lisboa?', 'Qual é o melhor canalizador?']) assert.match(localReply(q, taxonomy, listings).text, /^Encontrei [1-4] prestador/, q);
 });

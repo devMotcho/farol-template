@@ -30,9 +30,12 @@ Cada componente tem uma pasta em `components/`, com estilos, código quando prec
 |---|---|
 | [Cartão de categoria](../components/category-card/README.md) | Leva a um grupo de serviços. |
 | [Cartão de prestador](../components/listing-card/README.md) | Mostra o essencial para comparar e avançar. |
+| [Mapa](../components/map/README.md) | Mostra formas geográficas, pontos com preço e cartão de detalhe. |
+| [Folha deslizante](../components/pull-sheet/README.md) | Mostra a lista por cima do mapa no telemóvel, com três alturas. |
 | [Classificação](../components/rating/README.md) | Mostra uma nota de 1 a 5, ou deixa escolhê-la. |
 | [Avaliações](../components/reviews/README.md) | Junta a média, as notas e o que cada pessoa escreveu. |
 | [Comentários](../components/comments/README.md) | Mostra perguntas ou comentários, com respostas. |
+| [Galeria](../components/gallery/README.md) | Mostra imagens em mosaico e deixa ver todas, uma a uma. |
 | [Comparação](../components/compare/README.md) | Põe duas ou três opções lado a lado. |
 | [Faixa de página](../components/page-band/README.md) | Identifica uma página interior. |
 | [Abertura](../components/hero/README.md) | Apresenta o site e a primeira ação. |

@@ -1,3 +1,4 @@
+import { cover, galleryScenes } from './gallery-scenes.js';
 import { specialtyScenes } from './specialties.js';
 // Ilustrações originais. As classes usam as cores do tema:
 // a = marca, b = luz, c = claro, d = tom intermédio, l = só linha.
@@ -28,3 +29,15 @@ const scenes = {
 export const categoryScene = (id) => scenes[id] ? wrap(240, 130, scenes[id], 'cena-cartao') : '';
 /** Cena da especialidade; sem cena própria, usa a da categoria. */
 export const specialtyScene = (specialty, category) => Object.hasOwn(specialtyScenes, specialty ?? '') ? wrap(240, 130, specialtyScenes[specialty], 'cena-cartao') : categoryScene(category);
+/**
+ * Cenas para uma galeria: [{ html, alt, caption, group }]. A primeira é o objeto da especialidade, em grande.
+ * Sem conjunto próprio, devolve só essa; sem especialidade nem categoria conhecidas, nada.
+ */
+export function sceneSet(specialty, category, name = '') {
+  const object = specialtyScenes[specialty] ?? scenes[category];
+  if (!object) return [];
+  const full = (body) => wrap(360, 240, body, 'cena-inteira');
+  const groups = ['O serviço', 'O serviço', 'O serviço', 'Material e local', 'Material e local'];
+  return [[name || 'Símbolo do serviço', cover(object)], ...(galleryScenes[specialty] ?? [])]
+    .map(([caption, body], i, all) => ({ html: full(body), alt: `Ilustração: ${caption}`, caption, group: all.length > 1 ? groups[i] : '' }));
+}

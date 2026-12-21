@@ -23,14 +23,16 @@ test('perto ordena por distância', () => assert.equal(find({ perto: '1' }, { or
 test('ordenação por preço', () => { const p = find({ ordem: 'preco' }).map((x) => x.priceFrom); assert.deepEqual(p, [...p].sort((a, b) => a - b)); });
 
 test('pesquisa encontra profissões', () => {
-  same('canalizador', ['Cano Direito', 'Torneira Certa']);
+  same('canalizador', ['Cano Direito', 'Cano da Serra', 'Torneira Certa', 'Água Vai']);
   same('canalizador em Lisboa', ['Cano Direito', 'Torneira Certa']);
   same('Preciso de um canalizador em Lisboa', ['Cano Direito', 'Torneira Certa']);
-  same('eletricista', ['Fio Terra', 'Luz Certa']);
-  same('pintor', ['Parede Nova']);
-  same('fotógrafo', ['Luz de Sala']);
-  same('telemóvel', ['Ecrã Inteiro']);
-  same('carro', ['Roda Viva']);
+  same('canalizador em Bragança', ['Cano da Serra', 'Água Vai']);
+  same('canalizador em Mogadouro', ['Água Vai']);
+  same('eletricista', ['Fio Terra', 'Luz Certa', 'Lume Elétrico', 'Ferro e Fio']);
+  same('pintor', ['Parede Nova', 'Tinta Fresca']);
+  same('fotógrafo', ['Luz de Sala', 'Retrato ao Frio']);
+  same('telemóvel', ['Ecrã Inteiro', 'Vidro Novo']);
+  same('carro', ['Roda Viva', 'Chave Catorze', 'Planalto Motor']);
   same('professor', find({ cat: 'aulas' }).map((x) => x.name));
   same('professora', names('professor'));
   same('apoio escolar em Braga', ['Caderno Azul']);
@@ -41,8 +43,8 @@ test('pesquisa não promete o que ninguém oferece', () => {
 });
 test('pesquisa compara inícios de palavras e plurais', () => {
   for (const q of ['cão', 'cães', 'caes']) { assert.ok(names(q).includes('Casota Feliz'), q); assert.ok(!names(q).includes('Torneira Certa'), q); }
-  same('canaliz', ['Cano Direito', 'Torneira Certa']);
-  same('bicicleta', ['Pedal Norte', 'Quilómetro Zero']);
+  same('canaliz', names('canalizador'));
+  same('bicicleta', ['Pedal Norte', 'Quilómetro Zero', 'Volta e Meia', 'Roda do Miradouro']);
   same('animal', names('animais'));
   assert.ok(!names('casa').includes('Casota Feliz'));
 });
@@ -90,18 +92,18 @@ test('assistente e pesquisa dão a mesma resposta', () => {
 test('assistente diz quando não há', () => {
   const r = reply('canalizador em Braga');
   assert.match(r.text, /^Não encontrei “canalizador” em Braga/);
-  assert.deepEqual(opened('canalizador em Braga'), ['Torneira Certa', 'Cano Direito']);
+  assert.deepEqual(opened('canalizador em Braga'), names('canalizador'));
   assert.match(reply('eletricista no Porto').text, /no Porto/);
   assert.match(reply('explicador em Sintra, Lisboa').text, /^Não encontrei “explicador” em Sintra/);
   assert.match(reply('veterinário').text, /^Não encontrei “veterinário”/);
   assert.match(reply('veterinário').actions[0].href, /cat=animais/);
-  assert.match(reply('canalizador em Aveiro').text, /^Não encontrei “Aveiro”/);
+  assert.match(reply('canalizador em Aveiro').text, /^Não encontrei “canalizador” em Aveiro/);
   assert.match(reply('cabeleireiro em Lisboa').text, /^Não encontrei “cabeleireiro” em Lisboa/);
 });
 test('assistente ignora só o que não reconhece', () => {
   assert.deepEqual(opened('aulas para duas pessoas'), names('aulas'));
   assert.deepEqual(opened('festa temática'), names('festa'));
-  assert.deepEqual(opened('quanto custa um pintor'), ['Parede Nova']);
+  assert.deepEqual(opened('quanto custa um pintor'), names('pintor'));
 });
 test('assistente encaminha para apoio e ajuda', () => {
   for (const q of ['quero falar com uma pessoa', 'apoio', 'Falar com o apoio', 'apoio ao cliente', 'preciso de apoio']) assert.equal(reply(q).actions[0].href, '#/apoio', q);

@@ -1,5 +1,5 @@
 // Aumente a versão em cada publicação, mesmo que só mude um texto: quem já visitou o site só recebe a versão completa seguinte.
-const CACHE = 'farol-v13';
+const CACHE = 'farol-v14';
 const FILES = [
   './', // index.html. Pedido assim porque alguns alojamentos redirecionam o nome completo.
   './catalogo.html',
@@ -132,6 +132,24 @@ const FILES = [
   './js/views/search.js',
   './js/views/support.js',
   './js/wiring.js',
+  './components/gallery/gallery.css',
+  './components/gallery/gallery.js',
+  './components/illustration/blocks.js',
+  './components/illustration/gallery-scenes.js',
+  './components/map/map-card.js',
+  './components/map/map-draw.js',
+  './components/map/map-gestures.js',
+  './components/map/map.css',
+  './components/map/map.js',
+  './components/pull-sheet/pull-sheet.css',
+  './components/pull-sheet/pull-sheet.js',
+  './js/core/geo.js',
+  './js/core/geocode.js',
+  './js/views/photos.js',
+  './js/views/search-map.js',
+  './data/mapa/concelhos.json',
+  './data/mapa/localidades.json',
+  './data/mapa/vizinhos.json',
 ];
 const ROOT = new URL('./', self.location).pathname;
 const KNOWN = new Set(FILES.map((f) => new URL(f, self.location).pathname));

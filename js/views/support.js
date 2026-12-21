@@ -6,9 +6,8 @@ import { openStatus } from '../core/hours.js';
 import { similarTo } from '../core/search.js';
 import { store } from '../core/store.js';
 import { NAMES, PAGES, to } from '../routes.js';
-import { placeOf, priceTag, renderListings, setTitle, startSupportForm } from '../wiring.js';
+import { pictureOf, placeOf, priceTag, renderListings, setTitle, startSupportForm } from '../wiring.js';
 import { accordion } from '../../components/accordion/accordion.js';
-import { specialtyScene } from '../../components/illustration/illustration.js';
 import { pageBand } from '../../components/page-band/page-band.js';
 import { recall } from '../../components/page-transition/page-transition.js';
 import { statusTag } from '../../components/tag/tag.js';
@@ -24,7 +23,7 @@ function contactPage(root, l) {
   setTitle(title);
   root.innerHTML = `<div class="contentor contacto">${backLink(back)}<h1 tabindex="-1">${esc(title)}</h1>
     <div class="contacto-grelha"><support-form></support-form>
-    <aside class="contacto-resumo" aria-label="Resumo do prestador"><div class="contacto-imagem">${specialtyScene(l.specialty, l.category)}</div><div>${l.summary ? `<p class="contacto-servico">${esc(l.summary)}</p>` : ''}${place ? `<p class="ficha-local">${icon('local')}<span>${esc(place)}</span></p>` : ''}${status ? `<p>${status}</p>` : ''}${priceTag(l)}</div></aside></div>
+    <aside class="contacto-resumo" aria-label="Resumo do prestador"><div class="contacto-imagem">${pictureOf(l)}</div><div>${l.summary ? `<p class="contacto-servico">${esc(l.summary)}</p>` : ''}${place ? `<p class="ficha-local">${icon('local')}<span>${esc(place)}</span></p>` : ''}${status ? `<p>${status}</p>` : ''}${priceTag(l)}</div></aside></div>
     <div class="contacto-depois" hidden></div></div>`;
   startSupportForm(root.querySelector('support-form'), l);
   const page = root.firstElementChild, after = page.querySelector('.contacto-depois');

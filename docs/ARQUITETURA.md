@@ -50,6 +50,8 @@ As dependências seguem um sentido: páginas → `wiring.js` → componentes. Um
 | `does` | Até três frases curtas sobre o que faz: `["Troca de torneiras"]`. Também se pesquisam |
 | `modes` | `["domicilio", "online", "presencial"]` |
 | `hours` | `[{ "days": [1, 2], "from": "09:30", "to": "13:00" }]` |
+| `images` | Fotografias, por ordem; a primeira é a capa. Formato em [GALERIA.md](GALERIA.md). Sem elas, há ilustrações |
+| `lat`, `lng`, `exact` | Coordenadas opcionais para o mapa. Formato em [MAPA.md](MAPA.md). Sem elas, usa o concelho |
 | `phone`, `email`, `address`, `timeZone` | Contactos e fuso horário próprios |
 
 Em `days`, 0 é domingo. Vários intervalos permitem pausa de almoço. Se `to` não for depois de `from`, fecha no dia seguinte.

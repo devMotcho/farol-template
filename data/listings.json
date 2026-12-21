@@ -27,7 +27,9 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 38.72,
+    "lng": -9.13
   },
   {
     "id": "s02",
@@ -56,7 +58,9 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 41.16,
+    "lng": -8.62
   },
   {
     "id": "s03",
@@ -85,7 +89,9 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 41.55,
+    "lng": -8.43
   },
   {
     "id": "s04",
@@ -115,7 +121,9 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 37.02,
+    "lng": -7.94
   },
   {
     "id": "s05",
@@ -144,7 +152,9 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 40.21,
+    "lng": -8.42
   },
   {
     "id": "s06",
@@ -174,7 +184,10 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 38.7362,
+    "lng": -9.1447,
+    "exact": true
   },
   {
     "id": "s07",
@@ -205,7 +218,10 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 41.1846,
+    "lng": -8.6891,
+    "exact": true
   },
   {
     "id": "s08",
@@ -234,7 +250,9 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 40.21,
+    "lng": -8.43
   },
   {
     "id": "s09",
@@ -263,7 +281,10 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 41.4431,
+    "lng": -8.2962,
+    "exact": true
   },
   {
     "id": "s10",
@@ -294,7 +315,10 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 38.7989,
+    "lng": -9.3866,
+    "exact": true
   },
   {
     "id": "s11",
@@ -323,7 +347,9 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 41.12,
+    "lng": -8.61
   },
   {
     "id": "s12",
@@ -352,7 +378,9 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 41.56,
+    "lng": -8.42
   },
   {
     "id": "s13",
@@ -382,7 +410,10 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 37.1391,
+    "lng": -8.0214,
+    "exact": true
   },
   {
     "id": "s14",
@@ -411,7 +442,9 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 38.7,
+    "lng": -9.31
   },
   {
     "id": "s15",
@@ -443,7 +476,9 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 41.15,
+    "lng": -8.61
   },
   {
     "id": "s16",
@@ -477,7 +512,10 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 40.1508,
+    "lng": -8.8571,
+    "exact": true
   },
   {
     "id": "s17",
@@ -506,7 +544,9 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 37.03,
+    "lng": -7.93
   },
   {
     "id": "s18",
@@ -535,7 +575,9 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 38.75,
+    "lng": -9.18
   },
   {
     "id": "s19",
@@ -565,7 +607,10 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 41.1287,
+    "lng": -8.6063,
+    "exact": true
   },
   {
     "id": "s20",
@@ -594,7 +639,10 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 41.4517,
+    "lng": -8.3104,
+    "exact": true
   },
   {
     "id": "s21",
@@ -623,7 +671,10 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 41.1583,
+    "lng": -8.6297,
+    "exact": true
   },
   {
     "id": "s22",
@@ -653,7 +704,9 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 38.71,
+    "lng": -9.28
   },
   {
     "id": "s23",
@@ -682,7 +735,10 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 40.2196,
+    "lng": -8.4418,
+    "exact": true
   },
   {
     "id": "s24",
@@ -711,7 +767,10 @@
       ],
       "from": 8,
       "to": 18
-    }
+    },
+    "lat": 37.1362,
+    "lng": -8.0279,
+    "exact": true
   },
   {
     "id": "s25",
@@ -740,7 +799,9 @@
       ],
       "from": 8,
       "to": 19
-    }
+    },
+    "lat": 38.69,
+    "lng": -9.3
   },
   {
     "id": "s26",
@@ -770,7 +831,9 @@
       ],
       "from": 9,
       "to": 20
-    }
+    },
+    "lat": 38.71,
+    "lng": -9.15
   },
   {
     "id": "s27",
@@ -801,6 +864,1007 @@
       ],
       "from": 14,
       "to": 20
-    }
+    },
+    "lat": 41.1624,
+    "lng": -8.6012,
+    "exact": true
+  },
+  {
+    "id": "s28",
+    "name": "Cano da Serra",
+    "category": "casa",
+    "specialty": "canalizacao",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Canalização e aquecimento de água",
+    "does": [
+      "Fugas em canos e torneiras",
+      "Esquentadores e termoacumuladores",
+      "Canos protegidos do gelo"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 30,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 19
+    },
+    "lat": 41.8,
+    "lng": -6.76
+  },
+  {
+    "id": "s29",
+    "name": "Lume Elétrico",
+    "category": "casa",
+    "specialty": "eletricidade",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Eletricidade e aquecimento elétrico",
+    "does": [
+      "Tomadas, luzes e quadros",
+      "Aquecedores e acumuladores de calor",
+      "Avarias na instalação"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 35,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    },
+    "lat": 41.81,
+    "lng": -6.75
+  },
+  {
+    "id": "s30",
+    "name": "Casa Arrumada",
+    "category": "casa",
+    "specialty": "limpeza",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Limpeza de casas e de alojamentos",
+    "does": [
+      "Limpeza semanal ou pontual",
+      "Preparação entre hóspedes",
+      "Vidros e varandas"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 24,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 17
+    },
+    "lat": 41.8,
+    "lng": -6.76
+  },
+  {
+    "id": "s31",
+    "name": "Quadro Negro",
+    "category": "aulas",
+    "specialty": "matematica",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Matemática, física e química",
+    "does": [
+      "Turmas pequenas, até quatro alunos",
+      "Preparação para exames nacionais",
+      "Sessões à distância"
+    ],
+    "modes": [
+      "presencial",
+      "online"
+    ],
+    "priceFrom": 15,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 14,
+      "to": 20
+    },
+    "lat": 41.8069,
+    "lng": -6.7585,
+    "exact": true
+  },
+  {
+    "id": "s32",
+    "name": "Gaita e Fole",
+    "category": "aulas",
+    "specialty": "musica",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Aulas de gaita de foles e percussão",
+    "does": [
+      "Gaita de foles, do início",
+      "Caixa e bombo",
+      "Repertório tradicional"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 18,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 15,
+      "to": 21
+    },
+    "lat": 41.8049,
+    "lng": -6.7561,
+    "exact": true
+  },
+  {
+    "id": "s33",
+    "name": "Disco Rijo",
+    "category": "tecnologia",
+    "specialty": "computadores",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Computadores: arranjo e recuperação",
+    "does": [
+      "Diagnóstico no próprio dia",
+      "Recuperação de ficheiros",
+      "Troca de discos e memórias"
+    ],
+    "modes": [
+      "presencial",
+      "domicilio"
+    ],
+    "priceFrom": 25,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 19
+    },
+    "lat": 41.8078,
+    "lng": -6.7612,
+    "exact": true
+  },
+  {
+    "id": "s34",
+    "name": "Vidro Novo",
+    "category": "tecnologia",
+    "specialty": "telemoveis",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Reparação de telemóveis e tablets",
+    "does": [
+      "Troca de ecrãs e baterias",
+      "Limpeza de entradas e colunas",
+      "Cópia de fotografias"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 30,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 10,
+      "to": 19
+    },
+    "lat": 41.8063,
+    "lng": -6.7569,
+    "exact": true
+  },
+  {
+    "id": "s35",
+    "name": "Pelo Curto",
+    "category": "animais",
+    "specialty": "tosquia",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Banho e tosquia",
+    "does": [
+      "Banho e secagem",
+      "Tosquia à tesoura",
+      "Corte de unhas"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 22,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 18
+    },
+    "lat": 41.8021,
+    "lng": -6.7702,
+    "exact": true
+  },
+  {
+    "id": "s36",
+    "name": "Volta e Meia",
+    "category": "mobilidade",
+    "specialty": "oficina-bicicletas",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Oficina de bicicletas de estrada e montanha",
+    "does": [
+      "Travões e mudanças",
+      "Suspensões",
+      "Preparação para provas"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 12,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 10,
+      "to": 19
+    },
+    "lat": 41.8094,
+    "lng": -6.7655,
+    "exact": true
+  },
+  {
+    "id": "s37",
+    "name": "Chave Catorze",
+    "category": "mobilidade",
+    "specialty": "oficina-auto",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Mecânica geral e pneus de inverno",
+    "does": [
+      "Revisões e travões",
+      "Pneus de verão e de inverno",
+      "Verificação antes de viagens"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 40,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    },
+    "lat": 41.7958,
+    "lng": -6.7689,
+    "exact": true
+  },
+  {
+    "id": "s38",
+    "name": "Guizo e Festa",
+    "category": "eventos",
+    "specialty": "festas",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Festas de família e de aldeia",
+    "does": [
+      "Decoração e adereços",
+      "Animação para crianças",
+      "Organização no próprio dia"
+    ],
+    "modes": [
+      "presencial",
+      "domicilio"
+    ],
+    "priceFrom": 85,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 10,
+      "to": 19
+    },
+    "lat": 41.8056,
+    "lng": -6.7545,
+    "exact": true
+  },
+  {
+    "id": "s39",
+    "name": "Retrato ao Frio",
+    "category": "eventos",
+    "specialty": "fotografia",
+    "district": "braganca",
+    "town": "braganca",
+    "summary": "Fotografia de família e de festas",
+    "does": [
+      "Batizados e aniversários",
+      "Sessões ao ar livre",
+      "Impressão de álbuns"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 140,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 10,
+      "to": 20
+    },
+    "lat": 41.81,
+    "lng": -6.75
+  },
+  {
+    "id": "s40",
+    "name": "Terra Quente à Mesa",
+    "category": "eventos",
+    "specialty": "catering",
+    "district": "braganca",
+    "town": "mirandela",
+    "summary": "Refeições regionais para grupos",
+    "does": [
+      "Almoços e merendas",
+      "Pratos de forno",
+      "Opções sem carne"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 160,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 19
+    },
+    "lat": 41.49,
+    "lng": -7.18
+  },
+  {
+    "id": "s41",
+    "name": "Tinta Fresca",
+    "category": "casa",
+    "specialty": "pintura",
+    "district": "braganca",
+    "town": "mirandela",
+    "summary": "Pintura de casas e de muros",
+    "does": [
+      "Interiores e fachadas",
+      "Reparação de humidades",
+      "Portas e portadas"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 95,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    },
+    "lat": 41.48,
+    "lng": -7.19
+  },
+  {
+    "id": "s42",
+    "name": "Sinal Aberto",
+    "category": "tecnologia",
+    "specialty": "redes",
+    "district": "braganca",
+    "town": "mirandela",
+    "summary": "Internet e redes em casas de aldeia",
+    "does": [
+      "Sinal em paredes grossas",
+      "Routers e antenas",
+      "Câmaras e intercomunicadores"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 38,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 18
+    },
+    "lat": 41.48,
+    "lng": -7.18
+  },
+  {
+    "id": "s43",
+    "name": "Quinta dos Patudos",
+    "category": "animais",
+    "specialty": "alojamento-animal",
+    "district": "braganca",
+    "town": "mirandela",
+    "summary": "Estadias para cães e gatos",
+    "does": [
+      "Boxes com pátio próprio",
+      "Recolha em casa, a combinar",
+      "Rotinas de medicação"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 18,
+    "hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 19
+    },
+    "lat": 41.4652,
+    "lng": -7.1719,
+    "exact": true
+  },
+  {
+    "id": "s44",
+    "name": "Parafuso Solto",
+    "category": "casa",
+    "specialty": "montagem",
+    "district": "braganca",
+    "town": "macedo-de-cavaleiros",
+    "summary": "Montagem de móveis e pequenos arranjos",
+    "does": [
+      "Móveis em caixa",
+      "Estores e fechaduras",
+      "Prateleiras e suportes"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 22,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 19
+    },
+    "lat": 41.54,
+    "lng": -6.96
+  },
+  {
+    "id": "s45",
+    "name": "Caderno de Linhas",
+    "category": "aulas",
+    "specialty": "estudo",
+    "district": "braganca",
+    "town": "macedo-de-cavaleiros",
+    "summary": "Sala de estudo do 1.º ao 9.º ano",
+    "does": [
+      "Trabalhos de casa",
+      "Métodos de estudo",
+      "Leitura e escrita"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 13,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 14,
+      "to": 19
+    },
+    "lat": 41.5379,
+    "lng": -6.9614,
+    "exact": true
+  },
+  {
+    "id": "s46",
+    "name": "Outra Fala",
+    "category": "aulas",
+    "specialty": "linguas",
+    "district": "braganca",
+    "town": "miranda-do-douro",
+    "summary": "Espanhol, mirandês e português",
+    "does": [
+      "Conversação em pequenos grupos",
+      "Espanhol para trabalho",
+      "Iniciação ao mirandês"
+    ],
+    "modes": [
+      "presencial",
+      "online"
+    ],
+    "priceFrom": 15,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 10,
+      "to": 20
+    },
+    "lat": 41.4968,
+    "lng": -6.2741,
+    "exact": true
+  },
+  {
+    "id": "s47",
+    "name": "Trela Comprida",
+    "category": "animais",
+    "specialty": "passeios",
+    "district": "braganca",
+    "town": "miranda-do-douro",
+    "summary": "Passeios no campo e visitas a casa",
+    "does": [
+      "Caminhadas com cães",
+      "Visitas durante as férias",
+      "Cães idosos ou medrosos"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 10,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 18
+    },
+    "lat": 41.5,
+    "lng": -6.27
+  },
+  {
+    "id": "s48",
+    "name": "Planalto Motor",
+    "category": "mobilidade",
+    "specialty": "oficina-auto",
+    "district": "braganca",
+    "town": "mogadouro",
+    "summary": "Automóveis e máquinas agrícolas",
+    "does": [
+      "Óleo, filtros e travões",
+      "Baterias",
+      "Tratores pequenos"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 38,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    },
+    "lat": 41.3402,
+    "lng": -6.7115,
+    "exact": true
+  },
+  {
+    "id": "s49",
+    "name": "Água Vai",
+    "category": "casa",
+    "specialty": "canalizacao",
+    "district": "braganca",
+    "town": "mogadouro",
+    "summary": "Canalização, furos e regas",
+    "does": [
+      "Bombas de água",
+      "Rega de hortas",
+      "Desentupimentos"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 32,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 18
+    },
+    "lat": 41.34,
+    "lng": -6.71
+  },
+  {
+    "id": "s50",
+    "name": "Flor de Amendoeira",
+    "category": "eventos",
+    "specialty": "festas",
+    "district": "braganca",
+    "town": "torre-de-moncorvo",
+    "summary": "Decoração de festas e mesas",
+    "does": [
+      "Arranjos de flores secas",
+      "Mesas de doces",
+      "Montagem na véspera"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 75,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 18
+    },
+    "lat": 41.17,
+    "lng": -7.05
+  },
+  {
+    "id": "s51",
+    "name": "Ferro e Fio",
+    "category": "casa",
+    "specialty": "eletricidade",
+    "district": "braganca",
+    "town": "torre-de-moncorvo",
+    "summary": "Instalações em casas antigas",
+    "does": [
+      "Renovação de quadros",
+      "Iluminação exterior",
+      "Portões elétricos"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 34,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 18
+    },
+    "lat": 41.17,
+    "lng": -7.05
+  },
+  {
+    "id": "s52",
+    "name": "Mudança de Ares",
+    "category": "mobilidade",
+    "specialty": "mudancas",
+    "district": "braganca",
+    "town": "vila-flor",
+    "summary": "Mudanças entre aldeias e cidades",
+    "does": [
+      "Casas completas",
+      "Um só móvel",
+      "Desmontagem e montagem"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 55,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 20
+    },
+    "lat": 41.31,
+    "lng": -7.15
+  },
+  {
+    "id": "s53",
+    "name": "Baile Mandado",
+    "category": "eventos",
+    "specialty": "som",
+    "district": "braganca",
+    "town": "vimioso",
+    "summary": "Som e música para festas e arraiais",
+    "does": [
+      "Música tradicional ao vivo",
+      "Som para largos e salões",
+      "Microfones para cerimónias"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 170,
+    "hours": {
+      "days": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "from": 10,
+      "to": 22
+    },
+    "lat": 41.58,
+    "lng": -6.53
+  },
+  {
+    "id": "s54",
+    "name": "Fumeiro e Companhia",
+    "category": "eventos",
+    "specialty": "catering",
+    "district": "braganca",
+    "town": "vinhais",
+    "summary": "Petiscos e refeições de inverno",
+    "does": [
+      "Tábuas de enchidos e queijos",
+      "Castanhas assadas no local",
+      "Jantares de grupo"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 130,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 10,
+      "to": 20
+    },
+    "lat": 41.84,
+    "lng": -7.0
+  },
+  {
+    "id": "s55",
+    "name": "Lã e Tesoura",
+    "category": "animais",
+    "specialty": "tosquia",
+    "district": "braganca",
+    "town": "vinhais",
+    "summary": "Tosquia de cães de todos os tamanhos",
+    "does": [
+      "Cães de pelo comprido",
+      "Banho antiparasitas",
+      "Escovagem mensal"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 20,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 18
+    },
+    "lat": 41.8352,
+    "lng": -7.0021,
+    "exact": true
+  },
+  {
+    "id": "s56",
+    "name": "Cereja Digital",
+    "category": "tecnologia",
+    "specialty": "sites",
+    "district": "braganca",
+    "town": "alfandega-da-fe",
+    "summary": "Sites e lojas para produtores",
+    "does": [
+      "Lojas para vender produtos",
+      "Fotografias e textos",
+      "Ajuda depois da publicação"
+    ],
+    "modes": [
+      "online"
+    ],
+    "priceFrom": 220,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 9,
+      "to": 18
+    },
+    "lat": 41.34,
+    "lng": -6.96
+  },
+  {
+    "id": "s57",
+    "name": "Vassoura Nova",
+    "category": "casa",
+    "specialty": "limpeza",
+    "district": "braganca",
+    "town": "carrazeda-de-ansiaes",
+    "summary": "Limpeza de casas fechadas e de férias",
+    "does": [
+      "Abertura da casa antes da chegada",
+      "Limpeza a fundo",
+      "Roupa de cama"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 20,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 8,
+      "to": 17
+    },
+    "lat": 41.24,
+    "lng": -7.3
+  },
+  {
+    "id": "s58",
+    "name": "Roda do Miradouro",
+    "category": "mobilidade",
+    "specialty": "aluguer-bicicletas",
+    "district": "braganca",
+    "town": "freixo-de-espada-a-cinta",
+    "summary": "Aluguer de bicicletas elétricas",
+    "does": [
+      "Meio dia ou dia inteiro",
+      "Percursos sugeridos",
+      "Capacete incluído"
+    ],
+    "modes": [
+      "presencial"
+    ],
+    "priceFrom": 20,
+    "hours": {
+      "days": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 18
+    },
+    "lat": 41.0905,
+    "lng": -6.8118,
+    "exact": true
   }
 ]

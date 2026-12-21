@@ -103,6 +103,26 @@ Aprovado pelo dono em 21 de dezembro de 2026. Imagens em [DESIGN.md](DESIGN.md#r
 | 30 | A estrutura, a hierarquia e o estilo aprovados são o ponto de partida de qualquer projeto. Mudam-se a marca, as cores, as imagens e o conteúdo | O nível de qualidade não se perde ao adaptar | Pedido | Comparar com as imagens |
 | 31 | O percurso é: pesquisar com o campo sempre à vista, abrir a ficha, pedir contacto, voltar ao mesmo lugar da lista, guardar e comparar | Cada passo leva ao seguinte, sem becos | Pedido | Teste e revisão |
 
+## Galeria da ficha
+
+Regras completas em [GALERIA.md](GALERIA.md).
+
+| # | Regra | Porquê | Origem | Verificação |
+|---|---|---|---|---|
+| 43 | A ficha abre com uma galeria: mosaico no computador, imagens a deslizar no telemóvel, e “Ver todas” | Percebe-se logo o que se vai encontrar | Pedido | Teste no navegador e revisão |
+| 44 | Voltar fecha um nível de cada vez: a imagem, todas as imagens e só depois a ficha | Ninguém sai da página sem querer | Pedido | Teste no navegador |
+| 45 | Uma ilustração nunca passa por fotografia de um trabalho. A ficha di-lo uma vez | Uma imagem falsa engana quem escolhe | Decisão | Teste |
+
+## Mapa e localização
+
+Regras completas em [MAPA.md](MAPA.md).
+
+| # | Regra | Porquê | Origem | Verificação |
+|---|---|---|---|---|
+| 46 | O mapa desenha-se no próprio dispositivo, sem serviços externos, com as cores do tema e a menção obrigatória da fonte | Sem chaves nem dependências de fora, e cumpre a licença CC BY 4.0 | Pedido | Teste e revisão |
+| 47 | Quando não há coordenadas exatas do prestador, o mapa mostra o concelho e avisa “Zona aproximada” | Não se promete uma morada que não se conhece | Decisão | Teste |
+| 48 | A lista tem sempre os mesmos resultados e funciona mesmo sem mapa ou sem rede | O mapa ajuda a escolher, mas nunca impede de usar o site | Decisão | Teste no navegador |
+
 ## Acrescentar ou mudar uma regra
 
 1. Escreva-a aqui, com o motivo e a origem.

@@ -1,19 +1,21 @@
 // Junta os componentes aos dados, aos textos, aos endereços e ao que fica guardado.
 // Os componentes não conhecem este ficheiro: noutro projeto, é este que se reescreve.
 import { config } from './config.js';
-import { category, data, district, loadData, town } from './core/data.js';
+import { category, data, district, loadData, loadMap, town } from './core/data.js';
 import { euros } from './core/dom.js';
 import { openStatus } from './core/hours.js';
 import { icon } from './core/icons.js';
-import { toQuery } from './core/search.js';
+import { pointOf, toQuery } from './core/search.js';
 import { chat, chatOptions } from './core/chat-session.js';
 import { ratingOf } from './core/reviews.js';
 import { store } from './core/store.js';
 import { THEMES } from './core/theme.js';
 import { MENU, NAMES, to } from './routes.js';
 import { categoryGrid } from '../components/category-card/category-card.js';
+import { coverOf } from '../components/gallery/gallery.js';
 import { specialtyScene } from '../components/illustration/illustration.js';
 import * as card from '../components/listing-card/listing-card.js';
+import { mapCard } from '../components/map/map-card.js';
 
 const { words, support, contact } = config;
 export const setTitle = (text) => { document.title = `${text} · ${config.brand.name}`; };
@@ -35,6 +37,8 @@ export const placeOf = (l) => [...new Set([town(l.town)?.name, district(l.distri
 const priceOf = (l) => (l.priceFrom === null || !Number.isFinite(Number(l.priceFrom ?? NaN)) ? null : { before: 'desde', value: euros(Number(l.priceFrom)) });
 /** “desde 35 €”, ou nada se o preço não for um número. */
 export const priceTag = (l) => card.priceTag(priceOf(l));
+/** A imagem que representa um prestador em cartões, pedido e comparação: a primeira da galeria. */
+export const pictureOf = (l) => coverOf(l.images?.[0], specialtyScene(l.specialty, l.category));
 const modeName = (m) => config.modes[m]?.name ?? m;
 /** Formas de atendimento em texto corrido: “Ao domicílio, online”. */
 const modeText = (l) => [l.modes ?? []].flat().map((m, i) => (i ? modeName(m).toLowerCase() : modeName(m))).join(', ');
@@ -45,7 +49,7 @@ export function cardOf(l) {
   const place = [placeOf(l), Number.isFinite(l.distance) && `cerca de ${Math.round(l.distance)} km`].filter(Boolean).join(' · ');
   return {
     id: l.id, name: l.name, summary: l.summary, href: to.listing(l.id),
-    image: specialtyScene(l.specialty, l.category) || icon(category(l.category)?.icon),
+    image: pictureOf(l) || icon(category(l.category)?.icon),
     detail: { icon: place ? 'local' : 'casa', text: [place, modeText(l)].filter(Boolean).join(' · ') },
     status: openStatus(l), reviews: ratingOf(l.id), price: priceOf(l), action: contactAction(l), save: saveOf(l),
   };
@@ -53,6 +57,35 @@ export function cardOf(l) {
 export const renderListings = (container, listings) => card.renderCards(container, listings.map(cardOf));
 /** Liga um botão de guardar a um prestador. */
 export const bindSave = (button, l) => card.bindSave(button, saveOf(l));
+
+// Mapa
+export const APPROXIMATE = 'Zona aproximada';
+/** Um prestador como ponto do mapa, ou null se não se souber onde fica. */
+export function mapPointOf(l) {
+  const at = pointOf(l, data.taxonomy), price = priceOf(l);
+  return at && { id: l.id, lat: at.lat, lng: at.lng, label: price?.value ?? 'Ver', name: `${l.name}, ${price ? `${price.before} ${price.value}` : 'preço a combinar'}` };
+}
+const mapCardOf = (l) => mapCard({ ...cardOf(l), detail: { text: [placeOf(l), !pointOf(l, data.taxonomy)?.exact && APPROXIMATE].filter(Boolean).join(' · ') } });
+/** Prepara um <area-map>. Os limites só se carregam aqui, quando há mesmo um mapa. */
+export async function startMap(el, options = {}) {
+  const map = await loadMap();
+  el.options = { map, home: config.map.home, credit: config.map.credit, texts: { label: 'Mapa dos resultados' }, card: (id) => mapCardOf(data.listings.find((l) => l.id === id)), ...options };
+}
+
+/** Mapa pequeno de um prestador, parado até ser pedido. Mostra o sítio certo só se o prestador o tornou público. */
+export function startPlaceMap(el, l) {
+  const at = pointOf(l, data.taxonomy), zone = town(l.town), south = Math.max(at.radius, 700) / 111320 * 2.4, west = south / Math.cos(at.lat * Math.PI / 180) * 1.6;
+  const seen = new IntersectionObserver(async (list) => {
+    if (!list.at(-1).isIntersecting) return;
+    seen.disconnect();
+    try {
+      await startMap(el, { home: { south: at.lat - south, north: at.lat + south, west: at.lng - west, east: at.lng + west }, card: undefined, texts: { label: `Mapa: ${placeOf(l)}` } });
+      el.area = zone?.code ? [zone.code] : [];
+      if (at.exact) el.points = [{ id: l.id, lat: at.lat, lng: at.lng, name: l.name }]; else el.circles = [at];
+    } catch (e) { console.warn('Mapa:', e.message); el.hidden = true; }
+  }, { rootMargin: '300px' });
+  seen.observe(el);
+}
 
 // Categorias
 export const categoryLinks = (categories, countOf) => categoryGrid(categories.map((c) => {
