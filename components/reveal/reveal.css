@@ -1,0 +1,8 @@
+.por-revelar {
+  opacity: 0;
+}
+@media print {
+  .por-revelar {
+    opacity: 1;
+  }
+}

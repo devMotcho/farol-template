@@ -1,0 +1,65 @@
+.caixa {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr auto;
+  gap: 0 var(--e-4);
+  align-items: end;
+  padding: var(--e-5) var(--e-5) var(--e-2);
+  border-radius: var(--raio-g);
+  border: 1px solid light-dark(transparent, var(--linha));
+  background: var(--superficie);
+  box-shadow: 0 14px 38px rgb(8 28 31/.14);
+}
+.caixa .campo :is(input, select),
+.caixa-procurar {
+  min-height: 54px;
+}
+.caixa-procurar {
+  padding-inline: 30px;
+}
+.caixa-mais {
+  justify-self: start;
+  grid-column: 1;
+  min-height: 44px;
+  font-size: var(--t-pequeno);
+  font-weight: 400;
+}
+.caixa-extra {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: var(--e-4) var(--e-5);
+  align-items: end;
+  padding-block: var(--e-2) var(--e-4);
+}
+.caixa-extra .opcao {
+  min-height: 54px;
+}
+@media (max-width: 56.25em) {
+  .caixa-extra {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--e-2) var(--e-4);
+  }
+  .caixa-extra .opcao {
+    min-height: 44px;
+  }
+}
+@media (max-width: 40em) {
+  .caixa {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--e-3);
+    padding: var(--e-4) var(--e-4) var(--e-1);
+  }
+  .caixa .campo :is(input, select),
+  .caixa-procurar {
+    min-height: 48px;
+  }
+  .caixa-mais {
+    justify-self: center;
+    margin-top: calc(-1 * var(--e-2));
+  }
+}
+@media (max-width: 22em) {
+  .caixa-extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

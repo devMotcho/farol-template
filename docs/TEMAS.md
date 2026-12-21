@@ -7,7 +7,7 @@ O painel Aparência permite escolher tema, modo, cantos, tamanho do texto e cor 
 Em `css/themes.css`:
 
 ```css
-[data-theme=novo]{--marca:#234b35;--luz:#ffd166;--tinta-clara:#17251d;--fundo-claro:#f3f7f4;--fundo-escuro:#101a14}
+[data-theme=novo]{--marca:#234b35;--luz:#ffd166;--tinta-clara:#17251d;--fundo-claro:#f8faf8;--fundo-escuro:#121412}
 ```
 
 Em `THEMES`, no ficheiro `js/core/theme.js`:
@@ -18,19 +18,19 @@ Em `THEMES`, no ficheiro `js/core/theme.js`:
 
 | Variável | Uso |
 |---|---|
-| `--marca` | Abertura e botões no modo claro; precisa de contraste com branco |
-| `--luz` | Destaques e botões no modo escuro; precisa de contraste com texto escuro |
+| `--marca` | Abertura, símbolo e botões no modo claro; precisa de contraste com branco |
+| `--luz` | Farol, ilustrações e botões no modo escuro; precisa de contraste com texto escuro |
 | `--tinta-clara` | Texto no modo claro |
-| `--fundo-claro`, `--fundo-escuro` | Fundos |
+| `--fundo-claro`, `--fundo-escuro` | Fundos, quase neutros. A cor fica para a marca e a luz |
 
-As restantes cores são calculadas em `css/tokens.css`. A cor escolhida no painel é escurecida até ter contraste de 7:1 com branco.
+As restantes cores são calculadas em `css/tokens.css`. `--acao` enche só o botão principal; o que está escolhido, como um filtro ou um separador, usa `--escolha`. A cor escolhida no painel é escurecida até ter contraste de 7:1 com branco.
 
 ## Tema inicial
 
-Altere `defaults` em `js/config.js`. Quem já escolheu uma aparência mantém a sua. Para uma empresa com marca fixa, retire o botão `data-abrir="tema"` de `navigation.js`.
+Altere `defaults` em `js/config.js`. Quem já escolheu uma aparência mantém a sua. Para uma empresa com marca fixa, retire `theme` de `menu` e de `actions`, em `startShell()`, no `js/wiring.js`.
 
 São usadas `light-dark()` e `color-mix()`. Conte com Safari 17.5, Chrome 123 e Firefox 120, ou versões mais recentes.
 
 ## Ilustrações
 
-Estão em `js/core/illustrations.js`, em SVG original, e seguem as cores do tema. `heroScene()` é a cena do topo e `scenes` tem uma por categoria, com o mesmo `id` de `data/taxonomy.json`. Uma categoria sem ilustração mostra o ícone.
+Estão em `components/illustration/illustration.js`, em SVG original, e seguem as cores do tema. `heroScene()` é a cena do topo e `scenes` tem uma por categoria, com o mesmo `id` de `data/taxonomy.json`. Uma categoria sem ilustração mostra o ícone.

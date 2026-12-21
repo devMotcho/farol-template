@@ -1,0 +1,40 @@
+.abertura {
+  position: relative;
+  overflow: hidden;
+  background: var(--marca);
+  color: #fff;
+  padding: clamp(28px,6vw,80px) 0 clamp(88px,11vw,152px);
+}
+.abertura .contentor {
+  position: relative;
+}
+.abertura :is(h1,.contentor>p) {
+  position: relative;
+  z-index: 1;
+}
+.abertura h1 {
+  max-width: 12ch;
+}
+.abertura p {
+  margin-top: var(--e-4);
+  font-size: var(--t-destaque);
+  max-width: 30ch;
+}
+.caixa-lugar {
+  position: relative;
+  margin-top: -68px;
+}
+/* A luz do farol acende uma vez e varre a rua. */
+@media (prefers-reduced-motion: no-preference) {
+  .abertura [fill="url(#luz-feixe)"] {
+    transform-box: view-box;
+    transform-origin: 488px 62px;
+    animation: feixe 1.6s .15s cubic-bezier(.3, .7, .2, 1) backwards;
+  }
+  @keyframes feixe {
+    from {
+      opacity: 0;
+      transform: rotate(16deg) scaleX(.25);
+    }
+  }
+}

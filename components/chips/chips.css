@@ -1,0 +1,34 @@
+.rapidos {
+  display: flex;
+  gap: var(--e-2);
+  scrollbar-width: none;
+  padding: 3px;
+}
+.rapidos button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--contorno);
+  border-radius: var(--raio);
+  background: transparent;
+  font-weight: var(--forte);
+}
+.rapidos [aria-pressed=true] {
+  background: var(--escolha);
+  border-color: var(--escolha);
+  color: var(--sobre-escolha);
+}
+@media (forced-colors: active) {
+  .rapidos [aria-pressed=true] {
+    forced-color-adjust: none;
+    border-color: SelectedItem;
+    background: SelectedItem;
+    color: SelectedItemText;
+  }
+}
+@media (max-width: 56.25em) {
+  .rapidos {
+    order: 4;
+    width: 100%;
+  }
+}

@@ -1,0 +1,659 @@
+/* A conversa. Serve o painel e a página: adapta-se à largura que tiver. */
+chat-view {
+  --chat-coluna: 30rem; /* Cerca de 65 caracteres por linha. */
+  --chat-lateral: var(--e-5);
+  display: grid;
+  grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr);
+  min-height: 0;
+  container: conversa / inline-size;
+}
+.chat-zona {
+  container-type: size;
+  outline-offset: -3px;
+  scrollbar-gutter: stable both-edges;
+}
+/* O esbatimento fica na folga acima da pergunta presa, sem a tapar. */
+.chat-zona[data-mais~=inicio] {
+  --f-inicio: var(--e-4);
+}
+.chat-zona[data-mais~=fim] {
+  --f-fim: var(--e-5);
+}
+.chat-fio,
+.chat-saltos,
+.chat-escrever {
+  width: 100%;
+  max-width: calc(var(--chat-coluna) + 2 * var(--chat-lateral));
+  margin-inline: auto;
+  padding-inline: var(--chat-lateral);
+}
+.chat-saltos,
+.chat-escrever {
+  max-width: calc(var(--chat-coluna) + 2 * (var(--chat-lateral) + var(--chat-barra, 0px)));
+  padding-inline: calc(var(--chat-lateral) + var(--chat-barra, 0px));
+}
+/* A última troca ocupa a zona toda: a pergunta chega ao topo antes de haver resposta, e nada salta quando ela acaba. */
+.chat-turno {
+  padding-bottom: var(--e-6);
+}
+.chat-turno:first-child {
+  padding-top: var(--e-4);
+}
+.chat-turno:last-child {
+  min-height: calc(100cqh - var(--e-4));
+}
+.chat-turno:first-child:last-child {
+  min-height: 100cqh;
+}
+/* Pergunta */
+.chat-pergunta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--e-1);
+}
+.chat-balao {
+  min-width: 0;
+  max-width: 85%;
+  padding: var(--e-3) var(--e-4);
+  border: 1px solid transparent; /* Visível só em alto contraste. */
+  border-radius: var(--raio-g);
+  background: var(--suave);
+}
+.chat-balao h3 {
+  font-size: var(--t-normal);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-wrap: wrap;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-balao .chat-recolhida {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.chat-balao button,
+.chat-texto-botao {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-pequeno);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Só na última pergunta. O lugar fica guardado, para o balão não mudar de sítio. */
+.chat-turno:not(:last-child) [data-acao=editar],
+[data-ocupado] [data-acao=editar] {
+  visibility: hidden;
+}
+/* Resposta: texto aberto, sobre o fundo. */
+.chat-resposta {
+  position: relative;
+  padding-top: var(--e-5);
+}
+.chat-texto {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.chat-texto > * + * {
+  margin-top: var(--e-4);
+}
+.chat-texto :is(h4, h5) {
+  margin-bottom: 0;
+  font-weight: var(--forte);
+  line-height: 1.3;
+  text-wrap: wrap;
+}
+.chat-texto h4 {
+  font-size: var(--t-destaque);
+  letter-spacing: -.01em;
+}
+.chat-texto h5 {
+  font-size: var(--t-normal);
+}
+.chat-texto * + h4 {
+  margin-top: var(--e-6);
+}
+.chat-texto * + h5 {
+  margin-top: var(--e-5);
+}
+.chat-texto :is(h4, h5) + * {
+  margin-top: var(--e-2);
+}
+.chat-texto :is(ul, ol) {
+  margin-bottom: 0;
+  padding-left: var(--e-5);
+}
+.chat-texto li + li,
+.chat-texto li > :is(ul, ol) {
+  margin-top: var(--e-2);
+}
+.chat-texto li {
+  padding-left: var(--e-1);
+}
+.chat-texto li::marker {
+  color: var(--tinta-2);
+}
+.chat-texto strong {
+  font-weight: var(--forte);
+}
+.chat-texto a {
+  text-decoration-color: var(--contorno);
+  text-underline-offset: 4px;
+}
+.chat-texto a:hover {
+  text-decoration-color: currentColor;
+}
+.chat-texto blockquote {
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding-left: var(--e-4);
+  border-left: 2px solid var(--luz);
+  color: var(--tinta-2);
+}
+.chat-texto hr {
+  border: 0;
+  border-top: 1px solid var(--linha);
+  margin-block: var(--e-5) 0;
+}
+.chat-texto pre {
+  margin-bottom: 0;
+  padding: var(--e-4);
+  border-radius: var(--raio);
+  background: var(--suave);
+  font-size: var(--t-pequeno);
+  overflow-wrap: normal;
+}
+.chat-texto code {
+  padding: .1em .3em;
+  border-radius: 4px;
+  background: var(--suave);
+  font-size: .9em;
+}
+/* Colunas de largura igual: não se mexem enquanto as linhas chegam. */
+.chat-texto table {
+  width: 100%;
+  min-width: calc(var(--colunas) * 6.5rem);
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.chat-texto :is(th, td) {
+  padding: var(--e-3) var(--e-3) var(--e-3) 0;
+  border-bottom: 1px solid var(--linha);
+  line-height: 1.4;
+  text-align: left;
+  vertical-align: top;
+}
+.chat-texto th {
+  padding-block: var(--e-2);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+  font-weight: 400;
+}
+/* Cada palavra esbate e desce 4 px. Continua a ser texto corrido, por isso não muda a quebra das linhas. */
+.chat-palavra {
+  position: relative;
+  animation: chat-palavra .24s ease-out both;
+}
+@keyframes chat-palavra {
+  from {
+    top: -4px;
+    opacity: 0;
+  }
+  to {
+    top: 0;
+    opacity: 1;
+  }
+}
+/* À espera: a luz do farol, no lugar da primeira palavra. */
+.chat-espera {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: calc(1.65 * var(--t-normal));
+}
+.chat-espera i {
+  width: 10px;
+  height: 10px;
+  border: 5px solid var(--luz);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-espera i {
+    animation: chat-espera .8s ease-in-out infinite alternate;
+  }
+  .chat-entra {
+    animation: chat-entra .24s ease-out;
+  }
+  @keyframes chat-espera {
+    to {
+      opacity: .25;
+    }
+  }
+  @keyframes chat-entra {
+    from {
+      opacity: 0;
+    }
+  }
+}
+/* Depois do texto */
+.chat-depois > * {
+  margin: var(--e-3) 0 0;
+}
+.chat-ligacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e-5);
+}
+.chat-ligacoes :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: var(--forte);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.chat-aviso {
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.chat-falhou {
+  color: var(--erro);
+  font-size: var(--t-normal);
+}
+/* Os ícones alinham com o texto: o alvo de toque sai para fora da coluna. */
+.chat-depois > .chat-acoes {
+  display: flex;
+  margin: var(--e-1) 0 0 calc(-1 * var(--e-3));
+}
+.chat-saltos [aria-disabled=true] {
+  opacity: .35;
+  cursor: default;
+}
+.chat-depois > .chat-sugestoes {
+  margin-top: var(--e-4);
+  padding: 0;
+  list-style: none;
+}
+.chat-sugestoes button,
+.chat-vazio button {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--e-2) 0;
+  border: 0;
+  border-top: 1px solid var(--linha);
+  background: none;
+  text-align: left;
+}
+.chat-sugestoes li:last-child button,
+.chat-vazio li:last-child button {
+  border-bottom: 1px solid var(--linha);
+}
+@media (hover: hover) {
+  .chat-sugestoes button:hover,
+  .chat-vazio button:hover {
+    border-color: var(--contorno);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+/* Início: a identidade, uma vez. */
+.chat-vazio {
+  display: none;
+  align-content: center;
+  width: 100%;
+  max-width: calc(var(--chat-coluna) + 2 * var(--chat-lateral));
+  min-height: 100cqh;
+  margin-inline: auto;
+  padding: var(--e-5) var(--chat-lateral);
+}
+[data-vazio] .chat-vazio {
+  display: grid;
+}
+[data-vazio] :is(.chat-fio, .chat-saltos) {
+  display: none;
+}
+.chat-farol {
+  width: 100%;
+  max-width: 20rem;
+  margin-bottom: var(--e-5);
+}
+.chat-vazio h2 {
+  font-size: var(--t-seccao);
+}
+.chat-vazio p {
+  margin-block: var(--e-2) var(--e-5);
+  color: var(--tinta-2);
+}
+.chat-vazio ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chat-vazio .icone {
+  color: var(--tinta-2);
+}
+/* Saltos: uma linha própria, para nunca taparem o texto. */
+.chat-saltos {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  visibility: hidden;
+}
+[data-saltos] .chat-saltos {
+  visibility: visible;
+}
+.chat-saltos .chat-discreto:first-child {
+  margin-left: calc(-1 * var(--e-3));
+}
+.chat-fim {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-pequeno);
+  font-weight: var(--forte);
+}
+/* Escrever */
+.chat-escrever {
+  padding-bottom: calc(var(--e-3) + var(--seguro));
+}
+.chat-campo {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--e-2);
+  padding: var(--e-1);
+  border: 1px solid var(--contorno);
+  border-radius: calc(var(--raio) + var(--e-1));
+  background: var(--superficie);
+}
+.chat-campo:focus-within {
+  border-color: var(--acao);
+  box-shadow: 0 0 0 1px var(--acao);
+}
+.chat-campo textarea {
+  --esbate-zona: 10px;
+  flex: 1;
+  field-sizing: content;
+  min-width: 0;
+  min-height: 44px;
+  max-height: calc(6lh + 20px); /* Seis linhas. */
+  padding: 10px var(--e-3);
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  font-size: max(16px, var(--t-normal));
+  line-height: 24px;
+}
+[data-text=grande] .chat-campo textarea,
+[data-text=maior] .chat-campo textarea {
+  line-height: 1.5;
+}
+.chat-enviar {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.chat-enviar[aria-disabled=true] {
+  background: var(--suave);
+  color: var(--tinta-2);
+  cursor: default;
+}
+.chat-nota {
+  margin-top: var(--e-2);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.chat-a-editar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--t-pequeno);
+}
+.chat-a-editar button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@container conversa (max-width: 26rem) {
+  .chat-fio,
+  .chat-saltos,
+  .chat-escrever,
+  .chat-vazio {
+    --chat-lateral: var(--e-4);
+  }
+  .chat-farol {
+    max-width: 15rem;
+  }
+}
+/* Pouca altura, como com o teclado aberto: o espaço é para a conversa. */
+@media (max-height: 25em) {
+  .chat-escrever .chat-nota,
+  .chat-farol {
+    display: none;
+  }
+  .chat-escrever {
+    padding-bottom: calc(var(--e-1) + var(--seguro));
+  }
+}
+[data-teclado] :is(.chat-escrever .chat-nota, .chat-farol) {
+  display: none;
+}
+[data-teclado] .chat-escrever {
+  padding-bottom: var(--e-2);
+}
+/* Lista de conversas */
+chat-list {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-height: 0;
+}
+.chat-lista h2 {
+  padding: var(--e-4) var(--e-3) var(--e-1);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.chat-lista > .chat-nota {
+  padding: var(--e-3);
+}
+.chat-lista ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chat-lista li {
+  display: flex;
+  border-radius: var(--raio);
+}
+.chat-lista li:has([aria-current]) {
+  background: var(--suave);
+}
+.chat-abrir {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--e-2) 0 var(--e-2) var(--e-3);
+  border: 0;
+  background: none;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (hover: hover) {
+  .chat-lista .chat-discreto {
+    opacity: 0;
+  }
+  .chat-lista li:is(:hover, :focus-within) .chat-discreto {
+    opacity: 1;
+  }
+  .chat-abrir:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.chat-confirmar {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--e-4);
+  padding-inline: var(--e-3);
+}
+.chat-confirmar button {
+  min-height: 44px;
+  outline-offset: -2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: var(--forte);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.chat-confirmar [data-fazer=apagar] {
+  color: var(--erro);
+}
+.chat-lista-fim {
+  padding: var(--e-2) var(--e-3) 0;
+}
+.chat-lista-fim .chat-confirmar {
+  padding: 0;
+}
+/* Ecrã inteiro: a página é a conversa. As barras do site saem enquanto <html> tiver data-ecra-inteiro. */
+chat-page {
+  display: grid;
+  grid-template: minmax(0, 1fr) / 17rem minmax(0, 1fr);
+  min-height: 0;
+}
+[data-ecra-inteiro] {
+  body {
+    min-height: 0;
+    height: 100dvh;
+    padding-bottom: 0;
+  }
+  main {
+    display: grid;
+    min-height: 0;
+  }
+  :is(app-footer, app-tabbar, .desvanecer-pagina) {
+    display: none;
+  }
+}
+.chat-lado {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: var(--e-2);
+  min-height: 0;
+  padding: var(--e-4) var(--e-3);
+  border-right: 1px solid var(--linha);
+}
+.chat-nova {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 44px;
+  padding: 0 var(--e-3);
+  border: 0;
+  border-radius: var(--raio);
+  background: none;
+  font-weight: var(--forte);
+}
+@media (hover: hover) {
+  .chat-nova:hover {
+    background: var(--suave);
+  }
+}
+.chat-principal {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+}
+.chat-topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding-inline: var(--e-5);
+}
+.chat-topo h1 {
+  min-width: 0;
+  font-size: var(--t-normal);
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  outline: 0;
+}
+.chat-topo button {
+  display: none;
+}
+.chat-folha-corpo {
+  flex: 1;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 12rem;
+  padding: 0 var(--e-3) calc(var(--e-4) + var(--seguro));
+}
+@media (max-width: 56.25em), (max-height: 25em) {
+  chat-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chat-lado {
+    display: none;
+  }
+  .chat-topo {
+    justify-content: flex-start;
+    min-height: 0;
+    padding: calc(var(--e-1) + env(safe-area-inset-top)) var(--e-1) var(--e-1);
+  }
+  .chat-topo h1 {
+    flex: 1;
+  }
+  .chat-topo button {
+    display: grid;
+  }
+  [data-ecra-inteiro] {
+    app-header {
+      display: none;
+    }
+    /* Presa ao que se vê: o teclado encolhe a conversa em vez de a tapar. */
+    body {
+      position: fixed;
+      inset: var(--chat-topo, 0) 0 auto;
+      height: var(--chat-alto, 100dvh);
+    }
+  }
+}
+.chat-limite {
+  margin: var(--e-1) 0 0;
+  color: var(--erro);
+  font-size: var(--t-pequeno);
+  font-weight: var(--forte);
+}
+.chat-limite:empty {
+  display: none;
+}

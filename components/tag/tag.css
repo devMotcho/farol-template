@@ -1,0 +1,31 @@
+.etiqueta {
+  padding: 3px 9px;
+  border-radius: min(var(--raio),8px);
+  background: var(--suave);
+}
+.estado {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e-2);
+  font-weight: var(--forte);
+}
+.estado::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-inline: 3px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.estado.aberto {
+  color: var(--positivo);
+}
+.estado.aberto::before {
+  background: currentColor;
+}
+@media (forced-colors: active) {
+  .estado.aberto::before {
+    border-width: 5px;
+  }
+}

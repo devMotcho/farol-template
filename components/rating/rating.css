@@ -1,0 +1,102 @@
+/* A luz sobre branco não chega a 3:1: no claro, as estrelas são da cor da tinta; no escuro, da luz. */
+.estrelas {
+  --estrela: light-dark(var(--tinta), var(--luz));
+  flex: none;
+  width: 6.25em;
+  height: 1.25em;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.estrelas-uma {
+  width: 1.25em;
+}
+.estrelas-vazias {
+  stroke: var(--contorno);
+}
+.estrelas-cheias {
+  fill: var(--estrela);
+  stroke: var(--estrela);
+}
+.classificacao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+.classificacao strong {
+  font-weight: var(--forte);
+}
+.nota-dada {
+  font-size: var(--t-pequeno);
+}
+/* Escolher: cinco alvos de 44 px e, ao lado, a palavra da nota escolhida. */
+.classificar-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--e-3);
+}
+.classificar-notas {
+  display: flex;
+  margin-left: calc(-1 * var(--e-2)); /* O desenho, e não o alvo, alinha com a etiqueta. */
+}
+.classificar label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--raio);
+}
+.classificar input[type=radio] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.classificar .estrelas {
+  width: 28px;
+  height: 28px;
+  stroke: var(--contorno);
+}
+.classificar label:has(:checked) .estrelas,
+.classificar label:has(~ label :checked) .estrelas {
+  fill: var(--estrela);
+  stroke: var(--estrela);
+}
+.classificar label:has(:focus-visible) {
+  outline: 3px solid var(--acao);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .classificar label:hover {
+    background: var(--suave);
+  }
+}
+.classificar-palavra {
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.classificar-palavra span {
+  display: none;
+}
+.classificar:not(:has(:checked)) .classificar-palavra span:nth-child(1),
+.classificar:has([value="1"]:checked) .classificar-palavra span:nth-child(2),
+.classificar:has([value="2"]:checked) .classificar-palavra span:nth-child(3),
+.classificar:has([value="3"]:checked) .classificar-palavra span:nth-child(4),
+.classificar:has([value="4"]:checked) .classificar-palavra span:nth-child(5),
+.classificar:has([value="5"]:checked) .classificar-palavra span:nth-child(6) {
+  display: inline;
+}
+.classificar:has(:checked) .classificar-palavra {
+  color: var(--tinta);
+  font-weight: var(--forte);
+}
+@media (forced-colors: active) {
+  .estrelas {
+    --estrela: CanvasText;
+  }
+}

@@ -1,0 +1,131 @@
+partner-list {
+  display: block;
+}
+.parceiros-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-4) var(--e-5);
+  margin-bottom: var(--e-5);
+}
+.parceiros-topo h2 {
+  flex: 1 1 auto;
+}
+.parceiros-topo form {
+  flex: 0 1 340px;
+}
+/* O nome do grupo continua disponível para leitores de ecrã. */
+.parceiros-topo legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.parceiros-comandos {
+  display: flex;
+  gap: var(--e-2);
+}
+.parceiros-comandos .botao-icone {
+  border-color: var(--contorno);
+}
+.parceiros-comandos .anterior .icone {
+  rotate: 180deg;
+}
+/* Com muitos tipos, o filtro passa para a linha seguinte em vez de sair do ecrã. */
+.parceiros-topo .segmentos {
+  flex-wrap: wrap;
+}
+/* As filas ocupam a largura do ecrã: a rede continua para lá da página. */
+.parceiros-filas {
+  display: grid;
+  gap: var(--e-5);
+  margin-inline: calc(50% - 50vw);
+}
+.parceiros {
+  overflow: hidden;
+  cursor: grab;
+}
+.parceiros:active {
+  cursor: grabbing;
+}
+.parceiros > ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.parceiros li {
+  flex: 0 0 auto;
+  max-width: 85vw;
+  padding-right: var(--e-7);
+}
+.parceiro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: center;
+  column-gap: var(--e-4);
+  line-height: 1.35;
+  user-select: none;
+  text-decoration: none;
+}
+.parceiro strong {
+  align-self: end;
+  font-weight: var(--forte);
+}
+.parceiro strong + span {
+  align-self: start;
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+/* Só o que tem endereço se sublinha. */
+a.parceiro strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+a.parceiro:focus-visible {
+  outline-offset: -3px;
+}
+.parceiro-marca {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--raio-g);
+  background: var(--suave);
+  font-size: var(--t-destaque);
+  font-weight: var(--forte);
+}
+.parceiros:nth-child(even) .parceiro-marca {
+  background: var(--suave-luz);
+}
+.parceiros li .parceiro-marca:has(img) {
+  width: 112px;
+  background: #fff;
+}
+.parceiro-marca img {
+  max-width: 100%;
+  height: 72px;
+  padding: var(--e-3);
+  object-fit: contain;
+}
+@media (max-width: 56.25em) {
+  .parceiros-topo form {
+    flex: 1 1 100%;
+  }
+  .parceiros li {
+    padding-right: var(--e-6);
+  }
+  .parceiro-marca {
+    width: 60px;
+    height: 60px;
+  }
+}
+@media (forced-colors: active) {
+  .parceiro-marca {
+    border: 1px solid;
+  }
+}

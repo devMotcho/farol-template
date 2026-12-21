@@ -1,0 +1,40 @@
+#aviso {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(var(--abas) + var(--seguro) + 20px);
+  translate: -50% 20px;
+  opacity: 0;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  padding: 12px 18px;
+  border-radius: var(--raio);
+  background: var(--tinta);
+  color: var(--fundo);
+  transition: .2s;
+}
+#aviso.visivel {
+  opacity: 1;
+  translate: -50% 0;
+}
+.demo {
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--raio);
+  background: var(--suave-luz);
+  font-size: var(--t-pequeno);
+}
+#aviso a {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+  margin-left: var(--e-2);
+  color: inherit;
+  font-weight: var(--forte);
+  pointer-events: auto;
+}
+/* O aviso deixa passar os toques; os botões não. */
+.aviso-acoes {
+  margin-top: 10px;
+  pointer-events: auto;
+}

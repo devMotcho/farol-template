@@ -1,0 +1,107 @@
+.cartao:active {
+  scale: .98;
+}
+.cartoes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--e-5);
+}
+.cartao {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: var(--e-5);
+  border-radius: var(--raio-g);
+  background: var(--suave);
+  text-decoration: none;
+}
+.cartao {
+  transition: translate .15s,box-shadow .15s;
+}
+li:nth-child(even) > .cartao {
+  background: var(--suave-luz);
+}
+.cartao:hover {
+  translate: 0 -2px;
+}
+.cartao:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cartao-icone {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 14px;
+  border-radius: var(--raio);
+  background: var(--marca);
+  color: #fff;
+}
+.cartao-icone .icone {
+  width: 27px;
+  height: 27px;
+}
+.cartao strong {
+  font-size: var(--t-destaque);
+  font-weight: var(--forte);
+  line-height: 1.25;
+}
+.cartao-fim {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--tinta-2);
+}
+@media (min-width: 56.26em) {
+  .cartoes {
+    overflow: visible;
+  }
+}
+@media (max-width: 56.25em) {
+  .cartoes {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(39vw, 210px);
+    gap: 10px;
+    margin-inline: -20px;
+    padding: 4px 20px;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+  }
+  .cartoes > li {
+    scroll-snap-align: start;
+  }
+  .cartao {
+    padding: 16px;
+  }
+  .cartao strong {
+    font-size: 1rem;
+  }
+  .cartao-icone {
+    width: 46px;
+    height: 46px;
+  }
+  .cartao-fim {
+    align-self: end;
+    font-size: var(--t-pequeno);
+  }
+}
+.cartao .cena-cartao {
+  width: calc(100% + 48px);
+  margin: -24px -24px 12px;
+  padding: 18px 18px 0;
+}
+@media (max-width: 56.25em) {
+  .cartao .cena-cartao {
+    width: calc(100% + 32px);
+    margin: -16px -16px 10px;
+    padding: 12px 10px 0;
+  }
+}

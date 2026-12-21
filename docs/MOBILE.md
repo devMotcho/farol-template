@@ -6,7 +6,7 @@ Até 900 px, a navegação passa para cinco separadores em baixo, e os filtros, 
 
 O projeto inclui manifesto, ícones e funcionamento offline depois da primeira visita. A instalação num telemóvel requer HTTPS. Em iPhone: Partilhar → Adicionar ao ecrã principal.
 
-A cópia offline é atualizada em cada visita com rede. Ao acrescentar ou retirar ficheiros, atualize `FILES` e `CACHE` em `sw.js`. Dentro do Capacitor, o service worker não é registado.
+O site publicado abre a partir da cópia guardada, por isso funciona com rede fraca. **Em cada publicação, mesmo só de textos, aumente `CACHE` em `sw.js`;** sem isso, quem já visitou o site não recebe as alterações. Depois aparece “Nova versão disponível”, e a pessoa decide quando atualizar. Ao acrescentar ou retirar ficheiros, atualize também `FILES`. Dentro do Capacitor, o service worker não é registado.
 
 ## Passar para as lojas
 

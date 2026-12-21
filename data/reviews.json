@@ -1,0 +1,103 @@
+{
+  "s01": {
+    "reviews": [
+      {"id": "s01-r1", "name": "Marta L.", "rating": 5, "at": "2026-12-12", "text": "Tinha uma fuga debaixo do lava-loiça. Veio na manhã seguinte, resolveu em meia hora e mostrou-me a peça gasta.", "useful": 6},
+      {"id": "s01-r2", "name": "Henrique P.", "rating": 4, "at": "2026-11-28", "text": "Trabalho bem feito e casa limpa no fim. Só chegou vinte minutos depois da hora, mas avisou."},
+      {"id": "s01-r3", "name": "Sónia Castro", "rating": 2, "at": "2026-11-09", "text": "A torneira voltou a pingar ao fim de uma semana. Acabaram por voltar sem cobrar, mas perdi duas manhãs de trabalho.", "useful": 9},
+      {"id": "s01-a3", "parent": "s01-r3", "name": "Torneira Certa", "at": "2026-11-10", "text": "Tem razão, Sónia, e pedimos desculpa. O vedante vinha com defeito. Passámos a testar cada peça antes de sair de casa do cliente.", "owner": true},
+      {"id": "s01-r4", "name": "Avelino", "rating": 5, "at": "2026-10-17", "text": "Trocou a loiça toda da casa de banho dos meus pais. Explicou-lhes tudo com paciência.", "useful": 3},
+      {"id": "s01-r5", "name": "Catarina V.", "rating": 5, "at": "2026-09-30", "text": "Orçamento claro antes de começar e o valor final foi o combinado.", "useful": 4},
+      {"id": "s01-r6", "name": "Nuno Bastos", "rating": 3, "at": "2026-08-21", "text": "Vivo num prédio antigo e chamei-os por causa de um entupimento que já vinha de trás. O primeiro técnico tentou desentupir com a mola, disse que estava resolvido e no dia seguinte estava igual. Na segunda visita trouxeram outra máquina e aí sim, ficou bem.\n\nNão me cobraram a segunda deslocação, o que achei correto. Mas gostava que tivessem avaliado melhor da primeira vez, porque a cozinha esteve parada dois dias com crianças pequenas em casa. Pelo trabalho final dava quatro, pelo tempo perdido fico-me pelo três.", "useful": 2},
+      {"id": "s01-r7", "name": "Ilda", "rating": 5, "at": "2026-07-04", "text": "Simpático e rápido."},
+      {"id": "s01-r8", "name": "Diogo M.", "rating": 4, "at": "2026-05-19", "text": "Bom serviço. O pagamento é só em dinheiro ou por transferência, convém saber.", "useful": 5}
+    ],
+    "questions": [
+      {"id": "s01-q1", "name": "Raquel", "at": "2026-12-05", "text": "Fazem deslocações a Almada?", "useful": 2},
+      {"id": "s01-qa1", "parent": "s01-q1", "name": "Torneira Certa", "at": "2026-12-06", "text": "Por agora só em Lisboa, Raquel.", "owner": true},
+      {"id": "s01-q2", "name": "Tomás R.", "at": "2026-10-22", "text": "A deslocação é paga mesmo que não avance com a reparação?", "useful": 7},
+      {"id": "s01-qa2", "parent": "s01-q2", "name": "Torneira Certa", "at": "2026-10-22", "text": "O orçamento por fotografia é gratuito. Se formos a casa, a deslocação custa 15 € e desconta no trabalho.", "owner": true},
+      {"id": "s01-qb2", "parent": "s01-q2", "name": "Catarina V.", "at": "2026-10-24", "text": "Comigo foi assim, descontaram."}
+    ]
+  },
+  "s02": {
+    "reviews": [
+      {"id": "s02-r1", "name": "Beatriz N.", "rating": 5, "at": "2026-12-02", "text": "Refez o quadro da minha casa e deixou tudo identificado. Finalmente sei que disjuntor é qual.", "useful": 4},
+      {"id": "s02-r2", "name": "Jorge Pinho", "rating": 5, "at": "2026-10-11", "text": "Explicou o que era urgente e o que podia esperar. Não tentou vender nada a mais.", "useful": 8},
+      {"id": "s02-r3", "name": "Lia", "rating": 4, "at": "2026-08-29", "text": "Boa instalação dos candeeiros. Demorou duas semanas a ter vaga."},
+      {"id": "s02-r4", "name": "Fernando A.", "rating": 3, "at": "2026-06-15", "text": "O trabalho ficou bom, mas tive de insistir para receber a fatura.", "useful": 3},
+      {"id": "s02-a4", "parent": "s02-r4", "name": "Fio Terra", "at": "2026-06-17", "text": "Obrigado pelo aviso, Fernando. Agora a fatura segue por email no próprio dia.", "owner": true}
+    ],
+    "questions": [
+      {"id": "s02-q1", "name": "Patrícia G.", "at": "2026-11-18", "text": "Instalam carregadores para carros elétricos em garagens de condomínio?", "useful": 3}
+    ]
+  },
+  "s03": {
+    "reviews": [
+      {"id": "s03-r1", "name": "Olívia S.", "rating": 4, "at": "2026-11-20", "text": "Paredes lisas e cantos bem feitos. O cheiro da tinta durou uns dias."},
+      {"id": "s03-r2", "name": "Rui Teles", "rating": 2, "at": "2026-09-08", "text": "Ficou bem pintado, mas a obra passou de três para oito dias e quase nunca me avisaram.", "useful": 6},
+      {"id": "s03-r3", "name": "Joana F.", "rating": 5, "at": "2026-07-22", "text": "Ajudaram a escolher a cor com amostras na parede. Adorei o resultado.", "useful": 2}
+    ]
+  },
+  "s06": {
+    "reviews": [
+      {"id": "s06-r1", "name": "Mãe do Vasco", "rating": 5, "at": "2026-12-15", "text": "O meu filho passou de ter medo da Matemática a pedir mais exercícios.", "useful": 11},
+      {"id": "s06-r2", "name": "Inês Duarte", "rating": 5, "at": "2026-11-03", "text": "Preparou-me para o exame em dois meses. Muito organizado.", "useful": 5},
+      {"id": "s06-r3", "name": "Samuel", "rating": 5, "at": "2026-06-30", "text": "Explica de outra maneira quando não percebemos à primeira."},
+      {"id": "s06-r4", "name": "Teresa B.", "rating": 4, "at": "2026-04-12", "text": "Muito bom professor. Seria útil ter mais horários ao fim do dia.", "useful": 1},
+      {"id": "s06-r5", "name": "Gonçalo", "rating": 5, "at": "2026-02-08", "text": "Vale a pena."}
+    ],
+    "questions": [
+      {"id": "s06-q1", "name": "Aida", "at": "2026-11-26", "text": "Dão apoio a alunos do 5.º ano?", "useful": 1},
+      {"id": "s06-qa1", "parent": "s06-q1", "name": "Lição Aberta", "at": "2026-11-27", "text": "Sim, do 5.º ao 12.º ano.", "owner": true}
+    ]
+  },
+  "s07": {
+    "reviews": [
+      {"id": "s07-r1", "name": "Leonor", "rating": 5, "at": "2026-10-05", "text": "Comecei aos 52 anos e nunca me senti fora do lugar.", "useful": 7},
+      {"id": "s07-r2", "name": "Paulo Reis", "rating": 3, "at": "2026-05-27", "text": "Boas aulas, mas a sala é fria no inverno e ouve-se a turma do lado.", "useful": 2}
+    ]
+  },
+  "s10": {
+    "reviews": [
+      {"id": "s10-r1", "name": "Cristina O.", "rating": 5, "at": "2026-11-30", "text": "Recuperou as fotografias de um disco que eu já dava como perdido.", "useful": 9},
+      {"id": "s10-r2", "name": "Alberto", "rating": 1, "at": "2026-09-17", "text": "Três semanas com o portátil e devolveram-no igual. Cobraram o diagnóstico, que não sabia que era pago.", "useful": 12},
+      {"id": "s10-a2", "parent": "s10-r2", "name": "Bit a Bit", "at": "2026-09-18", "text": "Lamentamos a demora, Alberto. A peça já não se fabrica. O preço do diagnóstico está agora escrito na folha de entrada, e devolvemos-lhe o valor.", "owner": true},
+      {"id": "s10-b2", "parent": "s10-r2", "name": "Alberto", "at": "2026-09-25", "text": "Confirmo que devolveram."},
+      {"id": "s10-r3", "name": "Vera M.", "rating": 4, "at": "2026-08-02", "text": "Rápidos a trocar o ecrã. Preço justo.", "useful": 1}
+    ]
+  },
+  "s12": {
+    "reviews": [
+      {"id": "s12-r1", "name": "Café Central", "rating": 5, "at": "2026-10-29", "text": "Site simples, como pedimos, e ensinaram-nos a mudar a ementa.", "useful": 3},
+      {"id": "s12-r2", "name": "Hugo L.", "rating": 4, "at": "2026-07-14", "text": "Bom resultado. Uma das revisões demorou mais do que o previsto."}
+    ]
+  },
+  "s15": {
+    "reviews": [
+      {"id": "s15-r1", "name": "Sara e Miguel", "rating": 5, "at": "2026-09-21", "text": "Quase não demos por ela durante a festa, e apanhou os momentos todos.", "useful": 6},
+      {"id": "s15-r2", "name": "Dulce", "rating": 4, "at": "2026-06-03", "text": "Fotografias lindas. A entrega levou seis semanas, conte com isso.", "useful": 8},
+      {"id": "s15-r3", "name": "António V.", "rating": 3, "at": "2026-03-16", "text": "Boas fotografias de grupo, mas poucas da cerimónia.", "useful": 2}
+    ],
+    "questions": [
+      {"id": "s15-q1", "name": "Mafalda", "at": "2026-12-09", "text": "Entregam também as fotografias sem edição?"}
+    ]
+  },
+  "s18": {
+    "reviews": [
+      {"id": "s18-r1", "name": "Dona do Faísca", "rating": 5, "at": "2026-12-18", "text": "Manda sempre uma fotografia do passeio. O Faísca já espera à porta.", "useful": 4},
+      {"id": "s18-r2", "name": "Bruno T.", "rating": 5, "at": "2026-10-08", "text": "Pontual e muito cuidadosa com um cão idoso.", "useful": 3},
+      {"id": "s18-r3", "name": "Marisa", "rating": 4, "at": "2026-08-13", "text": "Correu bem durante as férias. Só falhou um passeio por causa da chuva."}
+    ]
+  },
+  "s21": {
+    "reviews": [
+      {"id": "s21-r1", "name": "Filipe", "rating": 4, "at": "2026-11-14", "text": "Afinou a bicicleta em dois dias. Ficou como nova.", "useful": 2},
+      {"id": "s21-r2", "name": "Clara N.", "rating": 2, "at": "2026-10-01", "text": "Marquei a recolha e esqueceram-se. Quando apareceram, o trabalho foi bom.", "useful": 4}
+    ]
+  },
+  "s26": {
+    "reviews": [
+      {"id": "s26-r1", "name": "Gil", "rating": 5, "at": "2026-12-01", "text": "Apareceu no próprio dia e resolveu."}
+    ]
+  }
+}

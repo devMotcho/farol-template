@@ -3,9 +3,15 @@
     "id": "s01",
     "name": "Torneira Certa",
     "category": "casa",
+    "specialty": "canalizacao",
     "district": "lisboa",
     "town": "lisboa",
     "summary": "Canalização e pequenas fugas",
+    "does": [
+      "Fugas em torneiras, canos e autoclismos",
+      "Troca de torneiras e loiças",
+      "Desentupimentos simples"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -27,9 +33,15 @@
     "id": "s02",
     "name": "Fio Terra",
     "category": "casa",
+    "specialty": "eletricidade",
     "district": "porto",
     "town": "porto",
     "summary": "Instalações elétricas e quadros",
+    "does": [
+      "Tomadas, interruptores e candeeiros",
+      "Revisão de quadros elétricos",
+      "Instalações em remodelações"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -50,9 +62,15 @@
     "id": "s03",
     "name": "Parede Nova",
     "category": "casa",
+    "specialty": "pintura",
     "district": "braga",
     "town": "braga",
     "summary": "Pintura interior e exterior",
+    "does": [
+      "Interiores: salas, quartos e tetos",
+      "Exteriores: fachadas e muros",
+      "Preparação e proteção antes de pintar"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -73,9 +91,15 @@
     "id": "s04",
     "name": "Chão Limpo",
     "category": "casa",
+    "specialty": "limpeza",
     "district": "faro",
     "town": "faro",
     "summary": "Limpezas regulares e pós-obra",
+    "does": [
+      "Limpeza semanal ou quinzenal",
+      "Limpeza depois de obras",
+      "Vidros e áreas comuns"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -97,9 +121,15 @@
     "id": "s05",
     "name": "Oficina do Lar",
     "category": "casa",
+    "specialty": "montagem",
     "district": "coimbra",
     "town": "coimbra",
     "summary": "Montagem de móveis e reparações",
+    "does": [
+      "Montagem de móveis em caixa",
+      "Prateleiras e varões",
+      "Pequenos arranjos em portas e gavetas"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -120,9 +150,15 @@
     "id": "s06",
     "name": "Lição Aberta",
     "category": "aulas",
+    "specialty": "matematica",
     "district": "lisboa",
     "town": "lisboa",
     "summary": "Explicações de matemática e física",
+    "does": [
+      "Acompanhamento semanal",
+      "Preparação para testes e exames",
+      "Dúvidas pontuais, à distância"
+    ],
     "modes": [
       "presencial",
       "online"
@@ -144,9 +180,15 @@
     "id": "s07",
     "name": "Compasso Livre",
     "category": "aulas",
+    "specialty": "musica",
     "district": "porto",
     "town": "matosinhos",
     "summary": "Aulas de guitarra e piano",
+    "does": [
+      "Guitarra e piano, a partir do zero",
+      "Leitura de pauta e ritmo",
+      "Sessões individuais ou a dois"
+    ],
     "modes": [
       "presencial",
       "online"
@@ -169,9 +211,15 @@
     "id": "s08",
     "name": "Língua Solta",
     "category": "aulas",
+    "specialty": "linguas",
     "district": "coimbra",
     "town": "coimbra",
     "summary": "Inglês, francês e português",
+    "does": [
+      "Conversação para trabalho ou viagem",
+      "Gramática e escrita",
+      "Português para quem chega ao país"
+    ],
     "modes": [
       "online"
     ],
@@ -192,9 +240,15 @@
     "id": "s09",
     "name": "Caderno Azul",
     "category": "aulas",
+    "specialty": "estudo",
     "district": "braga",
     "town": "guimaraes",
     "summary": "Apoio ao estudo do 1.º ao 9.º ano",
+    "does": [
+      "Organização do estudo",
+      "Trabalhos da escola acompanhados",
+      "Preparação para testes"
+    ],
     "modes": [
       "presencial"
     ],
@@ -215,9 +269,15 @@
     "id": "s10",
     "name": "Bit a Bit",
     "category": "tecnologia",
+    "specialty": "computadores",
     "district": "lisboa",
     "town": "sintra",
     "summary": "Reparação de computadores",
+    "does": [
+      "Diagnóstico de avarias",
+      "Limpeza e troca de peças",
+      "Cópia e passagem de ficheiros"
+    ],
     "modes": [
       "presencial",
       "domicilio"
@@ -240,9 +300,15 @@
     "id": "s11",
     "name": "Rede Fina",
     "category": "tecnologia",
+    "specialty": "redes",
     "district": "porto",
     "town": "gaia",
     "summary": "Redes Wi-Fi para casa e loja",
+    "does": [
+      "Cobertura de sinal em todas as divisões",
+      "Configuração de routers e pontos de acesso",
+      "Separação entre rede de clientes e de trabalho"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -263,9 +329,15 @@
     "id": "s12",
     "name": "Página Um",
     "category": "tecnologia",
+    "specialty": "sites",
     "district": "braga",
     "town": "braga",
     "summary": "Sites para pequenos negócios",
+    "does": [
+      "Sites de apresentação e contacto",
+      "Textos e imagens organizados consigo",
+      "Atualizações depois da publicação"
+    ],
     "modes": [
       "online"
     ],
@@ -286,9 +358,15 @@
     "id": "s13",
     "name": "Ecrã Inteiro",
     "category": "tecnologia",
+    "specialty": "telemoveis",
     "district": "faro",
     "town": "loule",
     "summary": "Reparação de telemóveis",
+    "does": [
+      "Troca de ecrãs e baterias",
+      "Problemas de carregamento e som",
+      "Passagem de contactos e ficheiros"
+    ],
     "modes": [
       "presencial"
     ],
@@ -310,9 +388,15 @@
     "id": "s14",
     "name": "Mesa Posta",
     "category": "eventos",
+    "specialty": "catering",
     "district": "lisboa",
     "town": "oeiras",
     "summary": "Catering para grupos pequenos",
+    "does": [
+      "Almoços e jantares de grupo",
+      "Mesas para celebrações",
+      "Opções vegetarianas"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -333,9 +417,18 @@
     "id": "s15",
     "name": "Luz de Sala",
     "category": "eventos",
+    "specialty": "fotografia",
     "district": "porto",
     "town": "porto",
     "summary": "Fotografia de eventos",
+    "does": [
+      "Cobertura do evento do início ao fim",
+      "Retratos de grupo",
+      "Seleção e edição das imagens"
+    ],
+    "keywords": [
+      "casamento"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -356,9 +449,18 @@
     "id": "s16",
     "name": "Fita e Festa",
     "category": "eventos",
+    "specialty": "festas",
     "district": "coimbra",
     "town": "figueira",
     "summary": "Decoração e organização de festas",
+    "does": [
+      "Decoração por temas",
+      "Balões, mesas e cenários",
+      "Coordenação no próprio dia"
+    ],
+    "keywords": [
+      "casamento"
+    ],
     "modes": [
       "presencial",
       "domicilio"
@@ -381,9 +483,15 @@
     "id": "s17",
     "name": "Coreto",
     "category": "eventos",
+    "specialty": "som",
     "district": "faro",
     "town": "faro",
     "summary": "Som e música ao vivo",
+    "does": [
+      "Som para cerimónias e discursos",
+      "Atuações ao vivo",
+      "Montagem e desmontagem do equipamento"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -404,9 +512,15 @@
     "id": "s18",
     "name": "Pata Larga",
     "category": "animais",
+    "specialty": "passeios",
     "district": "lisboa",
     "town": "lisboa",
     "summary": "Passeios e visitas ao domicílio",
+    "does": [
+      "Passeios individuais ou em pequeno grupo",
+      "Visitas para dar comida e companhia",
+      "Combinação de horários fixos"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -427,9 +541,15 @@
     "id": "s19",
     "name": "Bigodes",
     "category": "animais",
+    "specialty": "tosquia",
     "district": "porto",
     "town": "gaia",
     "summary": "Tosquia e banho",
+    "does": [
+      "Banho, secagem e escovagem",
+      "Tosquia à máquina ou à tesoura",
+      "Corte de unhas"
+    ],
     "modes": [
       "presencial"
     ],
@@ -451,9 +571,15 @@
     "id": "s20",
     "name": "Casota Feliz",
     "category": "animais",
+    "specialty": "alojamento-animal",
     "district": "braga",
     "town": "guimaraes",
     "summary": "Alojamento de cães e gatos",
+    "does": [
+      "Estadias de um dia ou mais",
+      "Espaços separados para cães e gatos",
+      "Rotinas de alimentação combinadas"
+    ],
     "modes": [
       "presencial"
     ],
@@ -474,9 +600,15 @@
     "id": "s21",
     "name": "Pedal Norte",
     "category": "mobilidade",
+    "specialty": "oficina-bicicletas",
     "district": "porto",
     "town": "porto",
     "summary": "Oficina de bicicletas",
+    "does": [
+      "Travões, mudanças e pneus",
+      "Afinação e limpeza",
+      "Montagem de acessórios"
+    ],
     "modes": [
       "presencial"
     ],
@@ -497,9 +629,15 @@
     "id": "s22",
     "name": "Caixa Leve",
     "category": "mobilidade",
+    "specialty": "mudancas",
     "district": "lisboa",
     "town": "oeiras",
     "summary": "Mudanças e pequenos transportes",
+    "does": [
+      "Mudanças de um quarto ou de um apartamento",
+      "Transporte de móveis avulsos",
+      "Embalagem e proteção"
+    ],
     "modes": [
       "domicilio"
     ],
@@ -521,9 +659,15 @@
     "id": "s23",
     "name": "Roda Viva",
     "category": "mobilidade",
+    "specialty": "oficina-auto",
     "district": "coimbra",
     "town": "coimbra",
     "summary": "Revisões e pneus",
+    "does": [
+      "Mudança de óleo e filtros",
+      "Pneus, alinhamento e travões",
+      "Verificação antes da inspeção"
+    ],
     "modes": [
       "presencial"
     ],
@@ -544,9 +688,15 @@
     "id": "s24",
     "name": "Quilómetro Zero",
     "category": "mobilidade",
+    "specialty": "aluguer-bicicletas",
     "district": "faro",
     "town": "loule",
     "summary": "Aluguer de bicicletas",
+    "does": [
+      "Aluguer à hora ou ao dia",
+      "Tamanhos para adultos e crianças",
+      "Capacetes e cadeados"
+    ],
     "modes": [
       "presencial"
     ],
@@ -561,6 +711,96 @@
       ],
       "from": 8,
       "to": 18
+    }
+  },
+  {
+    "id": "s25",
+    "name": "Cano Direito",
+    "category": "casa",
+    "specialty": "canalizacao",
+    "district": "lisboa",
+    "town": "oeiras",
+    "summary": "Canalização para cozinhas e casas de banho",
+    "does": [
+      "Substituição de canos antigos",
+      "Ligação de máquinas e esquentadores",
+      "Fugas em paredes e pavimentos"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 42,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 8,
+      "to": 19
+    }
+  },
+  {
+    "id": "s26",
+    "name": "Luz Certa",
+    "category": "casa",
+    "specialty": "eletricidade",
+    "district": "lisboa",
+    "town": "lisboa",
+    "summary": "Pequenas reparações elétricas",
+    "does": [
+      "Tomadas e interruptores",
+      "Candeeiros e focos",
+      "Avarias no quadro elétrico"
+    ],
+    "modes": [
+      "domicilio"
+    ],
+    "priceFrom": 32,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 9,
+      "to": 20
+    }
+  },
+  {
+    "id": "s27",
+    "name": "Conta Comigo",
+    "category": "aulas",
+    "specialty": "matematica",
+    "district": "porto",
+    "town": "porto",
+    "summary": "Matemática do 5.º ao 12.º ano",
+    "does": [
+      "Preparação para testes e exames",
+      "Apoio aos trabalhos de casa",
+      "Aulas individuais ou em pares"
+    ],
+    "modes": [
+      "presencial",
+      "online"
+    ],
+    "priceFrom": 16,
+    "hours": {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 14,
+      "to": 20
     }
   }
 ]

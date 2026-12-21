@@ -4,20 +4,35 @@
   --letra:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
   --fundo:light-dark(var(--fundo-claro),var(--fundo-escuro));
   --superficie:light-dark(#fff,color-mix(in oklab,var(--fundo-escuro),white 7%));
-  --tinta:light-dark(var(--tinta-clara),#f1f5f4);
-  --tinta-2:light-dark(color-mix(in oklab,var(--tinta-clara),white 28%),#bac6c5);
-  --linha:light-dark(color-mix(in oklab,var(--tinta-clara),white 80%),color-mix(in oklab,var(--fundo-escuro),white 22%));
-  --contorno:light-dark(color-mix(in oklab,var(--tinta-clara),white 42%),#899796);
+  --tinta:light-dark(var(--tinta-clara),#f2f3f3);
+  --tinta-2:light-dark(color-mix(in oklab,var(--tinta-clara),white 28%),#bcc0c1);
+  --linha:light-dark(color-mix(in oklab,var(--tinta-clara),white 82%),color-mix(in oklab,var(--fundo-escuro),white 20%));
+  --contorno:light-dark(color-mix(in oklab,var(--tinta-clara),white 42%),#8b9092);
   --acao:light-dark(var(--marca),var(--luz));
   --sobre-acao:light-dark(#fff,#111b1c);
-  --suave:light-dark(color-mix(in oklab,var(--marca),white 89%),color-mix(in oklab,var(--fundo-escuro),white 14%));
-  --suave-luz:light-dark(color-mix(in oklab,var(--luz),white 72%),color-mix(in oklab,var(--fundo-escuro),var(--luz) 20%));
+  /* Só a ação principal usa --acao em cheio. O que está escolhido (separador, filtro) usa --escolha. */
+  --escolha:var(--tinta);--sobre-escolha:var(--fundo);
+  --suave:light-dark(color-mix(in oklab,var(--marca),white 91%),color-mix(in oklab,var(--fundo-escuro),white 11%));
+  --suave-luz:light-dark(color-mix(in oklab,var(--luz),white 72%),color-mix(in oklab,var(--fundo-escuro),white 16%));
   --positivo:light-dark(#176337,#83d9a2);
-  --erro:light-dark(#a02222,#ffaaa2);
+  --erro:light-dark(#a02222,#ff8179);
   --raio:10px;--raio-g:18px;
+  /* Espaços e tamanhos de texto: use só estes. Ver docs/DESIGN.md. */
+  --e-1:4px;--e-2:8px;--e-3:12px;--e-4:16px;--e-5:24px;--e-6:32px;--e-7:48px;--e-8:64px;--e-9:96px;
+  --t-pequeno:.875rem;--t-normal:1rem;--t-destaque:1.2rem;--t-seccao:clamp(1.5rem,1.2rem + 1.4vw,2.125rem);--t-pagina:clamp(2.1rem,1.3rem + 3.4vw,3.75rem);
+  --forte:650; /* O outro peso é o normal, 400. */
+  /* Entre secções, margem lateral e largura do conteúdo. */
+  --entre:var(--e-9);--margem:20px;--largura:1140px;
   --topo:68px;--abas:0px;--seguro:env(safe-area-inset-bottom,0px);
+  /* O que fica preso por cima da página: serve para o foco nunca parar atrás. */
+  --preso-topo:calc(var(--topo) + env(safe-area-inset-top,0px));--esbate:56px;--esbate-zona:44px;
+  --preso-fundo:calc(var(--abas) + var(--seguro) + var(--esbate));
 }
+/* Onde o navegador permite, os fundos suaves ficam com a mesma claridade em todas as marcas e com cor em vez de cinzento. */
+@supports (color:oklch(from red l c h)){:root{--suave:light-dark(oklch(from var(--marca) .945 min(c,.011) h),color-mix(in oklab,var(--fundo-escuro),white 11%))}}
 [data-mode=claro]{color-scheme:light}[data-mode=escuro]{color-scheme:dark}
 [data-radius=reto]{--raio:0px;--raio-g:0px}[data-radius=redondo]{--raio:22px;--raio-g:30px}
 [data-text=grande]{font-size:112.5%}[data-text=maior]{font-size:125%}
-@media(max-width:56.25em){:root{--topo:58px;--abas:64px}}
+@media(max-width:56.25em){:root{--topo:58px;--abas:64px;--entre:56px}}
+/* Ecrã muito baixo (ampliação a 400%, telemóvel deitado): nada fica preso. */
+@media(max-height:25em){:root{--preso-topo:0px;--abas:0px;--esbate:24px;--esbate-zona:16px}}

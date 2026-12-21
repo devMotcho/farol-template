@@ -1,0 +1,6 @@
+.vazio {
+  padding: var(--e-7) 0;
+  display: grid;
+  justify-items: start;
+  gap: var(--e-3);
+}

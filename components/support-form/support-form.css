@@ -1,0 +1,38 @@
+.pedido {
+  display: grid;
+  gap: var(--e-5);
+}
+.pedido > .botao {
+  justify-self: start;
+  padding-inline: var(--e-6);
+}
+.pedido .botao[aria-disabled] {
+  opacity: .65;
+  cursor: wait;
+}
+.pedido-contactos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-3) var(--e-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pedido-contactos legend {
+  padding: 0;
+  font-weight: var(--forte);
+}
+.pedido-contactos > .nota {
+  grid-column: 1/-1;
+}
+@media (max-width: 40em) {
+  .pedido-contactos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pedido-feito {
+  display: grid;
+  gap: var(--e-2);
+  max-width: 34rem;
+}

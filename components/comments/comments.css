@@ -1,0 +1,293 @@
+/* Família da conversa: o texto dos outros é aberto sobre a página; o da própria pessoa tem um balão suave. */
+comment-thread {
+  display: block;
+  container: comentarios / inline-size;
+}
+.comentarios-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2) var(--e-4);
+}
+.comentarios-novo:not(:empty) {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+.comentarios-novo .comentario-form {
+  margin: 0 0 var(--e-3);
+}
+.comentarios-ordem {
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+  margin-left: auto;
+  font-size: var(--t-pequeno);
+}
+.comentarios-ordem > span {
+  color: var(--tinta-2);
+}
+.comentarios-ordem select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--e-2) var(--e-2);
+  border: 0;
+  border-radius: var(--raio);
+  background-color: transparent;
+  font-size: max(16px, var(--t-pequeno));
+  font-weight: var(--forte);
+}
+.comentarios-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--e-4);
+  margin-top: var(--e-3);
+}
+.comentarios-estado .vazio {
+  gap: var(--e-1);
+  padding: var(--e-5) 0 0;
+}
+.comentarios-estado > p {
+  margin-top: var(--e-5);
+}
+.comentarios-lista,
+.comentario-respostas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.comentarios-lista {
+  margin-top: var(--e-2);
+}
+.comentarios-lista > li {
+  padding-block: var(--e-5) var(--e-3);
+}
+.comentarios-lista > li + li {
+  border-top: 1px solid var(--linha);
+}
+/* Um balão já separa; não precisa de linha a seguir. */
+.comentarios-lista > li:has(> .comentario-corpo > :is(.comentario-meu, .comentario-apagado):last-child) + li {
+  padding-top: var(--e-4);
+  border-top: 0;
+}
+.comentario {
+  display: flow-root;
+}
+.comentario-quem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e-3);
+}
+.comentario :is(h3, h4) {
+  margin: 0;
+  font-size: var(--t-normal);
+  letter-spacing: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.comentario :is(h3, h4):focus {
+  outline: 0;
+}
+.comentario :is(h3, h4):focus-visible {
+  outline: 3px solid var(--acao);
+  outline-offset: 3px;
+}
+/* Quem, quando e onde fica: uma linha discreta, com um ponto entre cada parte. */
+.comentario-sobre {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.comentario-sobre > * + *::before {
+  content: "·";
+  display: inline-block;
+  padding-inline: var(--e-2);
+  color: var(--tinta-2);
+}
+.comentario-sobre strong {
+  color: var(--tinta);
+  font-weight: var(--forte);
+}
+/* Baixo para caber na linha; o alvo cresce para fora dela. */
+.comentario-data {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  line-height: inherit;
+}
+.comentario-data::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+.comentario-data:hover time {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.comentario > .classificacao {
+  margin-top: var(--e-2);
+}
+.comentario-texto {
+  max-width: 65ch;
+  margin-top: var(--e-2);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.comentario-recolhido {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.comentario-abrir,
+.comentarios-inicio {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-pequeno);
+}
+.comentario-abrir {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.comentarios-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  font-weight: var(--forte);
+}
+.comentario-aviso {
+  margin-top: var(--e-2);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.comentario-aviso a {
+  display: inline-block;
+  padding-block: var(--e-1);
+  color: var(--tinta);
+}
+.comentario-aviso.erro,
+.comentarios-falha {
+  color: var(--erro);
+}
+/* Os ícones alinham com o texto: o alvo de toque sai para fora da coluna. */
+.comentario-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: var(--e-1) 0 0 calc(-1 * var(--e-3));
+}
+.comentario-uteis {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding-inline: var(--e-3);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.comentario-confirmar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--e-4);
+  min-height: 44px;
+  font-size: var(--t-pequeno);
+}
+.comentario-confirmar [data-acao=confirmar] {
+  color: var(--erro);
+}
+/* O balão sai um pouco da coluna, para o texto continuar alinhado com os outros. */
+.comentario-meu,
+.comentario-apagado {
+  margin-inline: calc(-1 * var(--e-3) - 1px);
+  padding: var(--e-3) var(--e-3) 0;
+  border: 1px solid transparent; /* Visível só em alto contraste. */
+  border-radius: var(--raio-g);
+  background: var(--suave);
+}
+.comentario-meu .botao-discreto:hover {
+  background: var(--superficie);
+}
+.comentario-apagado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--e-4);
+  padding-block: var(--e-1);
+}
+/* Respostas: um só nível. A do prestador tem o traço de luz da identidade e di-lo por escrito. */
+.comentario-respostas {
+  display: grid;
+  gap: var(--e-3);
+  margin-top: var(--e-3);
+  padding-left: var(--e-5);
+}
+.comentario-dono {
+  margin-left: calc(-1 * var(--e-4) - 2px);
+  padding-left: var(--e-4);
+  border-left: 2px solid var(--luz);
+}
+/* Escrever */
+.comentario-form {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 34rem;
+  margin-top: var(--e-4);
+  scroll-margin-block: calc(var(--preso-topo) + var(--e-4)) var(--preso-fundo);
+}
+.comentario-vaga:not(:empty) {
+  padding-bottom: var(--e-3);
+}
+.comentario-form textarea {
+  field-sizing: content;
+  min-height: calc(3lh + 22px);
+  max-height: calc(10lh + 22px);
+  resize: none;
+}
+.comentario-enviar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2) var(--e-4);
+}
+.comentarios-fim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2) var(--e-5);
+}
+.comentarios-fim:has(> :not([hidden])) {
+  margin-top: var(--e-3);
+}
+@container comentarios (max-width: 24rem) {
+  .comentario-respostas {
+    padding-left: var(--e-4);
+  }
+  .comentarios-topo {
+    column-gap: var(--e-2);
+  }
+  .comentarios-topo > .botao {
+    padding-inline: 14px;
+  }
+  .comentarios-ordem {
+    margin-left: 0;
+  }
+  .comentarios-ordem select {
+    padding-left: 0;
+  }
+  .comentarios-ordem > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

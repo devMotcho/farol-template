@@ -1,0 +1,409 @@
+{
+  "categories": [
+    {
+      "id": "casa",
+      "name": "Casa e reparações",
+      "icon": "casa",
+      "keywords": [
+        "casa"
+      ],
+      "text": "Do cano que pinga à parede por pintar, encontre quem faça o trabalho."
+    },
+    {
+      "id": "aulas",
+      "name": "Aulas e explicações",
+      "icon": "livro",
+      "keywords": [
+        "aula",
+        "curso",
+        "professor",
+        "ensino"
+      ],
+      "text": "Apoio na escola, línguas ou música, em pessoa ou à distância."
+    },
+    {
+      "id": "tecnologia",
+      "name": "Tecnologia",
+      "icon": "ecra",
+      "keywords": [
+        "tecnologia",
+        "informática",
+        "técnico"
+      ],
+      "text": "Computadores, redes e sites explicados e resolvidos sem complicações."
+    },
+    {
+      "id": "eventos",
+      "name": "Eventos",
+      "icon": "festa",
+      "keywords": [
+        "evento",
+        "festa"
+      ],
+      "text": "Junte quem trata da comida, da música e das fotografias."
+    },
+    {
+      "id": "animais",
+      "name": "Animais",
+      "icon": "pata",
+      "keywords": [
+        "animal"
+      ],
+      "related": [
+        "veterinário",
+        "gato"
+      ],
+      "text": "Passeios, banhos e companhia para quem faz parte da família."
+    },
+    {
+      "id": "mobilidade",
+      "name": "Mobilidade",
+      "icon": "roda",
+      "keywords": [
+        "mobilidade"
+      ],
+      "text": "Mudanças, entregas e oficinas para o que precisa de andar."
+    }
+  ],
+  "specialties": [
+    {
+      "id": "canalizacao",
+      "name": "Canalização",
+      "category": "casa",
+      "keywords": [
+        "canalizador",
+        "cano",
+        "torneira",
+        "água"
+      ]
+    },
+    {
+      "id": "eletricidade",
+      "name": "Eletricidade",
+      "category": "casa",
+      "keywords": [
+        "eletricista",
+        "quadro elétrico"
+      ]
+    },
+    {
+      "id": "pintura",
+      "name": "Pintura",
+      "category": "casa",
+      "keywords": [
+        "pintor",
+        "pintar",
+        "parede"
+      ]
+    },
+    {
+      "id": "limpeza",
+      "name": "Limpeza",
+      "category": "casa",
+      "keywords": [
+        "limpar"
+      ]
+    },
+    {
+      "id": "montagem",
+      "name": "Montagem e reparações",
+      "category": "casa",
+      "keywords": [
+        "móvel",
+        "mobília",
+        "montar",
+        "reparar"
+      ]
+    },
+    {
+      "id": "matematica",
+      "name": "Matemática e ciências",
+      "category": "aulas",
+      "keywords": [
+        "explicador",
+        "explicação",
+        "apoio escolar"
+      ]
+    },
+    {
+      "id": "musica",
+      "name": "Música",
+      "category": "aulas",
+      "keywords": [
+        "músico"
+      ]
+    },
+    {
+      "id": "linguas",
+      "name": "Línguas",
+      "category": "aulas",
+      "keywords": [
+        "idioma"
+      ]
+    },
+    {
+      "id": "estudo",
+      "name": "Apoio ao estudo",
+      "category": "aulas",
+      "keywords": [
+        "explicador",
+        "explicação",
+        "apoio escolar",
+        "escola"
+      ]
+    },
+    {
+      "id": "computadores",
+      "name": "Computadores",
+      "category": "tecnologia",
+      "keywords": [
+        "portátil",
+        "reparar"
+      ]
+    },
+    {
+      "id": "redes",
+      "name": "Redes e internet",
+      "category": "tecnologia",
+      "keywords": [
+        "wifi",
+        "router"
+      ]
+    },
+    {
+      "id": "sites",
+      "name": "Sites",
+      "category": "tecnologia",
+      "keywords": [
+        "website",
+        "página web"
+      ]
+    },
+    {
+      "id": "telemoveis",
+      "name": "Telemóveis",
+      "category": "tecnologia",
+      "keywords": [
+        "smartphone",
+        "ecrã",
+        "reparar"
+      ]
+    },
+    {
+      "id": "catering",
+      "name": "Catering",
+      "category": "eventos",
+      "keywords": [
+        "comida",
+        "refeição"
+      ]
+    },
+    {
+      "id": "fotografia",
+      "name": "Fotografia",
+      "category": "eventos",
+      "keywords": [
+        "fotógrafo",
+        "foto"
+      ]
+    },
+    {
+      "id": "festas",
+      "name": "Festas",
+      "category": "eventos",
+      "keywords": [
+        "decorador",
+        "aniversário"
+      ]
+    },
+    {
+      "id": "som",
+      "name": "Som e música",
+      "category": "eventos",
+      "keywords": [
+        "músico",
+        "banda",
+        "concerto"
+      ]
+    },
+    {
+      "id": "passeios",
+      "name": "Passeios",
+      "category": "animais",
+      "keywords": [
+        "cão",
+        "passear",
+        "passeador"
+      ]
+    },
+    {
+      "id": "tosquia",
+      "name": "Tosquia e banho",
+      "category": "animais",
+      "keywords": [
+        "cão",
+        "tosquiar",
+        "tosquiador"
+      ]
+    },
+    {
+      "id": "alojamento-animal",
+      "name": "Alojamento de animais",
+      "category": "animais",
+      "keywords": [
+        "hotel",
+        "canil",
+        "gatil"
+      ]
+    },
+    {
+      "id": "oficina-bicicletas",
+      "name": "Oficina de bicicletas",
+      "category": "mobilidade",
+      "keywords": [
+        "reparar",
+        "reparação"
+      ]
+    },
+    {
+      "id": "mudancas",
+      "name": "Mudanças e transportes",
+      "category": "mobilidade",
+      "keywords": [
+        "transportador",
+        "carrinha"
+      ]
+    },
+    {
+      "id": "oficina-auto",
+      "name": "Oficina de automóveis",
+      "category": "mobilidade",
+      "keywords": [
+        "carro",
+        "automóvel",
+        "mecânico"
+      ]
+    },
+    {
+      "id": "aluguer-bicicletas",
+      "name": "Aluguer de bicicletas",
+      "category": "mobilidade",
+      "keywords": [
+        "alugar"
+      ]
+    }
+  ],
+  "districts": [
+    {
+      "id": "lisboa",
+      "name": "Lisboa",
+      "towns": [
+        {
+          "id": "lisboa",
+          "name": "Lisboa",
+          "lat": 38.72,
+          "lng": -9.14
+        },
+        {
+          "id": "sintra",
+          "name": "Sintra",
+          "lat": 38.8,
+          "lng": -9.38
+        },
+        {
+          "id": "oeiras",
+          "name": "Oeiras",
+          "lat": 38.69,
+          "lng": -9.31
+        }
+      ]
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "towns": [
+        {
+          "id": "porto",
+          "name": "Porto",
+          "lat": 41.15,
+          "lng": -8.61,
+          "prep": "no"
+        },
+        {
+          "id": "gaia",
+          "name": "Vila Nova de Gaia",
+          "lat": 41.13,
+          "lng": -8.61,
+          "alias": [
+            "Gaia"
+          ]
+        },
+        {
+          "id": "matosinhos",
+          "name": "Matosinhos",
+          "lat": 41.18,
+          "lng": -8.69
+        }
+      ],
+      "prep": "no"
+    },
+    {
+      "id": "braga",
+      "name": "Braga",
+      "towns": [
+        {
+          "id": "braga",
+          "name": "Braga",
+          "lat": 41.55,
+          "lng": -8.42
+        },
+        {
+          "id": "guimaraes",
+          "name": "Guimarães",
+          "lat": 41.44,
+          "lng": -8.29
+        }
+      ]
+    },
+    {
+      "id": "coimbra",
+      "name": "Coimbra",
+      "towns": [
+        {
+          "id": "coimbra",
+          "name": "Coimbra",
+          "lat": 40.21,
+          "lng": -8.43
+        },
+        {
+          "id": "figueira",
+          "name": "Figueira da Foz",
+          "lat": 40.15,
+          "lng": -8.86,
+          "alias": [
+            "Figueira"
+          ],
+          "prep": "na"
+        }
+      ]
+    },
+    {
+      "id": "faro",
+      "name": "Faro",
+      "towns": [
+        {
+          "id": "faro",
+          "name": "Faro",
+          "lat": 37.02,
+          "lng": -7.93
+        },
+        {
+          "id": "loule",
+          "name": "Loulé",
+          "lat": 37.14,
+          "lng": -8.02
+        }
+      ]
+    }
+  ]
+}

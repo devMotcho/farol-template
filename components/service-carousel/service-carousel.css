@@ -1,0 +1,174 @@
+service-carousel {
+  display: block;
+}
+.carrossel-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--e-5);
+}
+/* Cada nome tem o ícone da categoria, para se distinguirem num relance. */
+.carrossel-nomes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--e-6);
+}
+.carrossel-nomes button {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: var(--e-1);
+  min-height: 64px;
+  padding: var(--e-1) 0 var(--e-2);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.carrossel-nomes .icone {
+  width: 28px;
+  height: 28px;
+}
+.carrossel-nomes button:hover {
+  color: var(--tinta);
+}
+.carrossel-nomes [aria-current] {
+  border-color: var(--escolha);
+  color: var(--tinta);
+  font-weight: var(--forte);
+}
+.carrossel-nomes button:focus-visible {
+  outline-offset: -3px;
+}
+.carrossel-comandos {
+  display: flex;
+  gap: var(--e-2);
+}
+.carrossel-comandos .botao-icone {
+  border-color: var(--contorno);
+}
+.carrossel-comandos [aria-disabled=true] {
+  opacity: .4;
+  cursor: default;
+}
+.carrossel-comandos .anterior .icone {
+  rotate: 180deg;
+}
+.carrossel-pista {
+  list-style: none;
+  margin: 0;
+  padding: var(--e-4) 0 0;
+  display: flex;
+  gap: var(--e-4);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.carrossel-pista > li {
+  position: relative;
+  flex: 0 0 76%;
+  scroll-snap-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  overflow: hidden;
+  min-height: 300px;
+  border-radius: var(--raio-g);
+  background: var(--suave);
+}
+.carrossel-pista > li:nth-child(even) {
+  background: var(--suave-luz);
+}
+.carrossel-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-3);
+  padding: var(--e-6) 0 var(--e-5) var(--e-6);
+}
+.carrossel-texto h3 {
+  font-size: var(--t-seccao);
+}
+/* Todo o cartão abre o serviço. */
+.carrossel-texto a {
+  text-decoration: none;
+}
+.carrossel-texto a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--raio-g);
+}
+.carrossel-texto a:focus-visible {
+  outline: 0;
+}
+.carrossel-texto a:focus-visible::after {
+  outline: 3px solid var(--acao);
+  outline-offset: -6px;
+}
+.carrossel-pontos {
+  font-size: var(--t-pequeno);
+}
+.carrossel-texto .ligacao {
+  margin-top: auto;
+}
+.carrossel-pista > li:hover .ligacao {
+  text-decoration-thickness: 3px;
+}
+.carrossel-pista .ilustracao {
+  align-self: end;
+  width: 100%;
+  padding: var(--e-5) var(--e-5) 0;
+}
+@media (max-width: 56.25em) {
+  .carrossel-nomes,
+  .carrossel-pista {
+    margin-inline: calc(-1 * var(--margem));
+    padding-inline: var(--margem);
+  }
+  .carrossel-nomes {
+    gap: var(--e-5);
+  }
+  .carrossel-pista {
+    gap: var(--e-3);
+  }
+  /* Aqui desliza-se com o dedo ou escolhe-se pelo nome. */
+  .carrossel-comandos {
+    display: none;
+  }
+}
+@media (max-width: 40em) {
+  .carrossel-pista > li {
+    flex-basis: 86%;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .carrossel-pista .ilustracao {
+    order: -1;
+    max-height: 150px;
+    padding: var(--e-4) var(--e-4) 0;
+  }
+  .carrossel-texto {
+    gap: var(--e-2);
+    padding: var(--e-4) var(--e-5) var(--e-3);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carrossel-pista .ilustracao {
+    transition: translate .4s cubic-bezier(.2, .7, .2, 1), scale .4s cubic-bezier(.2, .7, .2, 1);
+    transform-origin: bottom;
+  }
+  .carrossel-pista > li:not(.ativo) .ilustracao {
+    translate: 0 20px;
+    scale: .92;
+  }
+}
+@media (forced-colors: active) {
+  .carrossel-pista > li {
+    border: 1px solid;
+  }
+  .carrossel-nomes [aria-current] {
+    border-color: Highlight;
+  }
+}

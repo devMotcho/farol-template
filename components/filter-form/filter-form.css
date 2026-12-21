@@ -1,0 +1,7 @@
+.filtros {
+  display: grid;
+  gap: var(--e-4);
+}
+.filtros .ligacao {
+  justify-self: start;
+}

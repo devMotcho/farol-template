@@ -1,65 +1,154 @@
-// Aumente a versão ao acrescentar ou retirar ficheiros. As edições são atualizadas a cada visita com rede.
-const CACHE = 'farol-v4';
+// Aumente a versão em cada publicação, mesmo que só mude um texto: quem já visitou o site só recebe a versão completa seguinte.
+const CACHE = 'farol-v11';
 const FILES = [
-  './index.html',
+  './', // index.html. Pedido assim porque alguns alojamentos redirecionam o nome completo.
+  './catalogo.html',
+  './catalogo/catalogo.css',
+  './catalogo/catalogo.js',
   './manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/icon.svg',
+  './components/accordion/accordion.css',
+  './components/accordion/accordion.js',
+  './components/assistant-panel/assistant-panel.css',
+  './components/assistant-panel/assistant-panel.js',
+  './components/button/button.css',
+  './components/category-card/category-card.css',
+  './components/category-card/category-card.js',
+  './components/chat/chat-list.js',
+  './components/chat/chat-page.js',
+  './components/chat/chat.css',
+  './components/chat/chat.js',
+  './components/chat/keyboard.js',
+  './components/chat/scroller.js',
+  './components/chat/writer.js',
+  './components/chips/chips.css',
+  './components/chips/chips.js',
+  './components/comments/comments.css',
+  './components/comments/comments.js',
+  './components/compare/compare.css',
+  './components/compare/compare.js',
+  './components/empty-state/empty-state.css',
+  './components/empty-state/empty-state.js',
+  './components/field/field.css',
+  './components/field/field.js',
+  './components/filter-form/filter-form.css',
+  './components/filter-form/filter-form.js',
+  './components/help-banner/help-banner.css',
+  './components/help-banner/help-banner.js',
+  './components/hero/hero.css',
+  './components/hero/hero.js',
+  './components/illustration/illustration.css',
+  './components/illustration/illustration.js',
+  './components/illustration/specialties.js',
+  './components/index.css',
+  './components/index.js',
+  './components/listing-card/listing-card.css',
+  './components/listing-card/listing-card.js',
+  './components/navigation/navigation.css',
+  './components/navigation/navigation.js',
+  './components/notice/notice.css',
+  './components/page-band/page-band.css',
+  './components/page-band/page-band.js',
+  './components/panel/panel.css',
+  './components/panel/panel.js',
+  './vendor/embla/embla-carousel.js',
+  './vendor/embla/auto-scroll.js',
+  './components/rating/rating.css',
+  './components/rating/rating.js',
+  './components/reviews/reviews.css',
+  './components/reviews/reviews.js',
+  './components/reveal/reveal.css',
+  './components/reveal/reveal.js',
+  './components/page-transition/page-transition.css',
+  './components/page-transition/page-transition.js',
+  './components/side-nav/side-nav.css',
+  './components/side-nav/side-nav.js',
+  './components/scroll-fade/scroll-fade.css',
+  './components/scroll-fade/scroll-fade.js',
+  './components/service-carousel/service-carousel.css',
+  './components/service-carousel/service-carousel.js',
+  './components/partner-list/partner-list.css',
+  './components/partner-list/partner-list.js',
+  './components/app-card/app-card.css',
+  './components/app-card/app-card.js',
+  './components/social-links/social-links.css',
+  './components/social-links/social-links.js',
+  './components/fact-explorer/fact-explorer.css',
+  './components/fact-explorer/fact-explorer.js',
+  './components/search-box/search-box.css',
+  './components/search-box/search-box.js',
+  './components/segmented/segmented.css',
+  './components/segmented/segmented.js',
+  './components/steps/steps.css',
+  './components/steps/steps.js',
+  './components/support-form/support-form.css',
+  './components/support-form/support-form.js',
+  './components/tag/tag.css',
+  './components/tag/tag.js',
+  './components/theme-panel/theme-panel.css',
+  './components/theme-panel/theme-panel.js',
   './css/base.css',
-  './css/components/illustrations.css',
-  './css/components/listing.css',
-  './css/components/navigation.css',
-  './css/components/panels.css',
-  './css/components/search.css',
-  './css/components/support.css',
   './css/themes.css',
   './css/tokens.css',
+  './css/percurso.css',
+  './css/views.css',
   './data/faq.json',
   './data/listings.json',
+  './data/partners.json',
+  './data/reviews.json',
   './data/taxonomy.json',
   './js/app.js',
-  './js/components/assistant-panel.js',
-  './js/components/filter-form.js',
-  './js/components/listing-card.js',
-  './js/components/navigation.js',
-  './js/components/page-band.js',
-  './js/components/search-box.js',
-  './js/components/support-form.js',
-  './js/components/theme-panel.js',
   './js/config.js',
+  './js/first-paint.js',
   './js/core/assistant-engine.js',
+  './js/core/chat-example.js',
+  './js/core/chat-markdown.js',
+  './js/core/chat-session.js',
+  './js/core/chat-stream.js',
   './js/core/color.js',
   './js/core/data.js',
+  './js/core/dates.js',
   './js/core/dom.js',
+  './js/core/hours.js',
+  './js/core/links.js',
   './js/core/icons.js',
-  './js/core/illustrations.js',
+  './js/core/reviews.js',
+  './js/core/reviews-remote.js',
+  './js/core/reviews-session.js',
   './js/core/search.js',
   './js/core/store.js',
   './js/core/theme.js',
+  './js/routes.js',
+  './js/views/assistant.js',
   './js/views/home.js',
+  './js/views/journey.js',
   './js/views/listing.js',
+  './js/views/opinions.js',
   './js/views/saved.js',
   './js/views/search.js',
   './js/views/support.js',
+  './js/wiring.js',
 ];
+const ROOT = new URL('./', self.location).pathname;
 const KNOWN = new Set(FILES.map((f) => new URL(f, self.location).pathname));
-self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
+self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))));
+// A versão nova espera: só entra quando a pessoa aceita ou fecha todos os separadores do site.
+self.addEventListener('message', (e) => { if (e.data === 'atualizar') e.waitUntil(self.skipWaiting()); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('farol-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
-// Rede primeiro; cópia guardada se falhar, der erro 5xx ou demorar mais de 5 segundos.
+// Publicado: a cópia guardada, sem esperar pela rede. Em desenvolvimento: a rede, para ver logo o que se editou.
 async function answer(request, key) {
-  const cache = await caches.open(CACHE), saved = await cache.match(key);
-  try {
-    const res = await fetch(request, { cache: 'no-cache', ...(saved && { signal: AbortSignal.timeout(5000) }) });
-    if (res.ok) await cache.put(key, res.clone());
-    return res.status >= 500 && saved ? saved : res;
-  } catch { return saved ?? Response.error(); }
+  const saved = await (await caches.open(CACHE)).match(key);
+  // Um redirecionamento guardado não serve para abrir uma página.
+  if (!LOCAL) return saved && !saved.redirected ? saved : fetch(request);
+  return fetch(request, { cache: 'no-cache' }).catch(() => saved ?? Response.error());
 }
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  const root = new URL('./', self.location).pathname;
-  const key = url.pathname === root ? root + 'index.html' : url.pathname;
+  const key = url.pathname === ROOT + 'index.html' ? ROOT : url.pathname;
   // APIs e outros endereços passam sem ser guardados.
   if (KNOWN.has(key)) e.respondWith(answer(e.request.mode === 'navigate' ? e.request.url : e.request, key));
 });

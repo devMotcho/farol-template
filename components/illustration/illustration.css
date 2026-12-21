@@ -1,0 +1,90 @@
+.ilustracao {
+  display: block;
+  --ia: light-dark(var(--marca),color-mix(in oklab,var(--marca),white 42%));
+  --id: light-dark(color-mix(in oklab,var(--marca),white 70%),color-mix(in oklab,var(--marca),white 16%));
+}
+.ilustracao .a {
+  fill: var(--ia);
+}
+.ilustracao .b {
+  fill: var(--luz);
+}
+.ilustracao .c {
+  fill: #fff;
+}
+.ilustracao .d {
+  fill: var(--id);
+}
+.ilustracao :is(.l,.n,.n2) {
+  fill: none;
+  stroke: var(--ia);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ilustracao .n {
+  stroke: #fff;
+}
+.ilustracao .n2 {
+  stroke: var(--marca);
+}
+:is(.cena-topo,.cena-faixa) {
+  --ia: var(--marca);
+  --id: color-mix(in oklab,var(--marca),white 26%);
+  overflow: visible;
+  position: absolute;
+  right: 20px;
+  bottom: calc(68px - clamp(88px,11vw,152px)); /* Assenta no topo da caixa de pesquisa. */
+  width: min(50%,600px);
+}
+:is(.cena-topo,.cena-faixa) .m {
+  fill: color-mix(in oklab,var(--marca),white 52%);
+}
+.f1 {
+  stop-color: var(--luz);
+  stop-opacity: .55;
+}
+.f2 {
+  stop-color: var(--luz);
+  stop-opacity: 0;
+}
+:is(.cena-topo,.cena-faixa) .l {
+  stroke: #fff;
+}
+@media (max-width: 56.25em) {
+  .cena-topo {
+    position: static;
+    width: 100%;
+    max-width: 360px;
+    margin: 18px auto -20px;
+  }
+}
+.logotipo {
+  display: block;
+  flex: none;
+}
+.logotipo .a {
+  fill: var(--marca);
+}
+.logotipo .b {
+  fill: var(--luz);
+}
+.logotipo .c {
+  fill: #fff;
+}
+.cena-faixa.ilustracao {
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+  width: min(36%,360px);
+}
+@media (max-width: 56.25em) {
+  .cena-faixa.ilustracao {
+    width: 190px;
+    right: -62px;
+  }
+  .cena-topo {
+    max-width: 290px;
+    margin-top: 4px;
+  }
+}

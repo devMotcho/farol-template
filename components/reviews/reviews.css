@@ -1,0 +1,101 @@
+review-thread {
+  display: block;
+  container: avaliacoes / inline-size;
+}
+.avaliacoes-resumo:not(:empty) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--e-4) var(--e-6);
+  align-items: center;
+  margin-bottom: var(--e-5);
+}
+.avaliacoes-media {
+  display: grid;
+  gap: var(--e-1);
+}
+.avaliacoes-media strong {
+  display: block;
+  font-size: var(--t-pagina);
+  font-weight: var(--forte);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.avaliacoes-media p:last-child {
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.avaliacoes-niveis {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.avaliacoes-niveis button {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) 1.6rem;
+  gap: var(--e-3);
+  align-items: center;
+  width: calc(100% + 2 * var(--e-2));
+  min-height: 32px;
+  margin-inline: calc(-1 * var(--e-2));
+  padding: 0 var(--e-2);
+  border: 0;
+  border-radius: min(var(--raio), 8px);
+  background: none;
+  font-size: var(--t-pequeno);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .avaliacoes-niveis button {
+    min-height: 44px;
+  }
+}
+.avaliacoes-niveis button > :last-child {
+  text-align: right;
+}
+.avaliacoes-niveis svg {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+}
+[data-radius=reto] .avaliacoes-niveis svg {
+  border-radius: 0;
+}
+.nivel-fundo {
+  fill: var(--linha);
+}
+.nivel-valor {
+  fill: var(--tinta);
+}
+.avaliacoes-niveis [aria-pressed=true] {
+  background: var(--suave);
+  font-weight: var(--forte);
+}
+.avaliacoes-niveis [aria-disabled=true] {
+  color: var(--tinta-2);
+  cursor: default;
+}
+@media (hover: hover) {
+  .avaliacoes-niveis button:not([aria-disabled=true]):hover {
+    background: var(--suave);
+  }
+}
+@media (forced-colors: active) {
+  .nivel-valor {
+    fill: CanvasText;
+  }
+  .avaliacoes-niveis [aria-pressed=true] {
+    outline: 2px solid Highlight;
+  }
+}
+@container avaliacoes (max-width: 24rem) {
+  .avaliacoes-resumo:not(:empty) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .avaliacoes-media {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e-3);
+  }
+}

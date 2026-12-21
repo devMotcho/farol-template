@@ -1,0 +1,150 @@
+/* As barras ficam paradas; só a página se move.
+   Um elemento com nome não pode passar a display:none a meio: o navegador cancela a passagem. */
+[data-passagem]:not([data-passagem-inteira]) {
+  .topo {
+    view-transition-name: topo;
+  }
+  .abas {
+    view-transition-name: abas;
+  }
+  .flutuante {
+    view-transition-name: flutuante;
+  }
+}
+@media (min-width: 56.26em) {
+  [data-passagem] .flutuante[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+}
+:root {
+  --passagem-entra: 340ms;
+  --passagem-sai: 280ms;
+  --passagem-curva: cubic-bezier(.05, .7, .1, 1);
+  --passagem-longe: 90px;
+  --passagem-perto: 40px;
+}
+::view-transition {
+  background: var(--fundo);
+  pointer-events: none;
+}
+[data-passagem]::view-transition-old(root),
+[data-passagem]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: var(--passagem-entra) var(--passagem-curva) both;
+}
+[data-passagem]::view-transition-group(topo),
+[data-passagem]::view-transition-group(abas),
+[data-passagem]::view-transition-group(flutuante) {
+  z-index: 2;
+}
+/* Separadores: as duas páginas andam juntas, lado a lado. */
+[data-passagem=direita]::view-transition-old(root) {
+  animation-name: vai-esquerda;
+}
+[data-passagem=direita]::view-transition-new(root) {
+  animation-name: vem-direita;
+}
+[data-passagem=esquerda]::view-transition-old(root) {
+  animation-name: vai-direita;
+}
+[data-passagem=esquerda]::view-transition-new(root) {
+  animation-name: vem-esquerda;
+}
+/* Detalhe: a página nova tapa a anterior, que recua um pouco. */
+[data-passagem=entrar]::view-transition-old(root) {
+  animation-name: recua;
+}
+[data-passagem=entrar]::view-transition-new(root) {
+  animation-name: vem-direita;
+}
+/* Voltar: o caminho inverso, um pouco mais rápido. */
+[data-passagem=sair]::view-transition-old(root) {
+  z-index: 1;
+  animation-name: vai-direita;
+  animation-duration: var(--passagem-sai);
+}
+[data-passagem=sair]::view-transition-new(root) {
+  animation-name: avanca;
+  animation-duration: var(--passagem-sai);
+}
+/* Sidebar: a página vem da esquerda e tapa tudo, incluindo a sidebar. */
+[data-passagem=menu]::view-transition-old(root) {
+  animation-name: recua-direita;
+}
+[data-passagem=menu]::view-transition-new(root) {
+  animation-name: vem-esquerda;
+}
+/* Voltar de uma escolha na sidebar: sai pela esquerda, por onde entrou. */
+[data-passagem=menu-volta]::view-transition-old(root) {
+  z-index: 1;
+  animation-name: vai-esquerda;
+  animation-duration: var(--passagem-sai);
+}
+[data-passagem=menu-volta]::view-transition-new(root) {
+  animation-name: avanca-esquerda;
+  animation-duration: var(--passagem-sai);
+}
+@keyframes vem-direita {
+  from {
+    opacity: var(--passagem-opaca, 0);
+    translate: var(--passagem-longe) 0;
+  }
+}
+@keyframes vem-esquerda {
+  from {
+    opacity: var(--passagem-opaca, 0);
+    translate: calc(-1 * var(--passagem-longe)) 0;
+  }
+}
+@keyframes vai-esquerda {
+  to {
+    opacity: var(--passagem-opaca, 0);
+    translate: calc(-1 * var(--passagem-longe)) 0;
+  }
+}
+@keyframes vai-direita {
+  to {
+    opacity: var(--passagem-opaca, 0);
+    translate: var(--passagem-longe) 0;
+  }
+}
+@keyframes recua {
+  to {
+    opacity: .5;
+    translate: calc(-1 * var(--passagem-perto)) 0;
+  }
+}
+@keyframes recua-direita {
+  to {
+    opacity: .5;
+    translate: var(--passagem-perto) 0;
+  }
+}
+@keyframes avanca {
+  from {
+    opacity: .5;
+    translate: calc(-1 * var(--passagem-perto)) 0;
+  }
+}
+@keyframes avanca-esquerda {
+  from {
+    opacity: .5;
+    translate: var(--passagem-perto) 0;
+  }
+}
+/* No telemóvel a página atravessa o ecrã. Em ecrã largo, um percurso curto cansa menos. */
+@media (max-width: 56.25em) {
+  :root {
+    --passagem-longe: 100vw;
+    --passagem-perto: 25vw;
+    --passagem-opaca: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

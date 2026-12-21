@@ -1,0 +1,37 @@
+.redes h2 + p {
+  margin-top: var(--e-3);
+  max-width: 36ch;
+}
+.redes-breve {
+  margin-top: var(--e-4);
+  font-weight: var(--forte);
+}
+.redes ul {
+  list-style: none;
+  margin: var(--e-2) 0 0;
+  padding: 0;
+}
+.rede {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  min-height: 60px;
+  padding-block: var(--e-2);
+  line-height: 1.35;
+  text-decoration: none;
+}
+.rede > .icone {
+  width: 28px;
+  height: 28px;
+}
+.rede strong,
+.rede strong + span {
+  display: block;
+}
+.rede strong + span {
+  font-size: var(--t-pequeno);
+}
+a.rede:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

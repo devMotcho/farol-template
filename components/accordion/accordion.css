@@ -1,0 +1,28 @@
+.acordeao {
+  border-bottom: 1px solid var(--linha);
+}
+.acordeao > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  padding: var(--e-4) 0;
+  font-weight: var(--forte);
+  cursor: pointer;
+}
+.acordeao > summary::-webkit-details-marker {
+  display: none;
+}
+.acordeao > summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.acordeao[open] > summary::after {
+  content: "−";
+}
+.acordeao > p {
+  padding: 0 0 18px;
+  max-width: 65ch;
+}

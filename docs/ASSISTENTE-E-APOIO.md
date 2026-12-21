@@ -2,12 +2,12 @@
 
 ## Assistente
 
-Por omissão responde por regras, sem internet nem inteligência artificial. Reconhece serviços, zonas, preços, aparência, guardados e pedidos de apoio. As palavras de cada serviço estão em `keywords`, no ficheiro `data/taxonomy.json`. São palavras inteiras; um `*` no fim aceita qualquer terminação.
+Por omissão responde por regras, sem internet nem inteligência artificial. Reconhece serviços, zonas, preços, aparência, guardados e pedidos de apoio. Usa a mesma pesquisa da página Pesquisar, por isso dão as mesmas respostas. As palavras de cada especialidade estão em `keywords`, no ficheiro `data/taxonomy.json`; plurais, género e acentos são tratados automaticamente. Em cada categoria, `related` tem palavras que só servem para a sugerir quando ninguém oferece o que foi pedido.
 
 Para ligar um servidor, preencha `assistant.endpoint` em `js/config.js`.
 
 ```json
-{ "message": "Canalizador em Lisboa" }
+{ "message": "Canalizador em Lisboa", "history": [] }
 ```
 
 Resposta esperada:
@@ -20,13 +20,19 @@ Só são aceites ligações que comecem por `#/`. **Nunca coloque chaves de API 
 
 ## Apoio
 
-Sem `support.endpoint`, o formulário **não envia nada**. Guarda no dispositivo apenas assunto, serviço e data; nome, email e mensagem são descartados.
+Há dois formulários, com o mesmo componente: **Falar com o apoio** (`#/apoio`), para a equipa, e **Pedir contacto** (`#/contacto?servico=s01`), sobre um prestador. O endereço antigo, `#/apoio?servico=s01`, continua a funcionar. O segundo não pergunta o assunto.
+
+Sem `support.endpoint`, **não se envia nada**. Guarda no dispositivo apenas assunto, serviço e data; nome, email, telefone e mensagem são descartados.
 
 Com endpoint, é enviado por POST:
 
 ```json
-{ "subject": "Outro assunto", "name": "…", "email": "…", "message": "…", "service": null }
+{ "subject": "Outro assunto", "name": "…", "email": "…", "phone": "…", "message": "…", "service": null }
 ```
+
+- `email` ou `phone` pode vir vazio, mas nunca os dois.
+- `service` é o id do prestador; nesse caso, `subject` é sempre `"Contacto com um prestador"`.
+- Ao fim de 15 segundos sem resposta, o formulário desiste e mantém o que foi escrito. O pedido pode ter chegado: o servidor deve reconhecer repetidos.
 
 Qualquer resposta 2xx conta como sucesso. O servidor deve validar os campos, limitar abusos e permitir a origem do site.
 

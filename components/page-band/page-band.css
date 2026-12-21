@@ -1,0 +1,34 @@
+.faixa-topo {
+  position: relative;
+  overflow: hidden;
+  background: var(--marca);
+  color: #fff;
+}
+.faixa-topo .contentor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 148px;
+}
+.faixa-texto {
+  position: relative;
+  z-index: 1;
+  max-width: 60%;
+}
+.faixa-topo h1 {
+  font-size: var(--t-seccao);
+}
+.faixa-topo p {
+  margin-top: var(--e-1);
+}
+@media (max-width: 56.25em) {
+  .faixa-topo .contentor {
+    min-height: 104px;
+  }
+  .faixa-texto {
+    max-width: 66%;
+  }
+  .faixa-topo p {
+    font-size: var(--t-pequeno);
+  }
+}

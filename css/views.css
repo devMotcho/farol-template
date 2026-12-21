@@ -1,0 +1,93 @@
+/* Estrutura das secções. Os estilos do percurso estão em percurso.css. */
+.pagina {
+  padding-block: var(--e-7) var(--e-8);
+}
+.pagina > h1 {
+  margin-bottom: var(--e-5);
+}
+/* Metade do espaço de cada lado: entre duas secções fica --entre. */
+.bloco {
+  padding-block: calc(var(--entre) / 2);
+}
+.bloco > h2,
+.bloco-topo {
+  margin-bottom: var(--e-5);
+}
+.bloco-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-1) var(--e-5);
+}
+/* Uma faixa com cor própria separa-se pelo fundo, por isso o espaço fica dentro dela. */
+.faixa {
+  margin-block: calc(var(--entre) / 6);
+  padding-block: calc(var(--entre) * 2 / 3);
+}
+.faixa-suave {
+  background: var(--suave);
+}
+.faixa-luz {
+  background: var(--suave-luz);
+}
+/* Início: a app e as redes lado a lado; as perguntas e a ajuda também. */
+.inicio-app {
+  padding-bottom: 0;
+  overflow: clip;
+}
+.inicio-app > .contentor,
+.inicio-fim {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--e-5);
+}
+.inicio-app .app-cartao {
+  grid-column: 1 / 9;
+}
+.inicio-app .redes {
+  grid-column: 9 / -1;
+  padding-bottom: var(--e-8);
+}
+.inicio-fim {
+  padding-bottom: calc(var(--entre) * 2 / 3);
+}
+.inicio-fim > .inicio-perguntas {
+  grid-column: 1 / 8;
+}
+.inicio-fim > .ajuda {
+  grid-column: 9 / -1;
+}
+@media (max-width: 68em) {
+  .inicio-app .app-cartao,
+  .inicio-app .redes,
+  .inicio-fim > .inicio-perguntas,
+  .inicio-fim > .ajuda {
+    grid-column: 1 / -1;
+  }
+  .inicio-app .redes {
+    order: -1;
+    padding-bottom: var(--e-7);
+  }
+  .inicio-fim {
+    row-gap: var(--entre);
+  }
+}
+@media (min-width: 40.01em) {
+  .inicio-escolha {
+    margin-bottom: calc(-1 * var(--e-6)); /* O espaço da última fila de cartões já está na secção. */
+  }
+}
+@media (min-width: 40.01em) and (max-width: 68em) {
+  .inicio-app .redes ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-4);
+  }
+}
+/* No telemóvel, três prestadores e “Ver todos” bastam. */
+@media (max-width: 40em) {
+  .inicio-escolha > :nth-child(n+4) {
+    display: none;
+  }
+}

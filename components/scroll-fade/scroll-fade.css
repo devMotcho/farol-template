@@ -1,0 +1,59 @@
+@property --f-inicio {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --f-fim {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+[data-desvanecer] {
+  --f-lado: to bottom;
+  mask-image: linear-gradient(var(--f-lado), transparent, #000 var(--f-inicio), #000 calc(100% - var(--f-fim)), transparent);
+  transition: --f-inicio .2s, --f-fim .2s;
+}
+/* A margem interior impede que o foco pare na zona esbatida. */
+[data-desvanecer=y] {
+  overflow-y: auto;
+  scroll-padding-block: calc(var(--esbate-zona) + 4px);
+}
+[data-desvanecer=x] {
+  --f-lado: to right;
+  overflow-x: auto;
+  scroll-padding-inline: calc(var(--esbate-zona) + 4px);
+  scrollbar-width: none;
+}
+/* Para filas sem fim, onde há sempre mais dos dois lados. */
+[data-desvanecer=sempre] {
+  --f-lado: to right;
+  --f-inicio: var(--esbate-zona);
+  --f-fim: var(--esbate-zona);
+}
+[data-mais~=inicio] {
+  --f-inicio: var(--esbate-zona);
+}
+[data-mais~=fim] {
+  --f-fim: var(--esbate-zona);
+}
+.desvanecer-pagina {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 calc(var(--abas) + var(--seguro));
+  height: var(--esbate);
+  background: linear-gradient(to top, var(--fundo), transparent);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  [data-desvanecer] {
+    mask-image: none;
+  }
+  .desvanecer-pagina {
+    display: none;
+  }
+}
+
+/* O que está fora do fluxo, como o texto só para leitores de ecrã, desliza com a zona. Sem isto, alonga o painel de fora com espaço vazio. */
+:where([data-desvanecer]) {
+  position: relative;
+}

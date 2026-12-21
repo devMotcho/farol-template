@@ -1,0 +1,87 @@
+/* O nome de cada linha fica por cima dos valores: dois itens cabem a 320 px sem deslizar. */
+.comparar {
+  outline-offset: -3px;
+}
+.comparar table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.comparar :is(th, td) {
+  width: 11rem;
+  padding: 0 var(--e-5) 0 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  overflow-wrap: break-word;
+}
+.comparar thead th {
+  padding-bottom: var(--e-4);
+  font-size: var(--t-destaque);
+  font-weight: var(--forte);
+  line-height: 1.25;
+}
+.comparar thead a {
+  display: inline-block;
+  padding-block: 10px;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.comparar-imagem {
+  display: block;
+  margin-bottom: var(--e-2);
+  padding: var(--e-3) var(--e-2) 0;
+  border-radius: var(--raio);
+  background: var(--suave);
+}
+.comparar-imagem .ilustracao {
+  width: min(100%, 220px);
+  margin-inline: auto;
+}
+.comparar .comparar-linha {
+  padding: var(--e-3) 0 var(--e-1);
+  border-top: 1px solid var(--linha);
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+/* Ao deslizar, o nome da linha acompanha, já fora da margem esbatida. */
+.comparar-linha span {
+  position: sticky;
+  left: 0;
+}
+.comparar[data-mais~=inicio] .comparar-linha span {
+  left: var(--esbate-zona);
+}
+.comparar tbody td {
+  padding-bottom: var(--e-4);
+}
+.comparar td > span {
+  display: block;
+}
+.comparar tbody:first-of-type td {
+  font-size: var(--t-destaque);
+  font-weight: var(--forte);
+}
+.comparar .comparar-vazio {
+  color: var(--tinta-2);
+  font-size: var(--t-normal);
+  font-weight: 400;
+}
+.comparar tfoot td {
+  padding-block: var(--e-3) var(--e-1);
+}
+@media (max-width: 56.25em) {
+  .comparar :is(th, td) {
+    width: 8.4rem;
+    padding-right: var(--e-3);
+  }
+  .comparar thead th {
+    font-size: var(--t-normal);
+  }
+  .comparar tfoot .botao {
+    width: 100%;
+    padding-inline: var(--e-1);
+    font-size: var(--t-pequeno);
+    white-space: normal;
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "q": "Como encontro um serviço?",
+    "a": "Escolha o que procura e a zona na página inicial. Nos resultados pode filtrar por concelho, forma de atendimento e horário."
+  },
+  {
+    "q": "O que quer dizer “desde”?",
+    "a": "É o valor mais baixo indicado pelo prestador. O preço final depende do trabalho e deve ser confirmado antes de avançar."
+  },
+  {
+    "q": "Onde ficam os serviços guardados?",
+    "a": "Ficam neste dispositivo. Se limpar os dados do navegador, a lista também é apagada."
+  },
+  {
+    "q": "Como funciona o “Perto de mim”?",
+    "a": "O navegador pede acesso à localização. É usada só para ordenar os resultados e não é enviada nem guardada."
+  },
+  {
+    "q": "O assistente é uma pessoa?",
+    "a": "Não. É um assistente automático. Se não conseguir ajudar, pode fazer um pedido à equipa de apoio."
+  }
+]

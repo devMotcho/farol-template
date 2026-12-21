@@ -1,0 +1,169 @@
+fact-explorer {
+  display: block;
+}
+.factos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-rows: repeat(var(--linhas), auto);
+  column-gap: var(--e-7);
+}
+.facto {
+  display: contents;
+}
+.facto h3 {
+  grid-column: 1;
+  display: flex;
+  border-bottom: 1px solid color-mix(in oklab, var(--tinta), transparent 78%);
+  font-size: var(--t-normal);
+}
+.facto button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: var(--e-3) 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font-weight: var(--forte);
+  text-align: left;
+}
+.facto button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.facto button > span {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.facto button > span::before,
+.facto button > span::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0;
+  background: currentColor;
+}
+.facto button > span::after {
+  rotate: 90deg;
+}
+.facto [aria-expanded=true] > span::after {
+  rotate: 0deg;
+}
+.facto-painel {
+  position: relative;
+  overflow: hidden;
+  grid-column: 2;
+  grid-row: 1 / span var(--linhas);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--e-3);
+  padding: var(--e-6);
+  border: 1px solid transparent; /* Visível só em alto contraste. */
+  border-radius: var(--raio-g);
+  background: var(--marca);
+  color: #fff;
+}
+/* O feixe do farol, vindo da direita. */
+.facto-painel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, color-mix(in oklab, var(--luz), transparent 60%), transparent 62%);
+  clip-path: polygon(100% 26%, 100% 33%, 0 100%, 0 -8%);
+}
+.facto-painel > * {
+  position: relative;
+}
+.facto-painel[hidden] {
+  display: none;
+}
+.facto-painel > p {
+  max-width: 46ch;
+}
+.facto-painel .ligacao {
+  color: #fff;
+}
+.facto-painel .ligacao .icone {
+  vertical-align: middle;
+}
+.facto-painel :focus-visible {
+  outline-color: #fff;
+}
+.facto-valor {
+  color: var(--luz);
+  font-size: clamp(3.5rem, 7vw, 5rem);
+  font-weight: var(--forte);
+  line-height: 1;
+}
+.facto-valor b {
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.facto-valor span {
+  margin-left: .35em;
+  font-size: .3em;
+  color: #fff;
+}
+@media (forced-colors: active) {
+  .facto button > span::before,
+  .facto button > span::after {
+    background: ButtonText;
+  }
+}
+@media (min-width: 56.26em) {
+  .facto [aria-expanded=true] {
+    box-shadow: inset 4px 0 var(--escolha);
+    padding-left: var(--e-4);
+    cursor: default;
+    text-decoration: none;
+  }
+  /* Aqui o facto aberto não se fecha: em vez de “−”, uma seta aponta para a resposta. */
+  .facto [aria-expanded=true] > span::before {
+    inset: 3px 6px 3px 0;
+    border: solid var(--escolha);
+    border-width: 2px 2px 0 0;
+    background: none;
+    rotate: 45deg;
+  }
+  .facto [aria-expanded=true] > span::after {
+    display: none;
+  }
+}
+@media (max-width: 56.25em) {
+  .factos {
+    display: block;
+  }
+  .facto {
+    display: block;
+  }
+  .facto-painel {
+    margin: var(--e-3) 0 var(--e-4);
+    padding: var(--e-5);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .facto-painel > * {
+    animation: facto-entra .35s cubic-bezier(.2, .7, .2, 1) backwards;
+  }
+  .facto-painel > :nth-child(2) {
+    animation-delay: .06s;
+  }
+  .facto-painel > :nth-child(3) {
+    animation-delay: .12s;
+  }
+  @keyframes facto-entra {
+    from {
+      opacity: 0;
+      translate: 16px 0;
+    }
+  }
+  .facto button > span::after {
+    transition: rotate .2s;
+  }
+}

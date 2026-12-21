@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Oficina do Bairro",
+    "area": "Reparações",
+    "kind": "associado",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Papelaria Girassol",
+    "area": "Material escolar",
+    "kind": "parceiro",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Mercearia da Praça",
+    "area": "Alimentação",
+    "kind": "parceiro",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Clube das Letras",
+    "area": "Educação",
+    "kind": "associado",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Pedal Norte",
+    "area": "Bicicletas",
+    "kind": "parceiro",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Horta Comum",
+    "area": "Produtos locais",
+    "kind": "associado",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Loja Alecrim",
+    "area": "Decoração",
+    "kind": "parceiro",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Estúdio Maré Alta",
+    "area": "Fotografia",
+    "kind": "associado",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Patas e Companhia",
+    "area": "Animais",
+    "kind": "associado",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Circuito Aberto",
+    "area": "Eletrónica",
+    "kind": "parceiro",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Teatro da Vila",
+    "area": "Cultura",
+    "kind": "parceiro",
+    "logo": "",
+    "href": ""
+  },
+  {
+    "name": "Rota Leve",
+    "area": "Entregas",
+    "kind": "associado",
+    "logo": "",
+    "href": ""
+  }
+]

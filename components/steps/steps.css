@@ -1,0 +1,40 @@
+.passos h2 {
+  margin-bottom: var(--e-5);
+}
+.passos ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: var(--e-5) var(--e-6);
+}
+.passos li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--e-4);
+  align-content: start;
+}
+.passos li>span {
+  grid-row: span 2;
+}
+.passos li>span .icone {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.passos p {
+  margin-top: var(--e-1);
+  max-width: 36ch;
+}
+.passos ol + * {
+  margin-top: var(--e-7);
+}
+@media (max-width: 40em) {
+  .passos ol {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .passos ol + * {
+    margin-top: var(--e-6);
+  }
+}

@@ -1,4 +1,4 @@
-/* Cinco cores por tema. Tudo o resto é calculado em tokens.css. */
-:root,[data-theme=mare]{--marca:#0d4045;--luz:#f4b63f;--tinta-clara:#142b2e;--fundo-claro:#f2f6f5;--fundo-escuro:#0c1b1d}
-[data-theme=figo]{--marca:#4a2147;--luz:#ff9b7a;--tinta-clara:#2d1a2c;--fundo-claro:#f8f4f7;--fundo-escuro:#1b111b}
-[data-theme=cobalto]{--marca:#1d3480;--luz:#b9ec5b;--tinta-clara:#172042;--fundo-claro:#f3f5fb;--fundo-escuro:#0f1428}
+/* Cinco cores por tema. Tudo o resto é calculado em tokens.css. O fundo escuro é quase neutro: a cor fica para a marca e a luz. */
+:root,[data-theme=mare]{--marca:#0d4045;--luz:#f4b63f;--tinta-clara:#142b2e;--fundo-claro:#f8faf9;--fundo-escuro:#111415}
+[data-theme=figo]{--marca:#4a2147;--luz:#ff9b7a;--tinta-clara:#2d1a2c;--fundo-claro:#fbf9fa;--fundo-escuro:#151315}
+[data-theme=cobalto]{--marca:#1d3480;--luz:#b9ec5b;--tinta-clara:#172042;--fundo-claro:#f8f9fc;--fundo-escuro:#121317}

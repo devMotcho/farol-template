@@ -9,15 +9,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="js/first-paint.js" data-app="farol"></script>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/themes.css">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components/navigation.css">
-<link rel="stylesheet" href="css/components/search.css">
-<link rel="stylesheet" href="css/components/illustrations.css">
-<link rel="stylesheet" href="css/components/listing.css">
-<link rel="stylesheet" href="css/components/panels.css">
-<link rel="stylesheet" href="css/components/support.css">
+<link rel="stylesheet" href="components/index.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/percurso.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -26,6 +24,7 @@
 <main id="conteudo" tabindex="-1"><p class="contentor carregar">A carregar…</p></main>
 <app-footer></app-footer>
 <app-tabbar></app-tabbar>
+<side-nav></side-nav>
 <theme-panel></theme-panel>
 <assistant-panel></assistant-panel>
 <div id="aviso" role="status"></div>
