@@ -25,7 +25,7 @@ Leva às páginas principais e ao apoio.
 |---|---|
 | `brand`, `home` | `{ name, tagline? }` e o endereço do símbolo |
 | `links` | `[{ id, label, href, icon, counter? }]`. A barra ajusta as colunas |
-| `support` | `{ label, href }`, opcional |
+| `support` | `{ label, href, menu? }`, opcional. `menu` são as opções do [menu de apoio](../help-menu/README.md) |
 | `sidebar`, `assistant`, `theme` | Textos dos botões que abrem esses painéis. Sem texto, não há botão |
 | `footer` | `{ title, hours?, phone?, email?, legal? }`, opcional |
 
@@ -47,14 +47,16 @@ Página atual, contador de guardados e botão flutuante escondido.
 | Ecrã | Onde está o assistente |
 |---|---|
 | Até 900 px | Barra inferior |
-| De 900 a 1280 px, ou com menos de 400 px de altura | Cabeçalho |
-| A partir de 1280 px | Botão flutuante, na margem livre |
+| De 900 a 1280 px, ou com menos de 400 px de altura | Menu “Apoio”, no cabeçalho |
+| A partir de 1280 px | Menu “Apoio” e botão flutuante, na margem livre |
 
 ## Usabilidade
 
 - No telemóvel, os destinos ficam ao alcance do polegar.
 - Ícone e texto aparecem juntos.
-- O botão do cabeçalho diz “Falar com o apoio”. “Pedir contacto” fica reservado para um prestador.
+- Os destinos ficam ao centro, sem caixas. Ao passar o rato ou com o teclado, cresce uma linha clara; a página atual tem a linha cheia e o nome a negrito.
+- O menu não se mexe ao mudar de página: o lugar do negrito já está guardado.
+- Com `support.menu`, “Apoio” sai do centro e abre as formas de contacto à direita. Sem ele, há um botão com a ligação. “Pedir contacto” fica reservado para um prestador.
 - A posição é igual em todas as páginas.
 - O botão flutuante só existe onde há margem para ele, por isso nunca tapa uma ação.
 - Com menos de 400 px de altura, o cabeçalho e a barra deixam de estar presos e a página ocupa o ecrã todo.
@@ -69,7 +71,7 @@ Página atual, contador de guardados e botão flutuante escondido.
 
 ## Usar noutro projeto
 
-- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/navigation/`, `components/illustration/`, `components/button/`.
+- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/navigation/`, `components/help-menu/`, `components/tag/`, `components/illustration/`, `components/button/`.
 - **Entra:** `menu`, `count` e o evento `rota`.
 - **Sai:** eventos `abrir:menu`, `abrir:assistente` e `abrir:tema`, no `document`. São emitidos ao tocar em qualquer `data-abrir` da página.
 

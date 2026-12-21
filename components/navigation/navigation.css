@@ -9,13 +9,18 @@ app-header {
   padding-top: env(safe-area-inset-top);
 }
 .topo-linha {
-  display: flex;
+  display: grid;
+  /* Os lados têm a mesma largura: o menu fica mesmo ao centro. */
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 32px;
+  gap: var(--e-4);
   height: var(--topo);
 }
-.topo-menu {
-  margin: 0 -22px 0 -11px;
+.topo-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -11px;
 }
 .marca {
   display: flex;
@@ -34,31 +39,59 @@ app-header {
 }
 .nav-topo {
   display: flex;
-  gap: 6px;
-  flex: 1;
+  gap: var(--e-6);
 }
 .nav-topo a {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: var(--e-2);
+  min-height: 44px;
   text-decoration: none;
-  border-radius: var(--raio);
 }
-.nav-topo a:hover {
-  background: var(--suave);
+/* A linha cresce a partir da esquerda e sai pela direita. Clara ao passar, cheia na página atual. */
+:is(.nav-topo, .topo-acoes) .nav-texto {
+  position: relative;
+  padding-block: 6px;
 }
-.nav-topo [aria-current] {
+:is(.nav-topo, .topo-acoes) .nav-texto::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 2px;
+  background: light-dark(color-mix(in oklab, var(--acao) 38%, var(--fundo)), color-mix(in oklab, var(--acao) 62%, var(--fundo)));
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale .28s cubic-bezier(.3,.7,.2,1), background .28s;
+}
+:is(.nav-topo a, .ajuda-botao):is(:hover, :focus-visible, [aria-current]) .nav-texto::before,
+help-menu:has(:popover-open) .nav-texto::before {
+  scale: 1;
+  transform-origin: left;
+}
+:is(.nav-topo a, .ajuda-botao)[aria-current] .nav-texto::before {
+  background: var(--acao);
+}
+:is(.nav-topo a, .ajuda-botao)[aria-current] {
   font-weight: var(--forte);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 7px;
-  text-decoration-color: var(--acao);
+}
+/* Guarda o lugar do texto a negrito, para o menu não se mexer ao mudar de página. */
+:is(.nav-topo, .topo-acoes) .nav-texto::after {
+  content: attr(data-texto) / "";
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--forte);
+  visibility: hidden;
 }
 .topo-acoes {
   display: flex;
-  gap: 8px;
-  margin-left: auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--e-2);
+}
+.topo-acoes help-menu {
+  margin-right: calc(-1 * var(--e-2));
 }
 .contador {
   min-width: 20px;
@@ -143,20 +176,18 @@ app-header {
   }
 }
 @media (max-width: 79.99em) {
-  .topo-linha {
-    gap: 12px;
-  }
-  .topo-menu {
-    margin-right: -2px;
-  }
   .nav-topo {
-    gap: 0;
+    gap: var(--e-5);
   }
 }
 @media (max-width: 56.25em) {
+  .topo-linha {
+    grid-template-columns: 1fr auto;
+  }
   .nav-topo,
   .topo-pedido,
-  .topo-assistente {
+  .topo-assistente,
+  .topo-acoes help-menu {
     display: none;
   }
   .rodape {
@@ -231,7 +262,8 @@ app-header {
   }
 }
 @media (forced-colors: active) {
-  .abas [aria-current]::before {
+  .abas [aria-current]::before,
+  .topo .nav-texto::before {
     background: Highlight;
   }
   .contador {

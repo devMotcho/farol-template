@@ -1,0 +1,100 @@
+.ajuda-botao {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  padding: 0 var(--e-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ajuda-botao .icone:last-child {
+  width: 1em;
+  height: 1em;
+  transition: rotate .2s;
+}
+help-menu:has(:popover-open) .ajuda-botao .icone:last-child {
+  rotate: 180deg;
+}
+.ajuda-painel {
+  position: fixed;
+  inset: calc(var(--topo) + env(safe-area-inset-top, 0px) + var(--e-2)) max(var(--margem), (100vw - var(--largura)) / 2) auto auto;
+  width: min(22rem, 100vw - 2 * var(--margem));
+  margin: 0;
+  padding: var(--e-2);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-g);
+  background: var(--superficie);
+  color: var(--tinta);
+  box-shadow: 0 16px 40px rgb(8 28 31/.16);
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity .18s, translate .18s, display .18s allow-discrete, overlay .18s allow-discrete;
+}
+.ajuda-painel:popover-open {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .ajuda-painel:popover-open {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+.ajuda-topo {
+  display: grid;
+  gap: var(--e-1);
+  padding: var(--e-3) var(--e-3) var(--e-4);
+}
+.ajuda-topo p {
+  margin: 0;
+}
+.ajuda-estado:empty {
+  display: none;
+}
+.ajuda-estado,
+.ajuda-horas {
+  font-size: var(--t-pequeno);
+}
+.ajuda-horas {
+  color: var(--tinta-2);
+}
+.ajuda-painel ul {
+  margin: 0;
+  padding: var(--e-2) 0 0;
+  border-top: 1px solid var(--linha);
+  list-style: none;
+}
+.ajuda-painel li > * {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--e-2) var(--e-3);
+  border: 0;
+  border-radius: var(--raio);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s;
+}
+.ajuda-painel li > :hover {
+  background: var(--suave);
+}
+.ajuda-painel li strong,
+.ajuda-painel li small {
+  display: block;
+}
+.ajuda-painel li small {
+  color: var(--tinta-2);
+  font-size: var(--t-pequeno);
+}
+.ajuda-painel li .icone {
+  flex: none;
+}

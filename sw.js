@@ -1,5 +1,5 @@
 // Aumente a versão em cada publicação, mesmo que só mude um texto: quem já visitou o site só recebe a versão completa seguinte.
-const CACHE = 'farol-v11';
+const CACHE = 'farol-v12';
 const FILES = [
   './', // index.html. Pedido assim porque alguns alojamentos redirecionam o nome completo.
   './catalogo.html',
@@ -46,6 +46,8 @@ const FILES = [
   './components/index.js',
   './components/listing-card/listing-card.css',
   './components/listing-card/listing-card.js',
+  './components/help-menu/help-menu.css',
+  './components/help-menu/help-menu.js',
   './components/navigation/navigation.css',
   './components/navigation/navigation.js',
   './components/notice/notice.css',

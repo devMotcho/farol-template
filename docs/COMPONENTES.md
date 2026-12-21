@@ -51,6 +51,7 @@ Cada componente tem uma pasta em `components/`, com estilos, código quando prec
 | [Caixa de pesquisa](../components/search-box/README.md) | Começa uma pesquisa. |
 | [Filtros](../components/filter-form/README.md) | Refina os resultados. |
 | [Pedido de apoio](../components/support-form/README.md) | Recolhe um pedido de ajuda ou de contacto. |
+| [Menu de apoio](../components/help-menu/README.md) | Mostra as formas de falar com a equipa sem sair da página. |
 | [Navegação](../components/navigation/README.md) | Leva às páginas principais e ao apoio. |
 | [Sidebar](../components/side-nav/README.md) | Menu com todas as páginas e serviços, que entra da esquerda. |
 | [Passagem entre páginas](../components/page-transition/README.md) | Anima a troca de página para mostrar de onde se veio e para onde se foi. |

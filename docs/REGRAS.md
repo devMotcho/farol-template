@@ -81,6 +81,8 @@ Medidas e fontes em [NAVEGACAO.md](NAVEGACAO.md).
 | 21 | O que entra por um lado sai pelo mesmo. Voltar é o caminho inverso | Coerência | Decisão | Teste (direção) |
 | 22 | Uma passagem demora no máximo 400 ms e nunca impede tocar | Fluida, sem fazer esperar | Decisão | Teste (duração) |
 | 27 | Cada publicação aumenta `CACHE` em `sw.js`, e a pessoa decide quando atualizar | Todos recebem a versão nova, inteira | Decisão | Revisão |
+| 41 | No computador, os destinos ficam ao centro do cabeçalho, sem caixas. Ao passar o rato, cresce uma linha por baixo, mais clara do que a da página atual | Sóbrio, e vê-se onde se está e para onde se vai | Pedido | Teste no navegador |
+| 42 | O apoio abre ali mesmo as formas de contacto que existem e diz se a equipa está disponível | Chega-se a uma pessoa sem perder a página | Pedido; a forma é decisão | Teste no navegador |
 | 23 | Voltar repõe o scroll | Continuar onde se estava | Decisão | Revisão |
 
 ## Conteúdo da página inicial

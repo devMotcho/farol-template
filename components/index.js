@@ -1,4 +1,5 @@
 // Regista os elementos personalizados. Os restantes componentes são funções, importadas onde são usadas.
+import './help-menu/help-menu.js';
 import './navigation/navigation.js';
 import './search-box/search-box.js';
 import './filter-form/filter-form.js';

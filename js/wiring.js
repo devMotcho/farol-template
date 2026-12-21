@@ -10,13 +10,24 @@ import { chat, chatOptions } from './core/chat-session.js';
 import { ratingOf } from './core/reviews.js';
 import { store } from './core/store.js';
 import { THEMES } from './core/theme.js';
-import { MENU, to } from './routes.js';
+import { MENU, NAMES, to } from './routes.js';
 import { categoryGrid } from '../components/category-card/category-card.js';
 import { specialtyScene } from '../components/illustration/illustration.js';
 import * as card from '../components/listing-card/listing-card.js';
 
 const { words, support, contact } = config;
 export const setTitle = (text) => { document.title = `${text} · ${config.brand.name}`; };
+/** As formas de contacto que existem. Sem telefone ou WhatsApp em config.support, não aparecem. */
+export const supportMenu = () => ({
+  id: NAMES.support, label: 'Apoio', title: 'Como prefere falar connosco?', hours: support.hours,
+  status: () => { const { open, text } = openStatus({ hours: support.week }); return { open, text: text && `Equipa: ${text.toLowerCase()}` }; },
+  options: [
+    { icon: 'assistente', label: 'Perguntar ao assistente', note: 'Resposta automática, a qualquer hora', open: 'assistente' },
+    support.phone && { icon: 'telefone', label: support.phone, note: 'Ligar à equipa', href: `tel:${support.phone.replace(/\s/g, '')}` },
+    support.whatsapp && { icon: 'apoio', label: 'WhatsApp', note: 'Enviar mensagem', href: `https://wa.me/${support.whatsapp.replace(/\D/g, '')}` },
+    { icon: 'correio', label: 'Escrever à equipa', note: 'Pedidos e perguntas frequentes', href: to.support() },
+  ].filter(Boolean),
+});
 export const supportLink = () => ({ label: support.action, href: to.support() });
 
 // Prestadores
@@ -78,7 +89,7 @@ export function startSupportForm(form, l) {
 export function startShell() {
   const { brand } = config, assistant = 'Assistente', theme = 'Aparência';
   const menu = {
-    brand, home: to.home(), links: MENU, sidebar: 'Abrir menu', assistant, theme, support: supportLink(),
+    brand, home: to.home(), links: MENU, sidebar: 'Abrir menu', assistant, theme, support: { ...supportLink(), menu: supportMenu() },
     footer: { title: support.title, hours: support.hours, phone: support.phone, email: support.email, legal: config.legal },
   };
   const bars = [...document.querySelectorAll('app-header, app-tabbar, app-footer')];

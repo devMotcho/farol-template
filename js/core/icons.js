@@ -10,6 +10,7 @@ const paths = {
   pata: '<path d="M7 17c0-3 2-5 5-5s5 2 5 5-3 3-5 3-5 0-5-3z"/><circle cx="5" cy="11" r="1.5"/><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="19" cy="11" r="1.5"/>',
   roda: '<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="m6 16 4-8h5l3 8M10 8l4 8H6M14 5h3"/>',
   pausa: '<path d="M8 5v14M16 5v14"/>', mover: '<path d="M8 5v14l11-7z"/>',
+  telefone: '<path d="M6 3h3l2 5-2.5 2a12 12 0 0 0 5.5 5.5l2-2.5 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>', correio: '<path d="M3 5h18v14H3zM3 7l9 6 9-6"/>',
   // Conversa
   nova: '<path d="M12 5v14M5 12h14"/>', conversas: '<path d="M4 6h16M4 12h16M4 18h9"/>', ampliar: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
   cima: '<path d="m6 14 6-6 6 6"/>', baixo: '<path d="m6 10 6 6 6-6"/>', voltar: '<path d="M20 12H5M11 6l-6 6 6 6"/>', enviar: '<path d="M12 19V5M6 11l6-6 6 6"/>', parar: '<path d="M7 7h10v10H7z" fill="currentColor"/>',

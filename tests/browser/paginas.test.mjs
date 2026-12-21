@@ -32,7 +32,7 @@ browserTest('cada endereço abre a sua página, com um só título principal e s
 });
 browserTest('o cabeçalho leva a cada página e marca onde se está', { realData: true }, async (page) => {
   await page.open();
-  for (const [link, h1] of [['Pesquisar', 'Que serviço procura?'], ['Apoio', 'Falar com o apoio'], ['Início', 'Quem resolve, perto de si.'], [/^Guardados/, 'Guardados']]) {
+  for (const [link, h1] of [['Pesquisar', 'Que serviço procura?'], ['Início', 'Quem resolve, perto de si.'], [/^Guardados/, 'Guardados']]) {
     await page.click('link', link, ['navigation', 'Principal']);
     await page.arrive(h1);
     assert.deepEqual(await headings(page), [h1]);
@@ -40,6 +40,33 @@ browserTest('o cabeçalho leva a cada página e marca onde se está', { realData
     assert.equal(current.length, 1, h1);
     assert.match(current[0], link instanceof RegExp ? link : new RegExp(`^${link}`));
   }
+});
+browserTest('no computador, o menu fica ao centro e não se mexe ao mudar de página', { realData: true }, async (page) => {
+  const places = () => page.run(() => [...document.querySelectorAll('.nav-topo a')].map((a) => Math.round(a.getBoundingClientRect().x)));
+  await page.open();
+  const off = await page.run(() => { const r = document.querySelector('.nav-topo').getBoundingClientRect(); return Math.abs(r.x + r.width / 2 - document.documentElement.clientWidth / 2); });
+  assert.ok(off <= 1, `está ${off} px ao lado`);
+  const before = await places();
+  await page.click('link', 'Pesquisar', ['navigation', 'Principal']);
+  await page.arrive('Que serviço procura?');
+  assert.deepEqual(await places(), before);
+  const lines = await page.run(() => { const line = (a) => getComputedStyle(a.querySelector('.nav-texto'), '::before'); const [other, here] = document.querySelectorAll('.nav-topo a'); other.focus(); return [line(other).backgroundColor, line(here).backgroundColor]; });
+  assert.notEqual(lines[0], lines[1], 'a linha da página atual distingue-se da outra');
+});
+browserTest('o menu de apoio abre sem sair da página, fecha com Escape e leva ao apoio e ao assistente', { realData: true }, async (page) => {
+  await page.open();
+  await page.click('button', 'Apoio');
+  await page.sees('Como prefere falar connosco?');
+  await page.press('Escape');
+  await page.hasFocus('Apoio');
+  assert.equal((await page.all('link', /^Escrever à equipa/)).length, 0, 'fechado');
+  await page.press('Enter');
+  await page.click('link', /^Escrever à equipa/);
+  await page.arrive('Falar com o apoio');
+  assert.equal(await page.run(() => document.querySelector('.ajuda-botao').getAttribute('aria-current')), 'page');
+  await page.click('button', 'Apoio');
+  await page.click('button', /^Perguntar ao assistente Resposta/);
+  await page.get('dialog', 'Assistente Farol');
 });
 browserTest('os componentes da página inicial aparecem com conteúdo', { realData: true }, async (page) => {
   await page.open();

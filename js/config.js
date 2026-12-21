@@ -5,7 +5,8 @@ export const config = {
   timeZone: 'Europe/Lisbon', // Para os horários; um prestador pode ter o seu.
   // Contactos vazios não aparecem na página. Preencha com os dados reais.
   support: {
-    phone: '', email: '', whatsapp: '', hours: 'Dias úteis, das 9h às 18h', endpoint: '',
+    phone: '', email: '', whatsapp: '', hours: 'Dias úteis, das 9h às 18h', week: { days: [1, 2, 3, 4, 5], from: 9, to: 18 }, // hours é o texto; week diz se está aberto agora.
+    endpoint: '',
     title: 'Apoio ao cliente',
     action: 'Falar com o apoio',
     subjects: ['Encontrar um serviço', 'Pedido a um prestador', 'Problema no site', 'Outro assunto'],

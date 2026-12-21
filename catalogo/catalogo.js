@@ -27,7 +27,7 @@ import { openStatus } from '../js/core/hours.js';
 import { createThread } from '../js/core/reviews-session.js';
 import { startTheme } from '../js/core/theme.js';
 import { isInternal } from '../js/routes.js';
-import { categoryLinks, renderListings, startFilterForm, startSearchBox, startShell, startSupportForm, supportLink } from '../js/wiring.js';
+import { categoryLinks, renderListings, startFilterForm, startSearchBox, startShell, startSupportForm, supportLink, supportMenu } from '../js/wiring.js';
 
 const listing = () => data.listings[0];
 const at = (hour) => new Date(2026, 11, 21, hour);
@@ -83,6 +83,7 @@ const items = [
   ['search-box', 'Caixa de pesquisa', 'Começa uma pesquisa a partir da página inicial.', () => '<search-box></search-box>', "box.options = { categories, districts }; box.addEventListener('procurar', (e) => e.detail)"],
   ['filter-form', 'Filtros', 'Refina resultados e atualiza-os logo.', () => '<filter-form></filter-form>', "form.options = { categories, districts, modes }; form.value = {}; form.addEventListener('filtros', (e) => e.detail)"],
   ['support-form', 'Pedido', 'Recolhe o mínimo para responder a alguém.', () => '<support-form></support-form>', 'form.options = { endpoint, subjects, record }'],
+  ['help-menu', 'Menu de apoio', 'As formas de falar com a equipa, sem sair da página.', () => '<help-menu></help-menu>', "menu.options = { label, title, hours, status, options: [{ icon, label, note, href }] }", (el) => { el.querySelector('help-menu').options = supportMenu(); }],
   ['navigation', 'Navegação', 'Cabeçalho, barra inferior e rodapé. Veja-os a funcionar no site.', () => '<a class="botao botao-contorno" href="index.html">Abrir o site</a>', '<app-header></app-header>'],
   ['side-nav', 'Sidebar', 'Menu que entra da esquerda. Fecha com o botão, ao tocar fora, com Escape ou a deslizar.', () => '<button class="botao botao-contorno" data-abrir="menu">Abrir sidebar</button>', '<button data-abrir="menu">Menu</button>'],
   ['page-transition', 'Passagem entre páginas', 'A direção do movimento diz para onde se foi.', () => [['direita', 'Separador à direita'], ['esquerda', 'Separador à esquerda'], ['entrar', 'Abrir detalhe'], ['sair', 'Voltar'], ['menu', 'A partir da sidebar'], ['menu-volta', 'Voltar à página anterior']].map(([k, l]) => `<button class="botao botao-suave" data-passar="${k}">${l}</button>`).join(''), "changePage(transitionKind({ from, to, back, menu }), () => { /* trocar o conteúdo */ })", true],
