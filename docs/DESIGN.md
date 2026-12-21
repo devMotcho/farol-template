@@ -55,7 +55,7 @@ Os valores ficam em variáveis, em `css/tokens.css`. Um componente não inventa 
 
 ## Referência aprovada
 
-O dono aprovou este design em 21 de dezembro de 2026. Uma mudança visual compara-se com estas imagens e não pode ficar pior. Se a mudança for pedida, trocam-se as imagens.
+O dono aprovou este design em 21 de dezembro de 2026, e no mesmo dia a barra de navegação ao centro com o menu de apoio. Uma mudança visual compara-se com estas imagens e não pode ficar pior. Se a mudança for pedida, trocam-se as imagens.
 
 | Página | Imagem |
 |---|---|
@@ -64,6 +64,5 @@ O dono aprovou este design em 21 de dezembro de 2026. Uma mudança visual compar
 | Ficha | [ver](referencia/ficha.jpg) |
 | Pedir contacto | [ver](referencia/contacto.jpg) |
 | Comparar | [ver](referencia/comparar.jpg) |
+| Menu de apoio | [ver](referencia/apoio.jpg) |
 | Telemóvel | [quatro páginas](referencia/telemovel.jpg) |
-
-Na imagem do início, a faixa esbatida a meio vem da captura da página inteira; no site fica no fundo do ecrã.
