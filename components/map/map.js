@@ -210,7 +210,7 @@ customElements.define('area-map', class extends HTMLElement {
     const foot = this.querySelector('.mapa-pe').offsetHeight + 4;
     this.style.setProperty('--mapa-pe', `${foot}px`);
     this.#placeCard();
-    const view = this.#ahead, at = this.#onScreen(g, view), { width, height } = this.#view, i = this.#inset, gap = 12;
+    const view = this.#ahead, at = this.#onScreen(g, view), { width, height } = this.#view, i = this.#inset, gap = 12, head = (i.top ?? 0) + gap; // head: por baixo do que tapa o topo.
     let dx = 0, dy = 0;
     if (this.#docked) {
       const top = (i.top ?? 0) + 30, end = Math.max(top, height - (i.bottom ?? 0) - this.card.offsetHeight - foot - 24);
@@ -218,7 +218,7 @@ customElements.define('area-map', class extends HTMLElement {
       dx = at.x < 40 ? 40 - at.x : at.x > width - 80 ? width - 80 - at.x : 0;
     } else {
       const w = this.card.offsetWidth, h = this.card.offsetHeight, above = at.y - h - 28 >= 8 || at.y > height / 2, y = above ? at.y - h - 26 : at.y + 26;
-      dy = y < gap ? gap - y : y + h > height - gap - 24 ? height - gap - 24 - y - h : 0;
+      dy = y < head ? head - y : y + h > height - gap - 24 ? height - gap - 24 - y - h : 0;
       dx = at.x - w / 2 < gap ? gap + w / 2 - at.x : at.x + w / 2 > width - 72 ? width - 72 - w / 2 - at.x : 0;
     }
     if (dx || dy) this.#fly(pan(view, dx, dy), MOVE);

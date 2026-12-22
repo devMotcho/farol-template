@@ -128,14 +128,18 @@ export function searchListings(listings, filters, taxonomy, { now = new Date(), 
   const districts = new Map(taxonomy.districts.map((d) => [d.id, d]));
   const cats = new Map(taxonomy.categories.map((c) => [c.id, c]));
   const trades = new Map((taxonomy.specialties ?? []).map((s) => [s.id, s]));
+  // Palavra → especialidades de que é assunto.
+  const jobs = new Map();
+  for (const s of trades.values()) for (const k of s.keywords ?? []) { const t = tokens(k); if (t.length === 1) jobs.set(t[0], (jobs.get(t[0]) ?? new Set()).add(s.id)); }
   const typed = tokens(filters.q), area = boundsFromText(filters.zona);
   const inArea = (l) => { const p = pointOf(l, taxonomy); return !!p && inBounds(p, area); };
   const items = listings.map((l) => {
     const fields = fieldsOf(l, cats.get(l.category), towns.get(l.town), districts.get(l.district), trades.get(l.specialty));
     // "Padaria Lisboa" é um nome, mesmo que a padaria fique no Porto.
-    const named = words.length + places.length > 0 && hasRun(fields[0], typed);
+    // Mas uma só palavra que é o ofício de outros ("luz") não é um nome.
+    const named = words.length + places.length > 0 && hasRun(fields[0], typed) && !(typed.length === 1 && jobs.has(typed[0]) && !jobs.get(typed[0]).has(l.specialty));
     // "sem luz" é um problema de eletricidade, e não alguém que se chama Luz.
-    const problem = (trades.get(l.specialty)?.keywords ?? []).map(tokens).some((k) => k.length > 1 && hasRun(typed, k));
+    const problem = (trades.get(l.specialty)?.keywords ?? []).map(tokens).some((k) => k.length && hasRun(typed, k));
     return { l, named, problem, scores: words.map((w) => score(w, fields)) };
   });
   // O início de uma palavra só conta enquanto não houver a palavra certa: "casa" não é "casamento".

@@ -10,7 +10,7 @@ O site é só ficheiros: não há passo de construção. Serve qualquer alojamen
 
 ## O que publicar
 
-`index.html`, `catalogo.html`, `manifest.webmanifest`, `sw.js`, `assets/`, `catalogo/`, `components/`, `css/`, `data/`, `js/` e `vendor/`. O resto é para quem desenvolve.
+`index.html`, `catalogo.html`, `manifest.webmanifest`, `sw.js`, `assets/`, `catalogo/`, `components/`, `css/`, `data/`, `js/`, `vendor/` e `LICENSE`. O resto é para quem desenvolve.
 
 ## Com Docker
 
@@ -24,7 +24,7 @@ O HTTPS fica a cargo do alojamento. Sem HTTPS, a localização e o uso sem inter
 
 ## Cabeçalhos
 
-Estão no `Caddyfile`. Noutro alojamento, configure os mesmos:
+Estão no `Caddyfile`. Noutro alojamento, configure os mesmos. Alguns, como o GitHub Pages, não deixam: o site funciona, mas sem estas proteções.
 
 | Cabeçalho | Para quê |
 |---|---|

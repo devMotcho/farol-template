@@ -60,3 +60,34 @@ O dono pediu para avançar com tudo e tratar o template como um projeto completo
 | 28 | Página inicial longa | Juntar passos e factos, compactar redes e subir os prestadores, sem retirar blocos pedidos | corrigido: menos 27% a 1280 px e menos 25% a 375 px |
 | 29 | O site promete comparar, mas só lista | Criar a comparação lado a lado em Guardados | corrigido: tabela com 2 ou 3 prestadores |
 | 30 | Mesma ilustração para profissões diferentes | Desenhar uma por especialidade | corrigido: 24 cenas, uma por especialidade |
+
+## Mapa e galeria, 22 de dezembro de 2026
+
+Três revisões (dispositivos, acessibilidade e código) e um auditor que não participou no trabalho, em duas passagens. Todas em Chrome.
+
+| Área | Antes | Depois |
+|---|---|---|
+| Experiência | 6 | 8 |
+| Design | 7 | 8 |
+| Mapa | 5 | 8 |
+| Galeria | 7 | 8 |
+| Acessibilidade | 7 | 8 |
+| Dispositivos | 7 | 8 |
+| Código | 7 | 7 |
+| Documentação | 7 | 9 |
+| Reutilização | 6 | 9 |
+
+**Corrigido:** serviços escondidos no mapa, contagem falsa para leitores de ecrã, mapa perdido ao voltar, "Pedir contacto" fora do ecrã, morada visível com zona aproximada, memória que crescia ao navegar, testes presos aos dados do negócio, ficheiros internos na imagem Docker e cartão tapado pelos botões do mapa.
+
+**Por fazer:**
+
+| Problema | Onde |
+|---|---|
+| Erros de escrita ("canalisador", "Mirandla") não encontram nada | `js/core/search.js`, `js/core/geocode.js` |
+| "arranjar" é largo demais: "arranjar unhas" sugere canalização | `data/taxonomy.json` |
+| Uma só fotografia 3:2 aparece com margens laterais | `components/gallery/` |
+| Ao voltar, o cartão reabre sem "2 de 5" | `components/map/map.js` |
+| Muito ampliado, o mapa tem poucas referências | `components/map/map-draw.js` |
+| Primeira visita com muitos pedidos: 142 na pesquisa com mapa | arranque |
+
+**Por verificar:** telemóveis reais, Safari, Firefox, leitores de ecrã e a imagem Docker a correr.

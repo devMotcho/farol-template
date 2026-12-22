@@ -472,3 +472,25 @@ mapTest('depois de aberto uma vez, o mapa funciona sem rede', {}, async (page, s
   await still(page);
   assert.equal(sum(await marks(page)), 7);
 });
+for (const width of [1024, 1180, 1440]) mapTest(`a ${width} px, os botões do mapa não tapam o cartão`, { width, height: 900, files: many }, async (page) => {
+  await open(page, '#/pesquisar?mapa=1&q=Bragan%C3%A7a');
+  // Amplia o maior grupo até se abrir um cartão.
+  for (let i = 0; i < 8 && !(await page.run(() => { const c = document.querySelector('.mapa-cartao'); return !!c && !c.hidden; })); i++) {
+    await page.run(() => [...document.querySelectorAll('.mapa-conta')].sort((a, b) => b.textContent - a.textContent)[0].click());
+    await still(page);
+  }
+  await still(page);
+  const covered = await page.run(() => {
+    const card = document.querySelector('.mapa-cartao'), out = [];
+    if (card.hidden) return ['sem cartão'];
+    for (const el of [card, ...card.querySelectorAll('a, button')]) {
+      const r = el.getBoundingClientRect();
+      for (const [x, y] of [[r.left + 6, r.top + 6], [r.right - 6, r.top + 6], [r.x + r.width / 2, r.y + r.height / 2]]) {
+        const hit = document.elementFromPoint(x, y);
+        if (!card.contains(hit)) out.push(`${el.tagName} ${el.ariaLabel ?? ''}: ${hit?.className}`);
+      }
+    }
+    return out;
+  });
+  assert.deepEqual(covered, []);
+});

@@ -61,6 +61,7 @@ O dono aprovou este design em 21 de dezembro de 2026, e no mesmo dia a barra de 
 |---|---|
 | Início | [claro](referencia/inicio.jpg) · [escuro](referencia/inicio-escuro.jpg) |
 | Pesquisar | [ver](referencia/pesquisar.jpg) |
+| Pesquisar com mapa | [computador](referencia/mapa.jpg) · [telemóvel](referencia/mapa-telemovel.jpg) |
 | Ficha | [ver](referencia/ficha.jpg) |
 | Pedir contacto | [ver](referencia/contacto.jpg) |
 | Comparar | [ver](referencia/comparar.jpg) |

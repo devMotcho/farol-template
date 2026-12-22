@@ -209,7 +209,7 @@ test('zona vazia: diz que é da zona e mostra primeiro os mais próximos', () =>
 });
 test('pesquisa: percebe o problema, e não só o nome da profissão', () => {
   const first = (q) => searchListings(listings, fromQuery(toQuery({ q })), tax)[0]?.specialty;
-  for (const [q, specialty] of [['torneira a pingar', 'canalizacao'], ['pinga', 'canalizacao'], ['cano entupido', 'canalizacao'], ['sanita entupida', 'canalizacao'], ['torneira avariada', 'canalizacao'], ['sem luz', 'eletricidade'], ['ecrã partido', 'telemoveis'], ['não tenho internet', 'redes'], ['computador lento', 'computadores'], ['furo na bicicleta', 'oficina-bicicletas'], ['carro avariado', 'oficina-auto'], ['passear o cão', 'passeios'], ['trabalhos de casa', 'estudo']]) assert.equal(first(q), specialty, q);
+  for (const [q, specialty] of [['torneira a pingar', 'canalizacao'], ['pinga', 'canalizacao'], ['cano entupido', 'canalizacao'], ['sanita entupida', 'canalizacao'], ['torneira avariada', 'canalizacao'], ['sem luz', 'eletricidade'], ['luz', 'eletricidade'], ['tomada queimada', 'eletricidade'], ['ecrã partido', 'telemoveis'], ['não tenho internet', 'redes'], ['computador lento', 'computadores'], ['furo na bicicleta', 'oficina-bicicletas'], ['carro avariado', 'oficina-auto'], ['passear o cão', 'passeios'], ['trabalhos de casa', 'estudo']]) assert.equal(first(q), specialty, q);
   assert.ok(searchListings(listings, fromQuery('q=avariada'), tax).length);
 });
 test('sem ninguém no concelho pedido: os mais próximos primeiro, com a distância até lá', () => {
@@ -241,4 +241,9 @@ test('gestos: levantar um de três dedos continua a ampliar com os outros dois',
   close(said.at(-1), 0); // Os dois que ficam não saltam.
   send('pointermove', 2, 180);
   assert.ok(said.at(-1) > .3);
+});
+test('pesquisa: "a luz foi abaixo" aproxima-se de um eletricista, e não de quem se chama Luz', () => {
+  const found = nearest(listings, fromQuery('q=a luz foi abaixo'), tax);
+  assert.equal(found.items[0].specialty, 'eletricidade');
+  assert.equal(searchListings(listings, fromQuery('q=luz de sala'), tax)[0].name, 'Luz de Sala', 'o nome completo continua a encontrar a pessoa');
 });
