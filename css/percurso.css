@@ -767,6 +767,10 @@
   .barra-acao {
     position: static;
   }
+  /* A barra fica no fim da página: guardar tem de estar também no topo. */
+  .ficha-acoes .guardar {
+    display: inline-flex;
+  }
   .mostrar {
     margin-block: var(--e-2) calc(var(--e-2) + var(--seguro));
   }
@@ -868,7 +872,8 @@ listing-card.apontado .servico-imagem {
   display: inline-flex;
   flex: none;
 }
-@media (min-width: 56.26em) {
+/* Lado a lado: computador, tablet deitado e telemóvel deitado, onde uma folha não deixava ver o mapa. */
+@media (min-width: 56.26em), (orientation: landscape) and (min-width: 35em) and (max-height: 31em) {
   /* A página toda alarga, com o cabeçalho, para os lados ficarem alinhados. */
   :root:has(.procura.com-mapa) {
     --largura: 1720px;
@@ -919,7 +924,7 @@ listing-card.apontado .servico-imagem {
   }
 }
 /* Telemóvel: o mapa enche o ecrã e a lista sobe por cima dele. */
-@media (max-width: 56.25em) {
+@media (max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait)) {
   .procura.com-mapa h1 {
     position: absolute;
     width: 1px;
@@ -960,35 +965,113 @@ listing-card.apontado .servico-imagem {
   /* A folha começa por dizer quantos são. */
   .com-mapa .pesquisa-topo {
     order: -1;
+    flex-wrap: nowrap;
     margin: 0 0 var(--e-2);
+  }
+  .com-mapa .total {
+    flex: none;
+  }
+  .com-mapa .ordenar,
+  .com-mapa .ordenar select {
+    min-width: 0;
+  }
+  .com-mapa .ordenar select {
+    field-sizing: content;
+    padding-inline: var(--e-2) var(--e-5);
+    text-overflow: ellipsis;
   }
   .ver-mapa {
     display: none;
   }
   .trocar-vista {
-    position: fixed;
+    /* Preso só dentro dos resultados: nunca chega ao rodapé. À direita ficam “Pedir contacto” e guardar. */
+    position: sticky;
     z-index: 12;
     bottom: calc(var(--abas) + var(--seguro) + var(--e-3));
-    left: 50%;
-    translate: -50% 0;
+    align-self: flex-start;
+    justify-self: start;
+    width: fit-content;
     display: inline-flex;
     border-radius: 24px;
     background: var(--escolha);
     color: var(--sobre-escolha);
     box-shadow: 0 3px 14px rgb(8 28 31/.3);
   }
+  /* A meia altura já se veem os dois. Em baixo, “Lista” fica sobre o mapa, acima da fonte; com um cartão aberto, sai. */
+  .com-mapa:has(> [nivel=meia]) > .trocar-vista,
+  .com-mapa:has(.mapa-cartao:not([hidden])):not(:has(> [nivel=alta])) > .trocar-vista {
+    display: none;
+  }
+  .com-mapa > .trocar-vista {
+    margin: 0 var(--margem) var(--e-4);
+  }
+  .com-mapa:has(> [nivel=baixa]) > .trocar-vista {
+    bottom: calc(var(--abas) + var(--seguro) + 136px + 32px);
+  }
 }
-@media (max-width: 56.25em) and (min-height: 25.01em) {
+@media (max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait)) {
   /* O foco e os avisos param acima do botão flutuante de vista. */
   :root:has(.trocar-vista) {
     --preso-fundo: calc(var(--abas) + var(--seguro) + var(--e-3) + 44px + var(--e-3));
   }
 }
-@media (max-height: 25em) {
-  .trocar-vista {
+/* Telemóvel deitado: tudo mais baixo, para o mapa caber inteiro logo ao abrir. */
+@media (max-width: 56.25em) and (orientation: landscape) and (min-width: 35em) and (max-height: 31em) {
+  .com-mapa.pesquisa {
+    gap: var(--e-4);
+    padding-top: var(--e-3);
+  }
+  .procura.com-mapa .procura-texto {
+    padding-block: var(--e-2);
+  }
+  .procura.com-mapa h1 {
+    font-size: var(--t-destaque);
+  }
+  .com-mapa > .pesquisa-mapa {
+    position: sticky;
+    top: calc(var(--preso-topo) + var(--e-3));
+    height: calc(100dvh - var(--topo) - var(--abas) - 64px - 2 * var(--e-3));
+    min-height: 12.5rem;
+  }
+  .com-mapa .mapa-seguir {
     display: none;
   }
-  .ver-mapa {
-    display: inline-flex;
+  .com-mapa .resultados {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    reading-flow: flex-visual;
+  }
+  .com-mapa .pesquisa-topo {
+    order: -1;
+    margin: 0 0 var(--e-2);
+  }
+  .com-mapa .pesquisa-barra {
+    flex-wrap: nowrap;
+  }
+  /* Só o desenho; o nome fica para leitores de ecrã. */
+  .com-mapa .ver-mapa {
+    padding-inline: var(--e-3);
+  }
+  .com-mapa .ver-mapa span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (orientation: landscape) and (min-width: 35em) and (max-height: 31em) {
+  .com-mapa > .pesquisa-mapa {
+    min-height: 12.5rem;
+  }
+}
+@media (max-width: 22em) {
+  .com-mapa .pesquisa-topo {
+    gap: 0 var(--e-1);
+  }
+  .com-mapa .ordenar select {
+    padding-left: 0;
+    font-size: max(16px, .875rem);
   }
 }

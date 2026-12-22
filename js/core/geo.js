@@ -187,19 +187,39 @@ export function crowded(items, { gap = 4, top = [] } = {}) {
   return dots;
 }
 /** Escolhe nomes que não se tapam. places: [{ x, y, w, h }], por importância; avoid: retângulos ocupados. Tenta o centro, por cima e por baixo. */
-/** side: se não couber acima nem abaixo, tenta ao lado, a esta distância do centro. */
-export function placeNames(places, { avoid = [], gap = 6, shifts = [0], side = 0 } = {}) {
+/**
+ * side: se não couber acima nem abaixo, tenta ao lado, a esta distância do centro. Um lugar pode trazer mais sítios em more: [[dx, dy]].
+ * rate(place, x, y): 2, bom sítio; 1, serve se não houver melhor; 0, não serve. Sem rate, fica o primeiro sítio livre.
+ */
+export function placeNames(places, { avoid = [], gap = 6, shifts = [0], side = 0, rate = () => 2 } = {}) {
   const cell = 160, grid = new Map(), out = [];
   const cells = (r, fn) => { for (let i = Math.floor((r.x - r.w / 2 - gap) / cell); i <= Math.floor((r.x + r.w / 2 + gap) / cell); i++) for (let j = Math.floor((r.y - r.h / 2 - gap) / cell); j <= Math.floor((r.y + r.h / 2 + gap) / cell); j++) if (fn(`${i},${j}`)) return true; return false; };
   const add = (r) => cells(r, (k) => { grid.has(k) ? grid.get(k).push(r) : grid.set(k, [r]); return false; });
   avoid.forEach(add);
-  for (const p of places) for (const [dx, dy] of [...shifts.map((s) => [0, s]), ...(side ? [[-side - p.w / 2, 0], [side + p.w / 2, 0]] : [])]) {
-    const r = { ...p, x: p.x + dx, y: p.y + dy };
-    if (cells(r, (k) => grid.get(k)?.some((o) => hits(r, o, gap)))) continue;
-    add(r); out.push(r);
-    break;
+  for (const p of places) {
+    let best = null;
+    for (const [dx, dy] of [...shifts.map((s) => [0, s]), ...(side ? [[-side - p.w / 2, 0], [side + p.w / 2, 0]] : []), ...(p.more ?? [])]) {
+      const r = { ...p, x: p.x + dx, y: p.y + dy };
+      if (cells(r, (k) => grid.get(k)?.some((o) => hits(r, o, gap)))) continue;
+      const mark = rate(p, r.x, r.y);
+      if (mark > (best ? 1 : 0)) best = r;
+      if (mark > 1) break;
+    }
+    if (best) { add(best); out.push(best); }
   }
   return out;
+}
+/** O meio da linha horizontal mais comprida dentro de uma forma: é onde um nome cabe melhor. */
+export function widestSpot(shape, lines = 9) {
+  const [left, top, right, bottom] = shape.box;
+  let best = { x: (left + right) / 2, y: (top + bottom) / 2, width: 0 };
+  for (let n = 1; n <= lines; n++) {
+    const y = top + (bottom - top) * n / (lines + 1), cuts = [];
+    for (const ring of shape.rings) for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) if ((ring[i + 1] > y) !== (ring[j + 1] > y)) cuts.push(ring[i] + (y - ring[i + 1]) / (ring[j + 1] - ring[i + 1]) * (ring[j] - ring[i]));
+    cuts.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < cuts.length; i += 2) if (cuts[i + 1] - cuts[i] > best.width) best = { x: (cuts[i] + cuts[i + 1]) / 2, y, width: cuts[i + 1] - cuts[i] };
+  }
+  return best;
 }
 /** Medida redonda para a escala: { metres, width }, com width até max píxeis. */
 export function scaleBar(perPixel, max = 90) {

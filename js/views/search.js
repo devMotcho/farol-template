@@ -14,7 +14,7 @@ import { placeHint, searchMap } from './search-map.js';
 const PAGE = 12;
 const QUICK = FLAGS.map(([name, text]) => [name, '1', text]);
 const CLEAR = { cat: '', distrito: '', concelho: '', modo: '', aberto: '', perto: '', zona: '' };
-const PHONE = '(max-width: 56.25em)'; // Como em css/percurso.css: o mapa fica por cima e a lista é uma folha.
+const PHONE = '(max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait))'; // Como em css/percurso.css: o mapa fica por cima e a lista é uma folha.
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const list = (items) => new Intl.ListFormat('pt', { type: 'conjunction' }).format(items);
 const address = (filters) => to.search(toQuery(filters));
@@ -108,7 +108,7 @@ export const searchView = { render(root, query) {
       mapBox.addEventListener('focusin', () => { if (folha.active && folha.level === 'alta') folha.level = 'meia'; });
     }
     folha.active = on && phone.matches;
-    if (map) map.element.inset = { top: folha.active ? 0 : 48, bottom: folha.active ? folha.height : 0 };
+    if (map) map.element.inset = { top: matchMedia('(min-width: 56.26em)').matches ? 48 : 0, bottom: folha.active ? folha.height : 0 };
     swapLabel();
   };
   const swapLabel = () => { const toList = filters.mapa && folha.level !== 'alta'; swap.innerHTML = `${icon(toList ? 'lista' : 'mapa')}<span>${toList ? 'Lista' : 'Mapa'}</span>`; };

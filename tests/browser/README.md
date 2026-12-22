@@ -17,6 +17,7 @@ O comando arranca um Chrome sem janela, com perfil temporário, e fecha-o no fim
 | `foco` | Com Tab, a 375 px, o elemento com foco nunca fica tapado |
 | `percurso` | Pesquisar, filtrar, guardar, anular e comparar |
 | `voltar` | Voltar à lista com o mesmo scroll, itens e foco |
+| `mapa` | Mapa e lista ligados, zona, teclado, folha, telemóvel deitado, falha dos limites e zona aproximada na ficha |
 | `galeria` | Níveis com Voltar, recarregar e endereço partilhado; teclado, mosaico, imagem que não abre, ampliar e partilhar |
 | `pedido` | Estrela, contador, validação, demonstração, erro 500 e demora |
 | `avaliacoes` | Avaliar, recarregar, apagar e anular |

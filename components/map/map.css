@@ -1,6 +1,5 @@
 /* Cores do mapa: só do tema. Em claro, terra quase branca sobre água com a cor da marca; em escuro, o contrário. */
 area-map {
-  --mapa-cima: 0px;
   --mapa-baixo: 0px;
   position: relative;
   display: block;
@@ -304,7 +303,7 @@ area-map[data-arrasta] * {
 .mapa-botoes {
   position: absolute;
   z-index: 5;
-  top: calc(var(--mapa-cima) + var(--e-3));
+  top: var(--e-3);
   right: var(--e-3);
   display: grid;
   gap: var(--e-2);
@@ -414,7 +413,13 @@ area-map[parado] :is(.mapa-botoes, .mapa-tela) {
   background: var(--mapa-caixa);
   pointer-events: auto;
 }
-@media (max-width: 30em) {
+/* Mapa baixo: a fonte dos limites não passa por baixo dos botões. */
+@media (max-width: 22em), (max-height: 31em) {
+  .mapa-pe {
+    right: calc(44px + var(--e-3));
+  }
+}
+@media (max-width: 30em), (max-height: 31em) {
   .mapa-escala {
     display: none;
   }

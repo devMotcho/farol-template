@@ -122,6 +122,9 @@ Regras completas em [MAPA.md](MAPA.md).
 | 46 | O mapa desenha-se no próprio dispositivo, sem serviços externos, com as cores do tema e a menção obrigatória da fonte | Sem chaves nem dependências de fora, e cumpre a licença CC BY 4.0 | Pedido | Teste e revisão |
 | 47 | Quando não há coordenadas exatas do prestador, o mapa mostra o concelho e avisa “Zona aproximada” | Não se promete uma morada que não se conhece | Decisão | Teste |
 | 48 | A lista tem sempre os mesmos resultados e funciona mesmo sem mapa ou sem rede | O mapa ajuda a escolher, mas nunca impede de usar o site | Decisão | Teste no navegador |
+| 49 | A zona escolhida fica ao centro da parte do mapa que se vê. “Procurar nesta zona” só aparece depois de a pessoa mover o mapa | Tapar o mapa com a lista não é uma escolha da pessoa | Pedido | Teste no navegador |
+| 50 | O botão “Lista” ou “Mapa” só existe quando faz falta e nunca tapa ações nem o rodapé | O que tapa uma ação impede-a | Pedido | Teste no navegador |
+| 51 | O nome de um concelho escreve-se dentro dele | Um nome sobre o mar ou sobre Espanha engana | Pedido | Revisão |
 
 ## Acrescentar ou mudar uma regra
 

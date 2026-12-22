@@ -1,6 +1,6 @@
 # Farol
 
-Template para diretórios de serviços em HTML, CSS e JavaScript, sem compilação. Usa uma só biblioteca, já incluída: Embla Carousel. Inclui pesquisa, temas, versão mobile, assistente, apoio ao cliente e 37 componentes documentados.
+Template para diretórios de serviços em HTML, CSS e JavaScript, sem compilação. Usa uma só biblioteca, já incluída: Embla Carousel. Inclui pesquisa, temas, versão mobile, assistente, apoio ao cliente e 40 componentes documentados.
 
 “Farol”, os serviços, os preços e os horários são provisórios e fictícios.
 

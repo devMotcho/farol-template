@@ -1,0 +1,290 @@
+[
+ {
+  "id": "s01",
+  "name": "Torneira Certa",
+  "category": "casa",
+  "specialty": "canalizacao",
+  "district": "lisboa",
+  "town": "lisboa",
+  "summary": "Canalização e pequenas fugas",
+  "does": [
+   "Fugas em torneiras, canos e autoclismos",
+   "Troca de torneiras e loiças",
+   "Desentupimentos simples"
+  ],
+  "modes": [
+   "domicilio"
+  ],
+  "priceFrom": 35,
+  "hours": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "from": 9,
+   "to": 20
+  },
+  "lat": 38.72,
+  "lng": -9.13
+ },
+ {
+  "id": "s02",
+  "name": "Fio Terra",
+  "category": "casa",
+  "specialty": "eletricidade",
+  "district": "porto",
+  "town": "porto",
+  "summary": "Instalações elétricas e quadros",
+  "does": [
+   "Tomadas, interruptores e candeeiros",
+   "Revisão de quadros elétricos",
+   "Instalações em remodelações"
+  ],
+  "modes": [
+   "domicilio"
+  ],
+  "priceFrom": 40,
+  "hours": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "from": 8,
+   "to": 18
+  },
+  "lat": 41.16,
+  "lng": -8.62
+ },
+ {
+  "id": "s28",
+  "name": "Cano da Serra",
+  "category": "casa",
+  "specialty": "canalizacao",
+  "district": "braganca",
+  "town": "braganca",
+  "summary": "Canalização e aquecimento de água",
+  "does": [
+   "Fugas em canos e torneiras",
+   "Esquentadores e termoacumuladores",
+   "Canos protegidos do gelo"
+  ],
+  "modes": [
+   "domicilio"
+  ],
+  "priceFrom": 30,
+  "hours": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "from": 8,
+   "to": 19
+  },
+  "lat": 41.8,
+  "lng": -6.76
+ },
+ {
+  "id": "s29",
+  "name": "Lume Elétrico",
+  "category": "casa",
+  "specialty": "eletricidade",
+  "district": "braganca",
+  "town": "braganca",
+  "summary": "Eletricidade e aquecimento elétrico",
+  "does": [
+   "Tomadas, luzes e quadros",
+   "Aquecedores e acumuladores de calor",
+   "Avarias na instalação"
+  ],
+  "modes": [
+   "domicilio"
+  ],
+  "priceFrom": 35,
+  "hours": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "from": 8,
+   "to": 18
+  },
+  "lat": 41.81,
+  "lng": -6.75
+ },
+ {
+  "id": "s30",
+  "name": "Casa Arrumada",
+  "category": "casa",
+  "specialty": "limpeza",
+  "district": "braganca",
+  "town": "braganca",
+  "summary": "Limpeza de casas e de alojamentos",
+  "does": [
+   "Limpeza semanal ou pontual",
+   "Preparação entre hóspedes",
+   "Vidros e varandas"
+  ],
+  "modes": [
+   "domicilio"
+  ],
+  "priceFrom": 24,
+  "hours": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "from": 8,
+   "to": 17
+  },
+  "lat": 41.8,
+  "lng": -6.76
+ },
+ {
+  "id": "s40",
+  "name": "Terra Quente à Mesa",
+  "category": "eventos",
+  "specialty": "catering",
+  "district": "braganca",
+  "town": "mirandela",
+  "summary": "Refeições regionais para grupos",
+  "does": [
+   "Almoços e merendas",
+   "Pratos de forno",
+   "Opções sem carne"
+  ],
+  "modes": [
+   "domicilio"
+  ],
+  "priceFrom": 160,
+  "hours": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "from": 9,
+   "to": 19
+  },
+  "lat": 41.49,
+  "lng": -7.18
+ },
+ {
+  "id": "s46",
+  "name": "Outra Fala",
+  "category": "aulas",
+  "specialty": "linguas",
+  "district": "braganca",
+  "town": "miranda-do-douro",
+  "summary": "Espanhol, mirandês e português",
+  "does": [
+   "Conversação em pequenos grupos",
+   "Espanhol para trabalho",
+   "Iniciação ao mirandês"
+  ],
+  "modes": [
+   "presencial",
+   "online"
+  ],
+  "priceFrom": 15,
+  "hours": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "from": 10,
+   "to": 20
+  },
+  "lat": 41.4968,
+  "lng": -6.2741,
+  "exact": true
+ },
+ {
+  "id": "s50",
+  "name": "Flor de Amendoeira",
+  "category": "eventos",
+  "specialty": "festas",
+  "district": "braganca",
+  "town": "torre-de-moncorvo",
+  "summary": "Decoração de festas e mesas",
+  "does": [
+   "Arranjos de flores secas",
+   "Mesas de doces",
+   "Montagem na véspera"
+  ],
+  "modes": [
+   "domicilio"
+  ],
+  "priceFrom": 75,
+  "hours": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "from": 9,
+   "to": 18
+  },
+  "lat": 41.17,
+  "lng": -7.05
+ },
+ {
+  "id": "s58",
+  "name": "Roda do Miradouro",
+  "category": "mobilidade",
+  "specialty": "aluguer-bicicletas",
+  "district": "braganca",
+  "town": "freixo-de-espada-a-cinta",
+  "summary": "Aluguer de bicicletas elétricas",
+  "does": [
+   "Meio dia ou dia inteiro",
+   "Percursos sugeridos",
+   "Capacete incluído"
+  ],
+  "modes": [
+   "presencial"
+  ],
+  "priceFrom": 20,
+  "hours": {
+   "days": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "from": 9,
+   "to": 18
+  },
+  "lat": 41.0905,
+  "lng": -6.8118,
+  "exact": true
+ }
+]

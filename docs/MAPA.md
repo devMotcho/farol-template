@@ -35,7 +35,8 @@ Cada registo em `data/listings.json` pode ter coordenadas próprias (opcionais):
 }
 ```
 
-- Com `lat` e `lng` (`exact: true`), o ponto mostra a localização do serviço e o mapa da ficha marca o ponto.
+- Com `lat`, `lng` e `exact: true`, o ponto é o sítio certo e o mapa da ficha marca-o. Use-o só se o prestador quiser tornar a morada pública.
+- Com `lat` e `lng` sem `exact`, as coordenadas arredondam-se a cerca de 1 km e o mapa desenha um círculo com esse raio.
 - Sem coordenadas próprias, o Farol usa o ponto do concelho (com raio de zona aproximada) e avisa que é **“Zona aproximada”**.
 - Os dados de exemplo incluem 31 serviços fictícios espalhados pelos 12 concelhos do distrito de Bragança, além dos restantes distritos.
 
@@ -53,6 +54,23 @@ O mapa **não tem ruas**. Para pesquisar moradas exatas, ligue um servidor seu e
 - **Pedido:** `POST` com JSON `{ "q": "morada" }` (enviado no corpo, nunca no URL, por ser um dado pessoal).
 - **Resposta:** `{ "results": [{ "name": "…", "lat": 41.806, "lng": -6.757, "exact": true }] }`.
 - Se `endpoint` estiver vazio (omissão) ou falhar, o site continua a funcionar apenas com concelhos e freguesias.
+
+## Como se comporta
+
+- **Lista e folha.** No telemóvel, a lista é uma folha com três alturas. A zona escolhida fica ao centro da parte do mapa que se vê em cada altura, até a pessoa mover o mapa. A partir daí, mantém-se o centro que a pessoa escolheu.
+- **“Lista” e “Mapa”.** O botão só existe quando faz falta: “Lista” com a folha em baixo, sobre o mapa; “Mapa” com a folha em cima, à esquerda, longe de “Pedir contacto”. Fica dentro dos resultados, por isso nunca tapa o rodapé.
+- **Telemóvel deitado.** Lista e mapa ficam lado a lado, porque uma folha não deixava ver o mapa.
+- **“Procurar nesta zona”.** Só aparece depois de a pessoa mover o mapa. O resultado é um filtro que se retira.
+- **Nomes.** O nome de um concelho fica dentro do concelho. Se não couber, só aparece ao ampliar. O de uma capital pode sair, encostado ao seu sítio.
+- **Vários serviços no mesmo sítio.** “2 aqui” abre um cartão com “1 de 2” e setas para escolher.
+
+## Desempenho
+
+Medido no Chrome, sem janela, a arrastar com um dedo a 375 × 812 (densidade 3) e com o rato a 1440 × 900 (densidade 2), com o processador 4 vezes mais lento: mediana de 16,7 ms por quadro, percentil 95 de 16,8 ms e nenhuma tarefa acima de 50 ms. A ampliar, o quadro mais lento demorou 33,5 ms. A medição não torna a placa gráfica mais lenta: confirme num telemóvel modesto.
+
+## Ligar um mapa externo
+
+O resto do site só fala com `<area-map>` por propriedades e eventos. Para usar outro mapa, crie um elemento com as mesmas (`options`, `points`, `area`, `circles`, `highlight`, `inset`, `place`, `bounds`, `fit()`, `select()`) e troque-o em `startMap()`, em `js/wiring.js`. Terá de abrir a política de segurança (CSP) a esse serviço e de avisar as pessoas de que ele recebe o endereço delas.
 
 ## Trocar por outro país ou outro negócio
 

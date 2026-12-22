@@ -15,7 +15,7 @@ const MOVE = 340, GLIDE = 380; // Milissegundos.
 const ease = (t) => 1 - (1 - t) ** 3;
 /**
  * Mapa desenhado aqui, sem serviços externos. Ver README.md.
- * Defina options antes do resto. Eventos: “mover”, “escolher”, “apontar”, “fechar”, “ampliar”.
+ * Defina options antes do resto. Eventos: “mover”, “escolher”, “apontar”, “fechar”, “ampliar”, “centrar”.
  */
 customElements.define('area-map', class extends HTMLElement {
   #view = { x: 0, y: 0, zoom: 6, width: 0, height: 0 };
@@ -104,19 +104,26 @@ customElements.define('area-map', class extends HTMLElement {
   /** Realça o ponto de um registo, por exemplo quando o rato passa no cartão dele. */
   set highlight(id) { const g = id && this.#groupOf(id); if ((g?.id ?? null) === this.#lit) return; this.#lit = g?.id ?? null; this.#layout(); }
   /** Margens tapadas por outra coisa: { top, right, bottom, left }. */
-  set inset(v) { this.#inset = v; for (const k of ['top', 'bottom']) this.style.setProperty(`--mapa-${k === 'top' ? 'cima' : 'baixo'}`, `${v[k] ?? 0}px`); if (this.#target && !this.#byPerson && !this.#selected) this.#measure(true); }
+  set inset(v) {
+    const by = ((this.#inset.bottom ?? 0) - (v.bottom ?? 0) - (this.#inset.top ?? 0) + (v.top ?? 0)) / 2;
+    this.#inset = v;
+    this.style.setProperty('--mapa-baixo', `${v.bottom ?? 0}px`);
+    if (!this.#view.width || !this.#ready || !by) return;
+    if (this.#target && !this.#byPerson) { if (this.#selected) this.#late = true; else this.#fly(this.#fitted()); } else if (!this.#selected) this.#fly(pan(this.#view, 0, by)); // O que estava ao centro continua ao centro.
+  }
+  #late = false; // A margem mudou com um cartão aberto: volta a centrar quando ele fechar.
   /** O que se vê: { south, west, north, east }. */
   get bounds() { return boundsOfView(this.#view, this.#inset); }
   /** { lat, lng, zoom }, para guardar e repor. */
   get place() { return { ...unproject(this.#view), zoom: this.#view.zoom }; }
   set place({ lat, lng, zoom }) { this.#byPerson = true; this.#target = null; this.#held = { lat, lng, zoom }; if (this.#view.width) this.#hold(); }
-  #held = null;
+  #held = null; #home = null;
   #hold() { this.#show({ ...this.#view, ...project(this.#held), zoom: this.#held.zoom }); this.#held = null; }
   /** Limites que juntam formas, por id. */
   boundsOfShapes(ids) { const own = this.#options.map.shapes.filter((s) => ids.includes(s.id)); return own.length ? joinBounds(own.map((s) => s.bounds)) : null; }
   /** Mostra estes limites. smooth: com movimento. exact: sem margem, como estavam quando foram guardados. */
   fit(bounds, { smooth = true, exact = false } = {}) {
-    this.#target = Object.assign({ ...(bounds ?? this.#options.home) }, { exact });
+    this.#target = this.#home = { ...(bounds ?? this.#options.home), exact };
     this.#byPerson = false; this.#held = null;
     if (!this.#view.width || !this.#ready) return;
     const to = this.#fitted();
@@ -125,7 +132,7 @@ customElements.define('area-map', class extends HTMLElement {
     smooth && !far ? this.#fly(to) : this.#show(to);
   }
   #fitted() {
-    const { width, height } = this.#view, i = this.#inset, small = width < 480, room = this.#target.exact || this.hasAttribute('parado') ? { top: 0, right: 0, bottom: 0, left: 0 } : small ? { top: 28, right: 34, bottom: 34, left: 34 } : { top: 68, right: 72, bottom: 48, left: 48 };
+    const { width, height } = this.#view, i = this.#inset, small = width < 480 || height < 360, room = this.#target.exact || this.hasAttribute('parado') ? { top: 0, right: 0, bottom: 0, left: 0 } : small ? { top: 32, right: 60, bottom: this.querySelector('.mapa-pe').offsetHeight + 14, left: 24 } : { top: 40, right: 72, bottom: 48, left: 48 };
     return fitBounds(this.#target, { width, height }, { padding: Object.fromEntries(Object.entries(room).map(([k, v]) => [k, v + (i[k] ?? 0)])), min: this.#options.min, max: this.#target.exact ? this.#options.max : this.#options.maxFit });
   }
   zoomBy(step, at) { this.#fly(zoomAround(this.#view, this.#clamp(this.#view.zoom + step), at), 240, true); }
@@ -165,6 +172,8 @@ customElements.define('area-map', class extends HTMLElement {
     this.card.replaceChildren();
     this.#layout();
     if (focus && inside) (g?.el ?? this.stage).focus({ preventScroll: true });
+    if (this.#late && this.#target && !this.#byPerson) this.#fly(this.#fitted());
+    this.#late = false;
     this.#emit('fechar');
   }
   /** Em ecrã estreito, o cartão fica no fundo; senão, junto do ponto. */
@@ -214,7 +223,7 @@ customElements.define('area-map', class extends HTMLElement {
   #paint() {
     const v = this.#view;
     if (!v.width || !this.#ready) return;
-    this.painter.draw(v, { ratio: this.ratio, avoid: this.#busy, circles: this.#circles });
+    this.painter.draw(v, { ratio: this.ratio, avoid: this.#busy, circles: this.#circles, bottom: this.#inset.bottom });
     const s = scaleOf(v.zoom), x = (this.#anchor.x - v.x) * s + v.width / 2, y = (this.#anchor.y - v.y) * s + v.height / 2;
     this.layer.style.setProperty('translate', `${x.toFixed(1)}px ${y.toFixed(1)}px`);
     // O que está fora da vista não recebe o foco.
@@ -260,10 +269,14 @@ customElements.define('area-map', class extends HTMLElement {
     clearTimeout(this.#timer);
     this.#timer = setTimeout(() => {
       if (!this.isConnected) return;
-      const at = unproject(this.#view), seen = this.#groups.filter((g) => inBounds(this.bounds, g)).reduce((n, g) => n + g.items.length, 0);
-      this.status.textContent = this.#texts.centre(shapeAt(this.#options.map.shapes, at)?.name ?? '', seen);
+      this.#tell();
       this.#emit('mover', { bounds: this.bounds, place: this.place });
     }, 420);
+  }
+  /** Diz, a quem não vê o mapa, onde ele está. */
+  #tell() {
+    const at = unproject(this.#view), seen = this.#groups.filter((g) => inBounds(this.bounds, g)).reduce((n, g) => n + g.items.length, 0);
+    this.status.textContent = this.#texts.centre(shapeAt(this.#options.map.shapes, at)?.name ?? '', seen);
   }
   /** Explica um gesto recusado. Uma vez por mapa: quem só está a passar a página não o quer ver sempre. */
   #hint(text) {
@@ -299,7 +312,7 @@ customElements.define('area-map', class extends HTMLElement {
   #watch() {
     const resize = new ResizeObserver(() => this.#measure());
     resize.observe(this);
-    const theme = () => { if (!this.#ready) return; this.painter.readTheme(); this.#groups.forEach((g) => { g.el.classList.remove('mapa-pequeno'); }); this.#groups.forEach((g) => { g.w = g.el.offsetWidth; g.h = g.el.offsetHeight; }); this.#layout(); };
+    const theme = () => { if (!this.#ready) return; this.painter.readTheme(); this.#groups.forEach((g) => { g.el.classList.remove('mapa-pequeno'); }); this.#groups.forEach((g) => { g.w = g.el.offsetWidth; g.h = g.el.offsetHeight; }); this.#target && !this.#byPerson && !this.#selected ? this.#measure(true) : this.#layout(); };
     const look = new MutationObserver(theme), dark = matchMedia('(prefers-color-scheme: dark)');
     look.observe(document.documentElement, { attributeFilter: ['data-theme', 'data-mode', 'data-text', 'data-radius', 'style'] });
     dark.addEventListener('change', theme);
@@ -322,7 +335,7 @@ customElements.define('area-map', class extends HTMLElement {
       const name = e.target.closest('[data-mapa]')?.dataset.mapa;
       if (name === 'mais') this.zoomBy(1);
       if (name === 'menos') this.zoomBy(-1);
-      if (name === 'tudo') { this.fit(boundsOf(this.#groups) ?? this.#options.home); this.#moved(); }
+      if (name === 'tudo') { this.fit(this.#home ?? boundsOf(this.#groups)); this.#tell(); this.#emit('centrar'); }
       if (name === 'aumentar') this.grow();
     };
     const key = (e) => {

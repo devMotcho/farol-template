@@ -35,6 +35,7 @@ Mostra formas geográficas, pontos com preço, nomes de localidades e cartão de
 | `apontar` | evento | `{ ids }` ao passar o rato ou focar um ponto (vazio ao sair) |
 | `fechar` | evento | Ao fechar o cartão flutuante |
 | `ampliar` | evento | `{ on }` ao aumentar ou reduzir o mapa |
+| `centrar` | evento | Ao carregar em “Ver tudo”, que repõe o último `fit()` |
 | `mapCard(item)` | função pura | Cartão pequeno para o interior do mapa (em `map-card.js`), com os mesmos dados de `<listing-card>` |
 
 Defina `options` antes de `points`, `area`, `circles` ou `fit()`.
@@ -86,4 +87,4 @@ map.points = [{ id: 's01', lat: 41.806, lng: -6.757, label: '35 €', name: 'Can
 
 - **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/map/`, `components/listing-card/`, `components/rating/`, `components/reveal/`, `js/core/geo.js`.
 - **Entra:** `options` (com o resultado de `readTopology()`), `points`, `circles`, `area`, `highlight` e `inset`.
-- **Sai:** os eventos `mover`, `escolher`, `apontar`, `fechar` e `ampliar`.
+- **Sai:** os eventos `mover`, `escolher`, `apontar`, `fechar`, `ampliar` e `centrar`.

@@ -8,6 +8,7 @@ Só é preciso para atualizar os limites ou para usar outro país. O site não d
 4. Limites: `mapshaper -i wgs_*_municipios.json combine-files -merge-layers name=concelhos -filter-islands min-area=100000m2 -simplify weighted interval=120 keep-shapes -clean -o concelhos.json format=topojson quantization=60000`
 5. Pontos: `mapshaper wgs_cont_freguesias.json -points inner -o pf_cont.json`, e o mesmo com `municipios` e `pm_`.
 6. `python3 2-localidades.py ../../data/mapa/localidades.json`
+7. `python3 3-zonas.py`: escreve distritos e concelhos em `data/taxonomy.json`. Mantém os identificadores e os nomes que já lá estão.
 
 ## Fonte
 

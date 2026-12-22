@@ -34,7 +34,8 @@ customElements.define('pull-sheet', class extends HTMLElement {
   #rest = null; // Altura quando a página está no topo: baixa ou meia.
   /** Onde a folha para quando está toda aberta: logo por baixo do que fica preso no topo. */
   get #limit() { return parseFloat(getComputedStyle(this.handle).top) || 0; }
-  get #open() { return scrollY > 0 && this.getBoundingClientRect().top <= this.#limit + 12; }
+  #descent = null; // A animação de descida: enquanto dura, a posição no ecrã ainda não é a verdadeira.
+  get #open() { return this.#descent?.playState !== 'running' && scrollY > 0 && this.getBoundingClientRect().top <= this.#limit + 12; }
   get level() { return this.#open ? 'alta' : this.#rest ?? 'meia'; }
   set level(next) { this.#go(next); }
   /** Quanto da zona de trás fica tapado, com a página no topo. */
@@ -50,7 +51,10 @@ customElements.define('pull-sheet', class extends HTMLElement {
       this.setAttribute('altura', next);
       scrollTo({ top: 0, behavior: 'instant' });
       const by = before - this.getBoundingClientRect().top;
-      if (move && by) this.animate([{ translate: `0 ${by}px` }, { translate: '0 0' }], { duration: 300, easing: 'cubic-bezier(.05, .7, .1, 1)' });
+      if (move && by) {
+        this.#descent = this.animate([{ translate: `0 ${by}px` }, { translate: '0 0' }], { duration: 300, easing: 'cubic-bezier(.05, .7, .1, 1)' });
+        this.#descent.onfinish = () => this.#tell();
+      }
     }
     this.#tell();
   }
@@ -59,6 +63,7 @@ customElements.define('pull-sheet', class extends HTMLElement {
     const now = `${this.level} ${this.height}`;
     if (now === this.#told) return;
     this.#told = now;
+    this.setAttribute('nivel', this.level); // Para o CSS da página. altura é a de repouso.
     this.dispatchEvent(new CustomEvent('altura', { bubbles: true, detail: { level: this.level, height: this.height } }));
   }
   #label() {

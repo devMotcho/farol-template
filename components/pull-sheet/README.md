@@ -16,6 +16,7 @@ Mostra uma lista por cima de um mapa ou cabeçalho no telemóvel, deixando arras
 | `ativa` | atributo / propriedade | Liga o comportamento de folha deslizante. Sem ele, `<pull-sheet>` comporta-se como um bloco normal |
 | `level` | propriedade | Altura atual: `'baixa'`, `'meia'` ou `'alta'`. Mudá-la move a folha para esse nível |
 | `altura` | atributo | Reflete a altura de repouso (`'baixa'` ou `'meia'`) |
+| `nivel` | atributo | Reflete a altura atual, para o CSS da página |
 | `height` | leitura | Quanto da zona anterior fica tapado em píxeis quando a página está no topo |
 | `texts` | propriedade | Textos da pega e anúncios: `{ up, down, levels: { baixa, meia, alta } }` |
 | `altura` | evento | `{ level, height }` sempre que a altura ou o estado mudam |

@@ -80,6 +80,7 @@ export function searchMap(box, { search, point }) {
     remember({ vista: e.detail.place });
     if (follow) searchHere(); else again.hidden = false;
   });
+  map.addEventListener('centrar', () => { again.hidden = true; remember({ vista: null }); });
   map.addEventListener('ampliar', (e) => box.parentElement.classList.toggle('so-mapa', e.detail.on));
   map.addEventListener('apontar', (e) => point(e.detail.ids));
   map.addEventListener('escolher', (e) => {

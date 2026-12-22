@@ -5,6 +5,7 @@
 }
 /* Tons das cenas inteiras: médio, fundo, parede, chão, quente e junta. */
 .cena-inteira {
+  overflow: hidden;
   --im: light-dark(color-mix(in oklab,var(--marca),white 45%),color-mix(in oklab,var(--marca),white 27%));
   --ik: light-dark(color-mix(in oklab,var(--marca),black 32%),color-mix(in oklab,var(--marca),black 22%));
   --iq: light-dark(color-mix(in oklab,var(--suave),var(--marca) 11%),color-mix(in oklab,var(--fundo-escuro),white 18%));

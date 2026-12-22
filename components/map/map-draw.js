@@ -1,5 +1,5 @@
 // Pinta o mapa numa <canvas>. Não sabe de gestos nem de páginas: recebe a vista e desenha-a.
-import { outlineOf, placeNames, project, scaleOf, simplify, splitBy } from '../../js/core/geo.js';
+import { inRings, outlineOf, placeNames, project, scaleOf, simplify, splitBy, widestSpot } from '../../js/core/geo.js';
 const UNIT = 2 ** 22; // Os caminhos ficam a esta escala, medidos a partir do meio do país, para não perderem rigor.
 const FULL = 12, WHOLE = 8; // A partir de FULL desenha-se tudo; até WHOLE, o país inteiro de uma vez.
 const COLORS = ['mar', 'costa', 'vizinho', 'terra', 'escolhida', 'concelho', 'distrito', 'fronteira', 'contorno', 'nome', 'nome-fraco', 'nome-mar', 'zona'];
@@ -33,7 +33,10 @@ export function createPainter(canvas, host) {
     lines.forEach((l) => { l.box = boxOf(l.points); });
     const area = (s) => (s.box[2] - s.box[0]) * (s.box[3] - s.box[1]), shapes = new Map(map.shapes.map((s) => [s.id, s]));
     const { concelhos = [], freguesias = [] } = map.places ?? {};
-    const towns = concelhos.map(([id, text, group, lat, lng]) => ({ text, ids: [id], kind: text === group ? 'capital' : 'town', size: shapes.has(id) ? area(shapes.get(id)) : 0, ...project({ lat, lng }) }));
+    const towns = concelhos.map(([id, text, group, lat, lng]) => {
+      const own = shapes.get(id), capital = text === group;
+      return { text, ids: [id], kind: capital ? 'capital' : 'town', size: own ? area(own) : 0, home: capital ? map.shapes.filter((s) => s.group === own?.group) : own ? [own] : null, spot: own && widestSpot(own), ...project({ lat, lng }) };
+    });
     names = [...towns.sort((a, b) => (b.kind === 'capital') - (a.kind === 'capital') || b.size - a.size), ...freguesias.map(([text, id, lat, lng]) => ({ text, ids: [id], kind: 'parish', ...project({ lat, lng }) }))];
   }
   const levels = new Map(); // Troços simplificados, por nível: calculam-se uma vez.
@@ -78,12 +81,21 @@ export function createPainter(canvas, host) {
     if (spots && spots.zoom === view.zoom && spots.avoid === avoid && Math.abs(view.x - spots.x) < w * .4 && Math.abs(view.y - spots.y) < h * .4) return spots.list;
     const shown = names.filter((n) => (n.kind === 'capital' ? view.zoom > 5.4 : n.kind === 'town' ? view.zoom > 7.4 : view.zoom > 10.7) && Math.abs(n.x - view.x) < w && Math.abs(n.y - view.y) < h);
     const mine = (n) => (n.kind !== 'parish' && chosen.ids.includes(n.ids[0]) ? 1 : 0);
-    const items = (chosen.ids.length ? shown.toSorted((a, b) => mine(b) - mine(a)) : shown).map((n) => ({ text: n.text, kind: n.kind, x: (n.x - base.x) * s, y: (n.y - base.y) * s, w: widthOf(n.text, n.kind), h: font.high }));
-    spots = { zoom: view.zoom, x: view.x, y: view.y, avoid, list: placeNames(items, { avoid, gap: view.zoom < 9 ? 5 : 9, shifts: [0, -26, 26, -42, 42], side: 36 }) };
+    const items = (chosen.ids.length ? shown.toSorted((a, b) => mine(b) - mine(a)) : shown).map((n) => ({ text: n.text, kind: n.kind, x: (n.x - base.x) * s, y: (n.y - base.y) * s, w: widthOf(n.text, n.kind), h: font.high, home: n.home, more: n.spot && [0, -22, 22].map((d) => [(n.spot.x - n.x) * s, (n.spot.y - n.y) * s + d]) }));
+    // Um nome fica dentro da sua zona. Só o de uma capital pode sair dela, e só encostado ao seu sítio.
+    const inside = (home, px, py) => { const p = { x: px / s + base.x, y: py / s + base.y }; return home.some((shape) => p.x >= shape.box[0] && p.x <= shape.box[2] && p.y >= shape.box[1] && p.y <= shape.box[3] && inRings(shape.rings, p)); };
+    const rate = ({ home, kind, w: wide }, px, py) => {
+      if (!home) return 2;
+      const ends = [px - wide * .45, px + wide * .45];
+      if (!inside(home, px, py)) return kind === 'capital' ? 1 : 0;
+      if (ends.every((e) => inside(home, e, py))) return 2;
+      return ends.every((e) => inside(map.shapes, e, py)) ? 1 : kind === 'capital' ? 1 : 0;
+    };
+    spots = { zoom: view.zoom, x: view.x, y: view.y, avoid, list: placeNames(items, { avoid, gap: view.zoom < 9 ? 5 : 9, shifts: [0, -26, 26, -42, 42], side: 36, rate }) };
     return spots.list;
   }
-  /** circles: [{ lat, lng, radius }], em metros. avoid: ver namesFor(). */
-  function draw(view, { ratio = 1, avoid = [], circles = [] } = {}) {
+  /** circles: [{ lat, lng, radius }], em metros. avoid: ver namesFor(). bottom: o que está tapado em baixo. */
+  function draw(view, { ratio = 1, avoid = [], circles = [], bottom = 0 } = {}) {
     if (!map || !view.width) return;
     const p = pathsFor(view), scale = scaleOf(view.zoom), k = scale / UNIT, left = view.width / 2 - (view.x - base.x) * scale, top = view.height / 2 - (view.y - base.y) * scale;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -123,7 +135,7 @@ export function createPainter(canvas, host) {
       write(text.toUpperCase(), (at.x - view.x) * scale + view.width / 2, (at.y - view.y) * scale + view.height / 2);
       if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     }
-    const limitY = view.height - 32 - font.high / 2;
+    const limitY = view.height - bottom - 32 - font.high / 2; // Mais abaixo está a fonte dos limites.
     for (const n of namesFor(view, avoid)) {
       const px = Math.round((left + n.x) * ratio) / ratio, py = Math.round((top + n.y) * ratio) / ratio;
       if (py > limitY) continue;

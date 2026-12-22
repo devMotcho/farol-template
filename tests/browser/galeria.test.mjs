@@ -54,7 +54,8 @@ browserTest('um endereço partilhado abre na imagem, e fechar sobe um nível de 
   await count(page, '2/5');
   await page.press('Escape');
   await hash(page, `${FILE}?imagens=todas`);
-  assert.equal(await opened(page), 1);
+  // Sem um toque antes, o Chrome fecha as duas vistas com um Escape; a galeria volta a abrir a de trás.
+  await page.waitFor('ficar só uma vista aberta', async () => (await opened(page)) === 1);
   await page.click('button', 'Fechar', ['dialog', ALL]);
   await hash(page, FILE);
   await page.open(`${FILE}?imagem=99`);

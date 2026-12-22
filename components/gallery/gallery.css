@@ -36,7 +36,7 @@ image-gallery {
 /* Uma: a toda a largura, com altura contida. */
 .galeria-mosaico[data-total="1"] > li {
   aspect-ratio: auto;
-  height: min(26rem, 60vw);
+  height: min(22rem, 60vw, max(50vh, 14rem));
 }
 .galeria-mosaico[data-total="1"] :is(img, .cena-inteira) {
   object-fit: contain;
@@ -44,24 +44,27 @@ image-gallery {
 .galeria-mosaico[data-total="2"] {
   grid-template-columns: 1fr 1fr;
 }
-/* A imagem grande ocupa duas linhas: a altura dela é a das duas pequenas mais o intervalo. */
+/* A imagem grande ocupa as linhas todas: a altura dela é a das pequenas mais os intervalos. */
 .galeria-mosaico[data-total="3"] {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 .galeria-mosaico[data-total="4"] {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
 }
 .galeria-mosaico[data-total="5"] {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
 }
 .galeria-mosaico[data-total="3"] > :first-child,
-.galeria-mosaico[data-total="4"] > :nth-child(-n+2),
+.galeria-mosaico[data-total="4"] > :first-child,
 .galeria-mosaico[data-total="5"] > :first-child {
   grid-row: span 2;
   aspect-ratio: auto;
 }
-/* Três ficariam altas de mais: a altura para antes. */
-.galeria-mosaico[data-total="3"] > :not(:first-child) {
+.galeria-mosaico[data-total="4"] > :first-child {
+  grid-row: span 3;
+}
+/* Com 3:2 ficaria tudo alto de mais: a altura para antes. */
+:is(.galeria-mosaico[data-total="3"], .galeria-mosaico[data-total="4"]) > :not(:first-child) {
   aspect-ratio: 16 / 9;
 }
 .galeria-item {
@@ -151,7 +154,7 @@ image-gallery {
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
   }
-  .galeria-mosaico[data-total] > li {
+  .galeria-mosaico[data-total] > li:nth-child(n) {
     flex: 0 0 100%;
     display: block;
     aspect-ratio: 3 / 2;
@@ -201,6 +204,11 @@ image-gallery {
 :is(.comparar-imagem, .contacto-imagem):has(.galeria-capa > img) {
   padding: 0;
   overflow: hidden;
+}
+/* A mesma altura da ilustração ao lado, para os nomes ficarem alinhados. */
+.comparar-imagem .galeria-capa:has(> img) {
+  aspect-ratio: 5 / 3;
+  max-height: calc(119px + var(--e-3));
 }
 
 /* As duas vistas em ecrã inteiro. */
