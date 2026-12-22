@@ -71,10 +71,25 @@
       "name": "Canalização",
       "category": "casa",
       "keywords": [
+        "sem água",
         "canalizador",
         "cano",
         "torneira",
-        "água"
+        "água",
+        "pinga",
+        "pingar",
+        "fuga",
+        "entupido",
+        "desentupir",
+        "esgoto",
+        "sanita",
+        "autoclismo",
+        "lavatório",
+        "ralo",
+        "inundação",
+        "infiltração",
+        "avariado",
+        "arranjar"
       ]
     },
     {
@@ -82,8 +97,18 @@
       "name": "Eletricidade",
       "category": "casa",
       "keywords": [
+        "sem luz",
         "eletricista",
-        "quadro elétrico"
+        "quadro elétrico",
+        "luz",
+        "tomada",
+        "interruptor",
+        "disjuntor",
+        "lâmpada",
+        "candeeiro",
+        "curto-circuito",
+        "avariado",
+        "arranjar"
       ]
     },
     {
@@ -93,7 +118,11 @@
       "keywords": [
         "pintor",
         "pintar",
-        "parede"
+        "parede",
+        "tinta",
+        "teto",
+        "fachada",
+        "humidade"
       ]
     },
     {
@@ -101,7 +130,12 @@
       "name": "Limpeza",
       "category": "casa",
       "keywords": [
-        "limpar"
+        "limpar",
+        "limpo",
+        "sujo",
+        "vidros",
+        "janelas",
+        "pó"
       ]
     },
     {
@@ -112,7 +146,13 @@
         "móvel",
         "mobília",
         "montar",
-        "reparar"
+        "reparar",
+        "estante",
+        "armário",
+        "roupeiro",
+        "prateleira",
+        "partido",
+        "arranjar"
       ]
     },
     {
@@ -122,7 +162,9 @@
       "keywords": [
         "explicador",
         "explicação",
-        "apoio escolar"
+        "apoio escolar",
+        "explicações",
+        "exame"
       ]
     },
     {
@@ -130,7 +172,9 @@
       "name": "Música",
       "category": "aulas",
       "keywords": [
-        "músico"
+        "músico",
+        "instrumento",
+        "tocar"
       ]
     },
     {
@@ -138,7 +182,8 @@
       "name": "Línguas",
       "category": "aulas",
       "keywords": [
-        "idioma"
+        "idioma",
+        "conversação"
       ]
     },
     {
@@ -149,7 +194,9 @@
         "explicador",
         "explicação",
         "apoio escolar",
-        "escola"
+        "escola",
+        "explicações",
+        "trabalhos de casa"
       ]
     },
     {
@@ -158,7 +205,15 @@
       "category": "tecnologia",
       "keywords": [
         "portátil",
-        "reparar"
+        "reparar",
+        "pc",
+        "lento",
+        "lenta",
+        "vírus",
+        "formatar",
+        "avariado",
+        "arranjar",
+        "disco"
       ]
     },
     {
@@ -166,8 +221,13 @@
       "name": "Redes e internet",
       "category": "tecnologia",
       "keywords": [
+        "sem internet",
         "wifi",
-        "router"
+        "router",
+        "internet",
+        "sinal",
+        "lento",
+        "lenta"
       ]
     },
     {
@@ -176,7 +236,8 @@
       "category": "tecnologia",
       "keywords": [
         "website",
-        "página web"
+        "página web",
+        "loja online"
       ]
     },
     {
@@ -186,7 +247,12 @@
       "keywords": [
         "smartphone",
         "ecrã",
-        "reparar"
+        "reparar",
+        "vidro",
+        "partido",
+        "bateria",
+        "avariado",
+        "arranjar"
       ]
     },
     {
@@ -195,7 +261,10 @@
       "category": "eventos",
       "keywords": [
         "comida",
-        "refeição"
+        "refeição",
+        "almoço",
+        "jantar",
+        "buffet"
       ]
     },
     {
@@ -204,7 +273,11 @@
       "category": "eventos",
       "keywords": [
         "fotógrafo",
-        "foto"
+        "foto",
+        "fotos",
+        "fotografar",
+        "retrato",
+        "álbum"
       ]
     },
     {
@@ -213,7 +286,10 @@
       "category": "eventos",
       "keywords": [
         "decorador",
-        "aniversário"
+        "aniversário",
+        "animação",
+        "decoração",
+        "festejar"
       ]
     },
     {
@@ -223,7 +299,10 @@
       "keywords": [
         "músico",
         "banda",
-        "concerto"
+        "concerto",
+        "colunas",
+        "microfone",
+        "luzes"
       ]
     },
     {
@@ -233,7 +312,8 @@
       "keywords": [
         "cão",
         "passear",
-        "passeador"
+        "passeador",
+        "trela"
       ]
     },
     {
@@ -243,7 +323,9 @@
       "keywords": [
         "cão",
         "tosquiar",
-        "tosquiador"
+        "tosquiador",
+        "banho",
+        "unhas"
       ]
     },
     {
@@ -253,7 +335,8 @@
       "keywords": [
         "hotel",
         "canil",
-        "gatil"
+        "gatil",
+        "férias"
       ]
     },
     {
@@ -262,7 +345,13 @@
       "category": "mobilidade",
       "keywords": [
         "reparar",
-        "reparação"
+        "reparação",
+        "furo",
+        "pneu",
+        "travões",
+        "corrente",
+        "avariado",
+        "arranjar"
       ]
     },
     {
@@ -271,7 +360,10 @@
       "category": "mobilidade",
       "keywords": [
         "transportador",
-        "carrinha"
+        "carrinha",
+        "transportar",
+        "transporte",
+        "caixas"
       ]
     },
     {
@@ -281,7 +373,16 @@
       "keywords": [
         "carro",
         "automóvel",
-        "mecânico"
+        "mecânico",
+        "pneu",
+        "travões",
+        "óleo",
+        "revisão",
+        "motor",
+        "bateria",
+        "avariado",
+        "arranjar",
+        "reparar"
       ]
     },
     {

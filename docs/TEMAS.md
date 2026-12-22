@@ -27,7 +27,13 @@ As restantes cores são calculadas em `css/tokens.css`. `--acao` enche só o bot
 
 ## Tema inicial
 
-Altere `defaults` em `js/config.js`. Quem já escolheu uma aparência mantém a sua. Para uma empresa com marca fixa, retire `theme` de `menu` e de `actions`, em `startShell()`, no `js/wiring.js`.
+1. Altere `defaults` em `js/config.js`.
+2. Em `index.html`, ponha os mesmos valores em `<html data-theme data-mode data-radius data-text>`.
+3. Em `index.html`, ponha em `theme-color` a primeira cor do tema, ou `brandColor` se o usar.
+
+Sem os passos 2 e 3, a página abre com a aparência antiga e muda a seguir. `npm test` avisa se faltarem.
+
+Quem já escolheu uma aparência mantém a sua. Para uma empresa com marca fixa, retire `theme` de `menu` e de `actions`, em `startShell()`, no `js/wiring.js`.
 
 São usadas `light-dark()` e `color-mix()`. Conte com Safari 17.5, Chrome 123 e Firefox 120, ou versões mais recentes.
 

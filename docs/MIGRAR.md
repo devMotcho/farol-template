@@ -49,7 +49,7 @@ Por esta ordem. Os componentes não mudam.
 | 5 | Páginas, endereços, títulos, menu e ordem | `js/routes.js`. Só uma página nova precisa também de uma linha em `views`, no `js/app.js` |
 | 6 | Dados: prestadores, categorias, zonas, factos, perguntas e parceiros | `data/`, ou só `js/core/data.js` para usar uma API |
 | 7 | Ícones das categorias e ilustrações | `js/core/icons.js` e `components/illustration/`, com [CATEGORIAS.md](CATEGORIAS.md) |
-| 8 | Cores | `css/themes.css` e `js/core/theme.js`, com [TEMAS.md](TEMAS.md) |
+| 8 | Cores e aparência inicial | `css/themes.css`, `js/core/theme.js`, `defaults` em `js/config.js` e `<html>` em `index.html`, com [TEMAS.md](TEMAS.md) |
 | 9 | Símbolo e ícones da app | `brandMark()`, em `components/illustration/illustration.js`, e `assets/` |
 | 10 | Nome e cores fora do JavaScript | `index.html`, `catalogo.html`, `manifest.webmanifest` e `package.json` |
 | 11 | Textos das páginas | `js/views/` |
@@ -57,6 +57,8 @@ Por esta ordem. Os componentes não mudam.
 | 13 | Avaliações: retire as de exemplo, diga se as confirma e ligue o servidor | `data/reviews.json` e `reviews`, em `js/config.js`, com [AVALIACOES.md](AVALIACOES.md) |
 | 14 | Imagens de cada prestador, com direitos para as usar | `images`, em `data/listings.json`, com [GALERIA.md](GALERIA.md) |
 | 15 | Limites geográficos, coordenadas e geocoding opcional | `data/mapa/`, `config.map` em `js/config.js` e `lat`/`lng` em `data/listings.json`, com [MAPA.md](MAPA.md) |
+
+**`data/` é público.** Qualquer pessoa pode abrir `data/listings.json`, mesmo o que a página não mostra. Escreva só o que o prestador aceitou publicar. Sem `"exact": true`, não ponha a morada e arredonde `lat` e `lng` a 2 casas decimais: o site arredonda ao mostrar, mas o ficheiro fica como o escreveu. `npm test` reprova se faltar.
 
 Mude o `id` e o prefixo da cópia offline antes de publicar. Depois, quem já usa o site perde os guardados e as preferências.
 

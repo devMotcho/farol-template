@@ -20,6 +20,8 @@ Mostra uma lista por cima de um mapa ou cabeçalho no telemóvel, deixando arras
 | `height` | leitura | Quanto da zona anterior fica tapado em píxeis quando a página está no topo |
 | `texts` | propriedade | Textos da pega e anúncios: `{ up, down, levels: { baixa, meia, alta } }` |
 | `altura` | evento | `{ level, height }` sempre que a altura ou o estado mudam |
+| `tamanho` | evento | Quando a janela muda. Ouça-o em vez de `matchMedia`, para a página não ficar presa na memória ao sair |
+| `handle` | leitura | O botão da pega, por exemplo para lhe dar o foco |
 | `nearestLevel(y, speed, tops)` | função pura | Escolhe o nível mais próximo tendo em conta a velocidade do gesto |
 
 ## Exemplo
@@ -49,7 +51,7 @@ sheet.addEventListener('altura', (e) => {
 
 - Quem desliza é a própria página: não há scroll preso dentro de outro scroll, e o botão voltar repõe o sítio exato.
 - A pega responde à velocidade do gesto (um toque rápido para cima ou para baixo avança logo um nível).
-- Ao tocar na pega, alterna entre subir e baixar.
+- Tocar na pega sobe um nível de cada vez; em cima, desce até baixo. Chega-se às três alturas sem arrastar.
 
 ## Acessibilidade
 

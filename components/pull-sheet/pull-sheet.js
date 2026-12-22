@@ -9,7 +9,8 @@ export function nearestLevel(y, speed, tops) {
 }
 /**
  * Folha que sobe por cima do que está antes dela na página. Só atua com o atributo ativa; sem ele, é um bloco normal.
- * Quem desliza é a página: não há scroll dentro de scroll, e voltar repõe o sítio. Evento: “altura”, com { level, height } em detail.
+ * Quem desliza é a página: não há scroll dentro de scroll, e voltar repõe o sítio. Eventos: “altura”, com { level, height } em detail, e “tamanho”, quando a janela muda.
+ * Tocar na pega sobe um nível de cada vez; em cima, desce até baixo. Assim, chega-se a todos sem arrastar.
  */
 customElements.define('pull-sheet', class extends HTMLElement {
   #texts = TEXTS; #off = null; #told = '';
@@ -23,8 +24,9 @@ customElements.define('pull-sheet', class extends HTMLElement {
     }
     const scroll = () => { if (this.active) this.#tell(); };
     addEventListener('scroll', scroll, { passive: true });
-    addEventListener('resize', scroll);
-    this.#off = () => { removeEventListener('scroll', scroll); removeEventListener('resize', scroll); };
+    const resize = () => { scroll(); this.dispatchEvent(new CustomEvent('tamanho')); };
+    addEventListener('resize', resize);
+    this.#off = () => { removeEventListener('scroll', scroll); removeEventListener('resize', resize); };
     this.#label();
   }
   disconnectedCallback() { this.#off?.(); }
@@ -80,7 +82,7 @@ customElements.define('pull-sheet', class extends HTMLElement {
   #drag() {
     const { handle } = this;
     let from = null, last = null, moved = false;
-    handle.addEventListener('click', () => { if (!moved) this.#step(this.level === 'alta' ? -1 : 1); moved = false; });
+    handle.addEventListener('click', () => { if (!moved) this.#step(this.level === 'alta' ? -2 : 1); moved = false; });
     handle.addEventListener('keydown', (e) => { const by = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (by) { e.preventDefault(); this.#step(by); } });
     handle.addEventListener('pointerdown', (e) => { if (e.button) return; from = { y: e.clientY, scroll: scrollY }; last = { y: e.clientY, t: e.timeStamp, speed: 0 }; moved = false; handle.setPointerCapture(e.pointerId); });
     handle.addEventListener('pointermove', (e) => {

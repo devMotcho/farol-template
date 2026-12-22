@@ -42,3 +42,7 @@ Fechado, aberto e com conteúdo a deslizar.
 
 - Abra com `showModal()`: prende o foco e aceita Escape.
 - O `id` do título liga-se a `aria-labelledby`.
+
+## Usar noutro projeto
+
+- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/panel/`, `components/illustration/`, `components/button/`.

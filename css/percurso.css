@@ -32,6 +32,10 @@
   gap: var(--e-2) var(--e-4);
   padding-block: var(--e-3);
 }
+/* Acima do esbatido do fim da página, que as faria parecer inativas. */
+.lista .servico .botao {
+  z-index: 11;
+}
 .barra-acao p {
   flex: 1 1 6rem;
 }
@@ -91,6 +95,11 @@
   background: var(--superficie);
   color: var(--tinta);
 }
+@media (forced-colors: active) {
+  .procura-campo {
+    border: 1px solid;
+  }
+}
 .procura-campo:focus-within {
   outline: 3px solid var(--luz);
   outline-offset: 2px;
@@ -135,7 +144,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0 var(--e-5);
+  gap: 0 var(--e-4);
 }
 .resultados > * {
   grid-column: 1/-1;
@@ -146,6 +155,9 @@
   align-items: center;
   gap: var(--e-1);
   grid-area: 1/2;
+}
+.pesquisa-barra .ver-mapa {
+  padding-inline: var(--e-3);
 }
 .pesquisa-barra .rapidos {
   flex: 1 1 9rem;
@@ -268,8 +280,9 @@
 }
 .ficha {
   display: grid;
-  grid-template: "voltar voltar" auto "topo acoes" auto "galeria galeria" auto "partes lado" 1fr / minmax(0, 1fr) 360px;
-  gap: 0 var(--e-8);
+  /* O preço e a ação ficam ao lado do nome: veem-se ao abrir, seja qual for a altura do ecrã. */
+  grid-template: "voltar acoes" auto "topo lado" auto "galeria lado" auto "partes lado" 1fr / minmax(0, 1fr) 320px;
+  gap: 0 var(--e-7);
   align-items: start;
   padding-bottom: var(--e-7);
 }
@@ -294,11 +307,10 @@
 }
 .ficha-acoes {
   grid-area: acoes;
-  align-self: end;
+  align-self: center;
   justify-self: end;
   display: flex;
   gap: var(--e-1);
-  padding-bottom: var(--e-4);
   margin-right: calc(-1 * var(--e-3)); /* O texto, e não o botão, alinha com a margem. */
 }
 .ficha-acoes .botao-discreto {
@@ -320,8 +332,9 @@
 .ficha-lado {
   grid-area: lado;
   position: sticky;
+  z-index: 11; /* Acima do esbatido do fim da página. */
   top: calc(var(--preso-topo) + var(--e-4));
-  margin-top: var(--e-4);
+  margin-top: var(--e-2);
   border-radius: var(--raio-g);
   background: var(--superficie);
 }
@@ -478,6 +491,7 @@
 }
 .contacto-resumo {
   position: sticky;
+  z-index: 11; /* Acima do esbatido do fim da página. */
   top: calc(var(--preso-topo) + var(--e-4));
   display: grid;
   gap: var(--e-4);
@@ -593,7 +607,37 @@
   color: var(--tinta-2);
 }
 
+/* Telemóvel deitado: o cartão ao lado do nome, como no computador, e sem barra. */
+@media (min-width: 40.01em) and (max-width: 62em) and (max-height: 25em) {
+  .ficha {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: var(--e-5);
+  }
+  .ficha-acao {
+    padding: var(--e-4);
+  }
+}
 @media (max-width: 62em) {
+  .contacto-grelha,
+  .apoio-grelha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-6);
+  }
+  .contacto h1 {
+    margin-bottom: var(--e-5);
+  }
+  .contacto-resumo {
+    position: static;
+    order: -1;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: center;
+  }
+  .contacto-imagem .cena-cartao {
+    width: 88%;
+    padding-top: var(--e-3);
+  }
+}
+@media (max-width: 40em), (max-width: 62em) and (min-height: 25.01em) {
   :root:has(.ficha-barra) {
     --barra: 4.75rem;
     --preso-fundo: calc(var(--abas) + var(--seguro) + var(--esbate) + var(--barra));
@@ -626,26 +670,22 @@
   .ficha-acoes .guardar {
     display: none;
   }
+  /* Sempre numa linha, com a altura que --barra reserva. */
   .ficha-barra {
-    display: block;
-  }
-  .contacto-grelha,
-  .apoio-grelha {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--e-6);
-  }
-  .contacto h1 {
-    margin-bottom: var(--e-5);
-  }
-  .contacto-resumo {
-    position: static;
-    order: -1;
-    grid-template-columns: 116px minmax(0, 1fr);
+    display: grid;
     align-items: center;
+    box-sizing: border-box;
+    min-height: var(--barra);
   }
-  .contacto-imagem .cena-cartao {
-    width: 88%;
-    padding-top: var(--e-3);
+  .ficha-barra .contentor {
+    flex-wrap: nowrap;
+    width: 100%;
+    padding-block: var(--e-2);
+  }
+  .ficha-barra p {
+    flex: 1 1 0;
+    min-width: 0;
+    line-height: 1.25;
   }
 }
 @media (max-width: 56.25em) {
@@ -697,7 +737,6 @@
 }
 @media (max-width: 22em) {
   /* Aqui a barra tem duas linhas. */
-  :root:has(.ficha-barra),
   :root:has(.guardados-pagina > .barra-acao:not([hidden])) {
     --barra: 8.25rem;
   }
@@ -748,10 +787,18 @@
   .ficha-parte {
     grid-template-columns: minmax(0, 1fr);
   }
+  .ficha-barra .contentor {
+    gap: var(--e-2);
+  }
+  .ficha-barra .botao {
+    padding-inline: var(--e-3);
+  }
+  :root[data-text=maior] .ficha-barra strong {
+    display: block;
+  }
 }
-/* Com texto "Maior", a barra passa a duas linhas também a 375 px. */
+/* Com texto "Maior", a barra dos guardados passa a duas linhas também a 375 px. */
 @media (max-width: 30em) {
-  :root[data-text=maior]:has(.ficha-barra),
   :root[data-text=maior]:has(.guardados-pagina > .barra-acao:not([hidden])) {
     --barra: 8.25rem;
   }
@@ -767,7 +814,15 @@
   .barra-acao {
     position: static;
   }
-  /* A barra fica no fim da página: guardar tem de estar também no topo. */
+  /* Deitado e estreito, o cartão não cabe ao lado: a barra continua presa. Mais estreito é a página muito ampliada, e solta-se. */
+  @media (min-width: 30em) and (max-width: 40em) {
+    :root:has(.ficha-barra) {
+      --barra: 3.75rem !important;
+    }
+    .ficha-barra {
+      position: sticky;
+    }
+  }
   .ficha-acoes .guardar {
     display: inline-flex;
   }
@@ -830,7 +885,7 @@
 .mapa-espera {
   position: absolute;
   z-index: 3;
-  inset: 0;
+  inset: 0 0 var(--folha, 0px); /* O que a folha tapa não conta. */
   display: grid;
   place-content: center;
   justify-items: center;
@@ -851,6 +906,8 @@ listing-card.apontado .servico-imagem {
   outline: 3px solid var(--escolha);
 }
 .ficha-mapa {
+  position: relative;
+  z-index: 11; /* Acima do esbatido do fim da página: tem um botão. */
   height: 16rem;
   margin-block: var(--e-3) var(--e-2);
 }
@@ -873,7 +930,7 @@ listing-card.apontado .servico-imagem {
   flex: none;
 }
 /* Lado a lado: computador, tablet deitado e telemóvel deitado, onde uma folha não deixava ver o mapa. */
-@media (min-width: 56.26em), (orientation: landscape) and (min-width: 35em) and (max-height: 31em) {
+@media (min-width: 64.01em), (min-width: 56.26em) and (orientation: landscape), (orientation: landscape) and (min-width: 35em) and (max-height: 31em) {
   /* A página toda alarga, com o cabeçalho, para os lados ficarem alinhados. */
   :root:has(.procura.com-mapa) {
     --largura: 1720px;
@@ -914,7 +971,7 @@ listing-card.apontado .servico-imagem {
   }
   .procura.com-mapa {
     position: sticky;
-    z-index: 11;
+    z-index: 12; /* Acima do mapa, que no fim da página sobe por baixo dela. */
     top: calc(var(--topo) + env(safe-area-inset-top, 0px));
   }
   .com-mapa > .pesquisa-mapa {
@@ -923,8 +980,8 @@ listing-card.apontado .servico-imagem {
     top: calc(var(--preso-topo) + var(--e-4));
   }
 }
-/* Telemóvel: o mapa enche o ecrã e a lista sobe por cima dele. */
-@media (max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait)) {
+/* Telemóvel e tablet ao alto: o mapa enche o ecrã e a lista sobe por cima dele. */
+@media (min-height: 26em) and (max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait)), (min-height: 26em) and (max-width: 64em) and (orientation: portrait) {
   .procura.com-mapa h1 {
     position: absolute;
     width: 1px;
@@ -955,6 +1012,9 @@ listing-card.apontado .servico-imagem {
   .mapa-seguir {
     display: none;
   }
+  .com-mapa .filtros-lado {
+    display: none;
+  }
   .com-mapa .resultados {
     display: flex;
     flex-direction: column;
@@ -965,7 +1025,10 @@ listing-card.apontado .servico-imagem {
   /* A folha começa por dizer quantos são. */
   .com-mapa .pesquisa-topo {
     order: -1;
+    display: flex;
     flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
     margin: 0 0 var(--e-2);
   }
   .com-mapa .total {
@@ -1009,10 +1072,51 @@ listing-card.apontado .servico-imagem {
     bottom: calc(var(--abas) + var(--seguro) + 136px + 32px);
   }
 }
-@media (max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait)) {
+@media (min-height: 26em) and (max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait)), (min-height: 26em) and (max-width: 64em) and (orientation: portrait) {
   /* O foco e os avisos param acima do botão flutuante de vista. */
   :root:has(.trocar-vista) {
     --preso-fundo: calc(var(--abas) + var(--seguro) + var(--e-3) + 44px + var(--e-3));
+  }
+}
+/* Ecrã baixo: a folha ocupa menos e os botões do mapa ficam dois a dois. */
+@media (max-width: 34.99em) and (max-height: 40em) {
+  .com-mapa pull-sheet {
+    --folha-meia: 34dvh;
+  }
+  .com-mapa .mapa-botoes {
+    grid-template: auto auto / auto auto;
+    top: var(--e-2);
+    right: var(--e-2);
+  }
+  .com-mapa .mapa-zoom {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+  .com-mapa .mapa-rumo {
+    top: calc(100% + var(--e-2));
+    right: 0;
+  }
+  .com-mapa .mapa-acoes {
+    right: calc(96px + 2 * var(--e-2));
+  }
+  .com-mapa .mapa-pe {
+    right: 0;
+    padding: 0 var(--e-1) 2px;
+  }
+}
+/* Muito pouca altura, ou muita ampliação: sem folha. O mapa e, a seguir, a lista. */
+@media (max-width: 34.99em) and (max-height: 25.99em) {
+  .com-mapa.pesquisa {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .com-mapa > .pesquisa-mapa {
+    order: -1;
+    height: min(14rem, 80dvh);
+  }
+  .com-mapa :is(.mapa-seguir, [data-mapa=aumentar]) {
+    display: none;
   }
 }
 /* Telemóvel deitado: tudo mais baixo, para o mapa caber inteiro logo ao abrir. */

@@ -33,3 +33,7 @@ Computador e telemóvel, onde é mais baixa.
 ## Acessibilidade
 
 - Contém o único `<h1>` da página.
+
+## Usar noutro projeto
+
+- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/page-band/`, `components/illustration/`.

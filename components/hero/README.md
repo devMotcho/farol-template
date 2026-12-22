@@ -34,3 +34,7 @@ Com e sem conteúdo.
 ## Acessibilidade
 
 - Contém o `<h1>`; a ilustração é decorativa.
+
+## Usar noutro projeto
+
+- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/hero/`, `components/illustration/`.

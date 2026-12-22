@@ -44,6 +44,11 @@
   background: linear-gradient(to top, var(--fundo), transparent);
   pointer-events: none;
 }
+/* Uma ação esbatida parece inativa: os botões ficam acima. Com :where, quem já tem posição própria mantém-na. */
+:where(main :is(.botao, .botao-icone, .botao-discreto)) {
+  position: relative;
+  z-index: 11;
+}
 @media (forced-colors: active) {
   [data-desvanecer] {
     mask-image: none;

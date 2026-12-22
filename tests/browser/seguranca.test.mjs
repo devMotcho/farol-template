@@ -7,7 +7,7 @@ const change = (edit) => (text) => { const data = JSON.parse(text); edit(data); 
 const files = {
   '/data/listings.json': change((all) => {
     const l = all.find((x) => x.id === 's01');
-    Object.assign(l, { name: `Nome ${BAD}`, summary: `Resumo ${BAD}`, does: [`Tarefa ${BAD}`], address: `Rua ${BAD}`, phone: `21 ${BAD}`, email: `a@b.pt${BAD}` });
+    Object.assign(l, { name: `Nome ${BAD}`, summary: `Resumo ${BAD}`, does: [`Tarefa ${BAD}`], exact: true, address: `Rua ${BAD}`, phone: `21 ${BAD}`, email: `a@b.pt${BAD}` });
   }),
   '/data/reviews.json': change(({ s01 }) => { Object.assign(s01.reviews[0], { name: `Autor ${BAD}`, text: `Opinião ${BAD}` }); }),
   '/data/faq.json': change((all) => { all[0].q = `Pergunta ${BAD}`; all[0].a = `Resposta ${BAD}`; }),

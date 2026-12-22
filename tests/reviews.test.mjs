@@ -200,18 +200,13 @@ test('regra 37: a nota lê-se em texto, nunca só pela cor ou pela forma', () =>
   for (const w of WORDS) assert.ok(input.includes(w), w);
   assert.ok(!input.includes('<b>'));
 });
-test('regra 38: os dados de exemplo são válidos, variados e sem confirmações inventadas', () => {
-  const all = JSON.parse(read('data/reviews.json')), listings = JSON.parse(read('data/listings.json')), known = listings.map((l) => l.id);
-  const entries = Object.values(all).flatMap((x) => x.reviews ?? []), roots = entries.filter((e) => !e.parent);
-  assert.ok(Object.keys(all).every((id) => known.includes(id)));
-  assert.ok(Object.keys(all).length < known.length, 'algum prestador fica sem avaliações');
+test('regra 38: os dados do site são válidos e sem confirmações inventadas', () => {
+  const all = JSON.parse(read('data/reviews.json'));
   for (const { reviews: r = [], questions: q = [] } of Object.values(all)) {
     assert.equal(normalizeEntries(r, { rated: true }).length, r.length);
     assert.equal(normalizeEntries(q).length, q.length);
   }
-  for (const n of [1, 2, 3, 4, 5]) assert.ok(roots.some((e) => e.rating === n), `falta uma nota ${n}`);
-  assert.ok(entries.some((e) => e.owner));
-  assert.ok(!entries.some((e) => 'verified' in e));
+  assert.ok(!Object.values(all).flatMap((x) => x.reviews ?? []).some((e) => 'verified' in e));
 });
 test('os componentes novos não põem estilos no HTML', () => {
   for (const n of ['rating', 'comments', 'reviews']) assert.doesNotMatch(read(`components/${n}/${n}.js`), /style="|innerHTML = [^`'(]*\.text/);

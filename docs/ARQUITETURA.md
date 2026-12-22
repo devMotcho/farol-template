@@ -25,7 +25,7 @@ tests/              testes automáticos
 3. Os componentes recebem tudo por propriedades e atributos, e avisam por eventos ou funções recebidas.
 4. `core/store.js` guarda preferências, guardados e registos de pedidos no dispositivo.
 
-As dependências seguem um sentido: páginas → `wiring.js` → componentes. Um componente só usa outros componentes e as ajudas `dom.js` e `icons.js`. Nada em `core` importa um componente.
+As dependências seguem um sentido: páginas → `wiring.js` → componentes. Um componente só usa outros componentes e ajudas de `core` sem dados nem estado: `dom.js`, `icons.js` e `geo.js`. Nada em `core` importa um componente.
 
 
 ## Acrescentar uma página
@@ -52,7 +52,8 @@ As dependências seguem um sentido: páginas → `wiring.js` → componentes. Um
 | `hours` | `[{ "days": [1, 2], "from": "09:30", "to": "13:00" }]` |
 | `images` | Fotografias, por ordem; a primeira é a capa. Formato em [GALERIA.md](GALERIA.md). Sem elas, há ilustrações |
 | `lat`, `lng`, `exact` | Coordenadas opcionais para o mapa. Formato em [MAPA.md](MAPA.md). Sem elas, usa o concelho |
-| `phone`, `email`, `address`, `timeZone` | Contactos e fuso horário próprios |
+| `phone`, `email`, `timeZone` | Contactos e fuso horário próprios |
+| `address` | Morada. Só se mostra com `exact: true`; sem isso, não a escreva: o ficheiro é público |
 
 Em `days`, 0 é domingo. Vários intervalos permitem pausa de almoço. Se `to` não for depois de `from`, fecha no dia seguinte.
 

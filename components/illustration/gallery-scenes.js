@@ -153,5 +153,5 @@ export const galleryScenes = {
     ['Passeio junto ao farol', street('e') + P('m', 'M0 168h360v36H0z') + P('t', 'M30 182h40M120 190h50M210 180h36') + P('d', 'M250 172q50-30 110-20v52H244z') + G(306, 166, lighthouse(), 1.05) + R('q', 0, 200, 360, 40) + G(140, 220, bike(), 1.2)],
   ],
 };
-/** Cena principal em grande: o objeto da especialidade no feixe de luz do farol. */
-export const cover = (object) => `${all('p')}${P('e', 'M372 24-20 58v182h300z')}<g transform="translate(24 73) scale(1.3)">${object}</g>`;
+/** Cena principal em grande: o objeto da especialidade no feixe de luz do farol, pousado no chão. */
+export const cover = (object) => `${all('p')}${P('e', 'M360 25 0 56v154h296z')}${R('q', 0, 210, 360, 30)}<g transform="translate(24 53) scale(1.3)">${object}</g>`;

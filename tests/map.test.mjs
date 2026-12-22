@@ -6,8 +6,10 @@ import * as geo from '../js/core/geo.js';
 import { createGeocoder, geocodeAddress } from '../js/core/geocode.js';
 import { activeFilters, checkFilters, fromQuery, nearest, parseQuery, pointOf, searchListings, toQuery, withoutPlaces } from '../js/core/search.js';
 import { normalizeData } from '../js/core/data.js';
-const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
-const raw = load('mapa/concelhos'), places = load('mapa/localidades'), tax = load('taxonomy');
+import { followGestures } from '../components/map/map-gestures.js';
+// Prestadores e categorias fixos, para a lógica não depender dos dados do negócio. Os limites são os do site.
+const load = (f, folder = 'tests/dados') => JSON.parse(readFileSync(new URL(`../${folder}/${f}.json`, import.meta.url)));
+const raw = load('mapa/concelhos', 'data'), places = load('mapa/localidades', 'data'), tax = load('taxonomy');
 const { listings } = normalizeData({ listings: load('listings'), taxonomy: tax });
 const { arcs, shapes, borders } = geo.readTopology(raw), geocoder = createGeocoder(places);
 const close = (a, b, by = 1e-6) => assert.ok(Math.abs(a - b) <= by, `${a} ≠ ${b}`);
@@ -83,13 +85,17 @@ test('partir um troço pela terra vizinha separa costa e fronteira', () => {
 });
 
 const box = (id, x, y = 0) => ({ id, x, y, w: 50, h: 30 });
-test('sobreposição: o primeiro fica inteiro, o escolhido fica sempre, e o resultado é estável', () => {
-  const items = [box('a', 0), box('b', 20), box('c', 200), box('d', 210)];
-  assert.deepEqual([...geo.crowded(items)], ['b', 'd']);
-  assert.deepEqual([...geo.crowded(items, { top: ['b'] })], ['a', 'd']);
-  assert.deepEqual([...geo.crowded(items, { top: ['a', 'b'] })], ['d']);
-  // Mover o mapa não muda nada: todos se deslocam o mesmo.
-  assert.deepEqual([...geo.crowded(items.map((i) => ({ ...i, x: i.x + 1234.5, y: i.y - 77 })))], ['b', 'd']);
+const mark = (id, x, y = 0, n = 1) => ({ ...box(id, x, y), items: Array.from({ length: n }, (_, i) => `${id}${i}`) });
+test('marcas: nada fica por baixo de outra, e juntas têm todos os resultados', () => {
+  // 28 pontos como os do distrito de Bragança: muitos na cidade, os outros espalhados.
+  const items = Array.from({ length: 28 }, (_, i) => mark(`p${i}`, i < 12 ? 300 + (i * 7) % 23 : (i * 97) % 640, i < 12 ? 80 + (i * 5) % 17 : (i * 61) % 560, i % 9 === 0 ? 2 : 1));
+  const marks = geo.clusterPoints(items), all = marks.flatMap((m) => m.items);
+  assert.equal(all.length, items.flatMap((i) => i.items).length);
+  assert.equal(new Set(all).size, all.length);
+  for (const a of marks) for (const b of marks) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2, `${a.id} toca em ${b.id}`);
+  assert.ok(marks.some((m) => m.items.length === 1), 'os preços ficam onde cabem');
+  // Mover o mapa não muda nada.
+  assert.deepEqual(geo.clusterPoints(items.map((i) => ({ ...i, x: i.x + 1234, y: i.y - 77 }))).map((m) => m.items.length), marks.map((m) => m.items.length));
 });
 test('pontos no mesmo sítio juntam-se, pela ordem', () => {
   const g = geo.groupPoints([{ id: 1, lat: 41.8, lng: -6.76 }, { id: 2, lat: 41.9, lng: -6.7 }, { id: 3, lat: 41.80001, lng: -6.76 }, { id: 4 }]);
@@ -102,6 +108,12 @@ test('nomes no mapa não se tapam e desviam-se dos preços', () => {
   // Ao lado, quando acima e abaixo não dá.
   const [beside] = geo.placeNames([box('a', 0)], { avoid: [box('x', 0)], side: 60 });
   assert.ok(Math.abs(beside.x - box('a', 0).x) >= 30);
+});
+test('um sítio na água, junto à costa, é do concelho mais próximo', () => {
+  const calheta = places.concelhos.find((c) => c[1] === 'Calheta de São Jorge'), point = { lat: calheta[3], lng: calheta[4] };
+  assert.equal(geocoder.reverse(point, shapes)?.name, 'Calheta de São Jorge');
+  for (const [, name, , lat, lng] of places.concelhos) assert.ok(geocoder.reverse({ lat, lng }, shapes), name);
+  assert.equal(geocoder.reverse({ lat: 38, lng: -12 }, shapes), null, 'mar alto');
 });
 test('a escala usa números redondos', () => {
   for (const m of [3, 47, 950]) { const s = geo.scaleBar(m); assert.ok(s.width <= 90 && s.width > 30 && /^[125]0*$/.test(String(s.metres)), JSON.stringify(s)); }
@@ -162,11 +174,16 @@ test('retirar a zona do texto guarda o resto', () => {
   assert.equal(withoutPlaces('pintar paredes', tax), 'pintar paredes');
 });
 
-test('Bragança: há prestadores nos 12 concelhos, cada um no sítio que diz', () => {
-  const own = listings.filter((l) => l.district === 'braganca');
-  assert.deepEqual([listings.length, own.length, new Set(own.map((l) => l.town)).size], [58, 31, 12]);
-  const code = new Map(tax.districts.flatMap((d) => d.towns.map((t) => [t.id, t.code])));
-  for (const l of listings) { assert.ok(geo.isPoint(l), l.name); if (l.exact) assert.equal(geo.shapeAt(shapes, l)?.id, code.get(l.town), l.name); }
+test('os dados do site: cada prestador tem um sítio válido, dentro do seu concelho', () => {
+  const { taxonomy, listings: own } = normalizeData({ listings: load('listings', 'data'), taxonomy: load('taxonomy', 'data') });
+  const code = new Map(taxonomy.districts.flatMap((d) => d.towns.map((t) => [t.id, t.code])));
+  for (const l of own) {
+    const at = pointOf(l, taxonomy);
+    if (!at) continue; // Sem coordenadas nem concelho, não aparece no mapa.
+    assert.ok(geo.isPoint(at), l.name);
+    // Arredondado a cerca de 1 km, um ponto junto ao limite pode cair do outro lado.
+    if (code.get(l.town)) assert.ok(geo.shapeNear(shapes.filter((s) => s.id === code.get(l.town)), at, l.exact ? .2 : 2), `${l.name} fora de ${l.town}`);
+  }
 });
 test('privacidade: só é exato quem o pede; o resto é arredondado', () => {
   const towns = { districts: [{ id: 'd', name: 'D', towns: [{ id: 't', name: 'T', lat: 41.5, lng: -7.5 }] }] };
@@ -189,4 +206,39 @@ test('zona vazia: diz que é da zona e mostra primeiro os mais próximos', () =>
   assert.deepEqual(near.ignored.map((x) => x.kind), ['mapa']);
   assert.equal(near.filters.zona, '');
   assert.deepEqual(near.items.slice(0, 2).map((l) => l.name), ['Água Vai', 'Cano da Serra']);
+});
+test('pesquisa: percebe o problema, e não só o nome da profissão', () => {
+  const first = (q) => searchListings(listings, fromQuery(toQuery({ q })), tax)[0]?.specialty;
+  for (const [q, specialty] of [['torneira a pingar', 'canalizacao'], ['pinga', 'canalizacao'], ['cano entupido', 'canalizacao'], ['sanita entupida', 'canalizacao'], ['torneira avariada', 'canalizacao'], ['sem luz', 'eletricidade'], ['ecrã partido', 'telemoveis'], ['não tenho internet', 'redes'], ['computador lento', 'computadores'], ['furo na bicicleta', 'oficina-bicicletas'], ['carro avariado', 'oficina-auto'], ['passear o cão', 'passeios'], ['trabalhos de casa', 'estudo']]) assert.equal(first(q), specialty, q);
+  assert.ok(searchListings(listings, fromQuery('q=avariada'), tax).length);
+});
+test('sem ninguém no concelho pedido: os mais próximos primeiro, com a distância até lá', () => {
+  const near = nearest(listings, fromQuery('q=torneira em Mirandela'), tax);
+  assert.ok(near.items.length && near.items.every((l) => l.from === 'de Mirandela' && Number.isFinite(l.distance)));
+  assert.deepEqual(near.items.map((l) => l.distance), near.items.map((l) => l.distance).toSorted((a, b) => a - b));
+  close(near.items[0].distance, geo.distanceKm(tax.districts.flatMap((d) => d.towns).find((t) => t.id === 'mirandela'), pointOf(near.items[0], tax)));
+  // Quem pediu “Perto de mim” vê a distância até si.
+  const own = nearest(listings, fromQuery('q=torneira em Mirandela&perto=1'), tax, { origin: { lat: 38.7, lng: -9.1 } });
+  assert.ok(own.items.every((l) => l.from === undefined));
+});
+test('“pintura em paredes” é um pedido em Paredes, e não duas palavras', () => {
+  const near = nearest(listings, fromQuery('q=pintura em paredes'), tax);
+  assert.deepEqual(near.ignored.map((x) => [x.kind, x.where]), [['zona', 'em Paredes']]);
+  assert.ok(near.items.every((l) => l.from === 'de Paredes'));
+});
+test('gestos: levantar um de três dedos continua a ampliar com os outros dois', (t) => {
+  const on = {}, listen = (name, fn) => { on[name] = fn; }, said = [];
+  Object.assign(globalThis, { addEventListener: listen, removeEventListener() {} });
+  t.after(() => { delete globalThis.addEventListener; delete globalThis.removeEventListener; });
+  const area = { addEventListener: listen, removeEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0 }), setPointerCapture() {}, toggleAttribute() {}, removeAttribute() {}, contains: () => true };
+  followGestures(area, { skip: '.x', free: () => true, on: { grab() {}, end() {}, move() {}, throw() {}, tap() {}, zoom: (by) => said.push(by) } });
+  const send = (type, pointerId, clientX, clientY = 0) => on[type]({ type, pointerId, clientX, clientY, pointerType: 'touch', button: 0, buttons: 1, timeStamp: 0, target: { closest: () => null } });
+  send('pointerdown', 1, 0); send('pointerdown', 2, 100); send('pointerdown', 3, 50, 80);
+  send('pointerup', 1, 0);
+  const jump = said.length;
+  send('pointermove', 2, 100);
+  assert.equal(said.length, jump + 1);
+  close(said.at(-1), 0); // Os dois que ficam não saltam.
+  send('pointermove', 2, 180);
+  assert.ok(said.at(-1) > .3);
 });

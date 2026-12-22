@@ -11,6 +11,12 @@ const QUESTIONS = {
   label: 'A sua pergunta', example: 'Ex.: Também atendem ao sábado?', mine: 'A sua pergunta', removed: 'Pergunta apagada.', published: 'Pergunta publicada',
   emptyTitle: 'Ainda não há perguntas', emptyText: 'Tem uma dúvida que também pode ajudar outras pessoas? Escreva-a aqui.', loading: 'A carregar perguntas…', failed: 'Não foi possível carregar as perguntas', more: 'Mostrar mais perguntas',
 };
+/** Marca que acompanha a vida da ficha. Ao sair da página, desliga o que estava a ouvir: senão, cada ficha aberta ficava em memória. */
+customElements.define('live-part', class extends HTMLElement {
+  /** start() liga e devolve a função que desliga. Define-se antes de juntar o elemento à página. */
+  connectedCallback() { this.stop ??= this.start(); }
+  disconnectedCallback() { this.stop?.(); this.stop = null; }
+});
 const TABS = [['reviews', 'Avaliações'], ['questions', 'Perguntas']];
 export function opinions(l) {
   const { example, checks } = config.reviews, chosen = recall().opinioes === 'questions' ? 'questions' : 'reviews';
@@ -39,12 +45,13 @@ export function startOpinions(page, l) {
   });
   let drawn = '';
   const refresh = () => {
-    if (!page.isConnected) return stops.forEach((stop) => stop());
     const { summary } = reviews, html = summary.count ? `<button type="button">${rating(summary)}</button>` : '';
     top.hidden = !html;
     if (drawn !== html) top.innerHTML = drawn = html;
     for (const [i, n] of [reviews.count, questions.count].entries()) part.querySelectorAll('.segmentos span')[i].textContent = n ? `${TABS[i][1]} (${n})` : TABS[i][1];
   };
-  const stops = [reviews.subscribe(refresh), questions.subscribe(refresh)];
-  refresh();
+  const life = document.createElement('live-part');
+  life.hidden = true;
+  life.start = () => { const stops = [reviews.subscribe(refresh), questions.subscribe(refresh)]; refresh(); return () => stops.forEach((stop) => stop()); };
+  part.append(life);
 }

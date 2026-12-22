@@ -127,6 +127,22 @@ export function shapeAt(shapes, point) {
   const p = project(point);
   return shapes.find(({ box, rings }) => p.x >= box[0] && p.x <= box[2] && p.y >= box[1] && p.y <= box[3] && inRings(rings, p)) ?? null;
 }
+/** Como shapeAt() mas, fora de todas, dá a mais próxima até esta distância: os limites são simplificados e um cais pode ficar na água. */
+export function shapeNear(shapes, point, km = 1) {
+  const inside = shapeAt(shapes, point);
+  if (inside) return inside;
+  const p = project(point), reach = km * 1000 / metresPerPixel(point.lat, 0) / scaleOf(0);
+  let best = null, least = reach ** 2;
+  for (const s of shapes) {
+    if (p.x < s.box[0] - reach || p.x > s.box[2] + reach || p.y < s.box[1] - reach || p.y > s.box[3] + reach) continue;
+    for (const r of s.rings) for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+      const dx = r[i] - r[j], dy = r[i + 1] - r[j + 1], len = dx * dx + dy * dy, t = len ? clamp(((p.x - r[j]) * dx + (p.y - r[j + 1]) * dy) / len, 0, 1) : 0;
+      const d = (p.x - r[j] - t * dx) ** 2 + (p.y - r[j + 1] - t * dy) ** 2;
+      if (d <= least) { least = d; best = s; }
+    }
+  }
+  return best;
+}
 /** Contorno de um conjunto de formas: os troços que só uma delas usa. */
 export function outlineOf(shapes) {
   const times = new Map();
@@ -175,16 +191,25 @@ export function groupPoints(points) {
 }
 const hits = (a, b, gap) => a.x - a.w / 2 < b.x + b.w / 2 + gap && b.x - b.w / 2 < a.x + a.w / 2 + gap && a.y - a.h / 2 < b.y + b.h / 2 + gap && b.y - b.h / 2 < a.y + a.h / 2 + gap;
 /**
- * Decide o que se vê inteiro. items: [{ id, x, y, w, h }], com o centro em píxeis e o mais importante primeiro.
- * top: ids que ficam sempre inteiros. Devolve o conjunto dos ids que passam a ponto. A mesma entrada dá sempre o mesmo resultado.
+ * Junta o que se tapava, para nada ficar por baixo de outra coisa. items: [{ id, x, y, w, h, items }], com o centro em píxeis e o mais importante primeiro.
+ * size(n): { w, h } da marca que representa n registos. Devolve [{ id, x, y, w, h, items, parts }]: as marcas nunca se tocam e, juntas, têm todos os registos.
+ * parts são os sítios que cada uma junta. Só depende do nível: mover o mapa não muda nada.
  */
-export function crowded(items, { gap = 4, top = [] } = {}) {
-  const first = new Set(top), order = [...items.filter((i) => first.has(i.id)), ...items.filter((i) => !first.has(i.id))], shown = [], dots = new Set();
-  for (const item of order) {
-    if (!first.has(item.id) && shown.some((s) => hits(item, s, gap))) dots.add(item.id);
-    else shown.push(item);
+export function clusterPoints(items, { gap = 4, size = () => ({ w: 36, h: 36 }) } = {}) {
+  let marks = items.map((i) => ({ ...i, parts: [i] }));
+  for (let changed = true; changed;) {
+    changed = false;
+    const next = [];
+    for (const m of marks) {
+      const near = next.filter((o) => hits(m, o, gap)).sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y))[0];
+      if (!near) { next.push(m); continue; }
+      changed = true;
+      const parts = [...near.parts, ...m.parts], all = parts.flatMap((p) => p.items), n = all.length;
+      Object.assign(near, { parts, items: all, ...size(n), x: parts.reduce((t, p) => t + p.x * p.items.length, 0) / n, y: parts.reduce((t, p) => t + p.y * p.items.length, 0) / n });
+    }
+    marks = next;
   }
-  return dots;
+  return marks;
 }
 /** Escolhe nomes que não se tapam. places: [{ x, y, w, h }], por importância; avoid: retângulos ocupados. Tenta o centro, por cima e por baixo. */
 /**

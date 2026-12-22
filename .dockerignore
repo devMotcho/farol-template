@@ -1,5 +1,6 @@
-.git
-tests
+.*
+**/.*
+**/*.md
+docs
 ferramentas
-*.md
-.DS_Store
+tests

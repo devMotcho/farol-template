@@ -11,7 +11,8 @@ import { localReply } from '../js/core/assistant-engine.js';
 import { normalizeData } from '../js/core/data.js';
 import { config } from '../js/config.js';
 
-const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+/** Dados fixos: a lógica não depende do que o negócio puser em data/. */
+const load = (f) => JSON.parse(readFileSync(new URL(`./dados/${f}.json`, import.meta.url)));
 const site = normalizeData({ listings: load('listings'), taxonomy: load('taxonomy'), faq: load('faq'), partners: [] });
 /** Sorteio repetível, para um erro se poder voltar a ver. */
 const dice = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
@@ -288,10 +289,7 @@ test('o exemplo passa pelo mesmo caminho que um servidor', async () => {
   assert.deepEqual(parts.filter((p) => p.action).map((p) => p.action), reply.actions);
   assert.ok(parts.length > 60);
 });
-test('perguntas feitas como se fala encontram quem existe', async () => {
-  const { localReply } = await import('../js/core/assistant-engine.js');
-  const { readFileSync } = await import('node:fs');
-  const json = (n) => JSON.parse(readFileSync(new URL(`../data/${n}.json`, import.meta.url)));
-  const taxonomy = json('taxonomy'), listings = json('listings');
+test('perguntas feitas como se fala encontram quem existe', () => {
+  const { taxonomy, listings } = site;
   for (const q of ['E quem me ajuda com aulas de guitarra?', 'Quem é que faz aulas de guitarra?', 'Podem ajudar-me a encontrar aulas de guitarra?', 'Há alguém que dê aulas de guitarra?', 'Onde posso ter aulas de guitarra?', 'Conhece um bom canalizador em Lisboa?', 'Qual é o melhor canalizador?']) assert.match(localReply(q, taxonomy, listings).text, /^Encontrei [1-4] prestador/, q);
 });

@@ -4,7 +4,7 @@ Como dar imagens a um prestador. O componente está descrito em [Galeria](../com
 
 ## Dar imagens
 
-O campo `images`, em `data/listings.json`, é opcional:
+O campo `images`, em `data/listings.json`, é opcional. Os outros campos de um prestador estão em [Dados](ARQUITETURA.md#dados).
 
 ```json
 "images": [
@@ -19,13 +19,15 @@ O campo `images`, em `data/listings.json`, é opcional:
 | `caption` | Legenda curta, à vista |
 | `group` | Nome da secção em “Todas as imagens”. O índice só aparece com dois grupos ou mais |
 | `width`, `height` | Medidas em píxeis. Evitam saltos e dizem se a imagem cabe sem cortes |
-| `small` | Versão pequena, para o mosaico e os cartões |
+| `small` | Versão pequena, para o mosaico e os cartões. Se falhar, tenta-se `src` |
 
 A primeira imagem é a capa: aparece também nos cartões, no pedido de contacto e na comparação.
 
 ## Sem imagens
 
 A ficha mostra cinco ilustrações da especialidade e diz uma vez: “Ilustrações de exemplo. Não mostram trabalhos deste prestador.” Com fotografias, a frase desaparece. Se nenhuma fotografia abrir, voltam as ilustrações e a frase.
+
+A capa roda entre as cinco, para dois prestadores seguidos da mesma especialidade não parecerem iguais. Conta a posição em `data/listings.json`: cada um mantém a sua capa em todas as páginas. Junte os novos no fim, ou as capas dos seguintes mudam.
 
 Para mudar as cenas, veja [Ilustração](../components/illustration/README.md#cenas-da-galeria).
 

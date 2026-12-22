@@ -8,7 +8,10 @@ import { contrast, readableBrand } from '../js/core/color.js';
 globalThis.HTMLElement ??= class {};
 globalThis.customElements ??= { define() {} };
 const { searchListings, fromQuery, toQuery, isOpen, openStatus } = search;
-const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+/** Dados fixos: a lógica não depende do que o negócio puser em data/. */
+const load = (f, folder = 'tests/dados') => JSON.parse(readFileSync(new URL(`../${folder}/${f}.json`, import.meta.url)));
+/** Os dados do site. Aqui só se confirma a forma. */
+const live = (f) => load(f, 'data');
 const listings = load('listings'), tax = load('taxonomy');
 const find = (f, o) => searchListings(listings, f, tax, o);
 const names = (q) => find({ q }).map((x) => x.name);
@@ -63,8 +66,9 @@ test('ordem: nome, palavras próprias e só depois resumo ou categoria', () => {
 });
 test('cada especialidade dos dados existe, com ilustração', async () => {
   const { specialtyScenes } = await import('../components/illustration/specialties.js');
-  for (const l of listings) {
-    const s = tax.specialties.find((x) => x.id === l.specialty);
+  const { specialties } = live('taxonomy');
+  for (const l of live('listings').filter((x) => x.specialty)) {
+    const s = specialties.find((x) => x.id === l.specialty);
     assert.equal(s?.category, l.category, l.name);
     assert.ok(specialtyScenes[s.id], s.id);
   }
@@ -178,7 +182,7 @@ test('dados incompletos são normalizados', () => {
   assert.deepEqual([d.listings[1].category, d.listings[1].district, d.listings[1].modes, d.listings[1].priceFrom, d.listings[1].phone], ['', '', [], null, '912345678']);
   assert.deepEqual([d.listings[2].district, d.listings[2].priceFrom], ['lisboa', 15]);
   assert.deepEqual([d.faq.length, d.partners.length], [1, 1]);
-  assert.equal(clean({ listings, taxonomy: tax, faq: load('faq'), partners: load('partners') }).warnings.length, 0);
+  assert.equal(clean({ listings: live('listings'), taxonomy: live('taxonomy'), faq: live('faq'), partners: live('partners') }).warnings.length, 0);
 });
 test('listas vazias ou em falta não falham', () => {
   for (const raw of [{}, { listings: null, taxonomy: null, faq: null, partners: null }, { listings: [], taxonomy: {}, faq: [], partners: [] }]) {
@@ -208,6 +212,27 @@ test('pesquisa, páginas e cartões aceitam dados incompletos', async () => {
   const html = [...d.listings, ...partial].map((l) => cardHtml(cardOf(l))).join('') + JSON.stringify([homeFacts(d), serviceSlides(d)]);
   assert.doesNotMatch(html, /NaN|undefined|null|Infinity|desde <strong> /);
   assert.equal((html.match(/desde <strong>/g) ?? []).length, 2);
+});
+
+/** O que não pode estar num ficheiro público, por prestador. */
+const exposed = (list) => list.filter((l) => l.exact !== true).flatMap((l) => [
+  ...['lat', 'lng'].filter((k) => Math.abs(Number(l[k]) * 100 - Math.round(Number(l[k]) * 100)) > 1e-6).map((k) => `${l.name}: ${k} ${l[k]} tem mais de 2 casas decimais`),
+  ...(String(l.address ?? '').trim() ? [`${l.name}: tem morada`] : []),
+]);
+test('data/listings.json não expõe onde fica quem não pediu para mostrar a morada', () => {
+  assert.equal(exposed([{ name: 'A', lat: 41.8061, lng: -6.76 }, { name: 'B', address: 'Rua X, 1' }, { name: 'C', lat: 41.81, lng: -6.76 }, { name: 'D', exact: true, lat: 41.80612, lng: -6.75, address: 'Rua X' }, { name: 'E' }]).length, 2);
+  assert.deepEqual(exposed(live('listings')), [], 'Este ficheiro é público: qualquer pessoa o abre, mesmo que a página não mostre tudo. Arredonde as coordenadas a 2 casas e retire a morada. Se o prestador quiser mostrar o sítio certo, ponha "exact": true.');
+});
+test('a morada só passa para as páginas com exact', () => {
+  const of = (l) => clean({ listings: [{ id: 'a', name: 'A', address: 'Rua X, 1', ...l }], taxonomy: tax }).listings[0].address;
+  assert.deepEqual([of({ lat: 38.7, lng: -9.1 }), of({ exact: false }), of({ exact: 'sim' }), of({ exact: true }), of({ exact: true, lat: 38.71234, lng: -9.1 })], ['', '', '', 'Rua X, 1', 'Rua X, 1']);
+});
+test('a primeira pintura usa a aparência de defaults', async () => {
+  const { config } = await import('../js/config.js'), { THEMES } = await import('../js/core/theme.js');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), [tag] = html.match(/<html[^>]*>/);
+  for (const k of ['theme', 'mode', 'radius', 'text']) assert.ok(tag.includes(`data-${k}="${config.defaults[k]}"`), `Em index.html, <html> tem de ter data-${k}="${config.defaults[k]}", como em defaults, no js/config.js. Senão, a página abre com outra aparência e muda a seguir.`);
+  const color = config.defaults.brandColor || THEMES.find((t) => t.id === config.defaults.theme).colors[0];
+  assert.ok(html.includes(`<meta name="theme-color" content="${color}">`), `Em index.html, theme-color tem de ser ${color}, a cor do tema de defaults.`);
 });
 
 test('cor personalizada fica legível', () => { assert.ok(contrast(readableBrand('#ffff00'), '#ffffff') >= 7); assert.equal(readableBrand('red'), ''); });

@@ -6,7 +6,7 @@ const SHOWN = 5; // Quantas aparecem no mosaico; as outras estão em “Ver toda
 const FRAME = 3 / 2; // Proporção de cada lugar do mosaico.
 const TEXTS = {
   all: 'Ver todas', title: 'Todas as imagens', jump: 'Ir para', rest: 'Mais imagens', close: 'Fechar', back: 'Voltar', open: 'Abrir',
-  previous: 'Imagem anterior', next: 'Imagem seguinte', zoom: 'Ampliar', unzoom: 'Reduzir', of: 'de', image: 'Imagem',
+  previous: 'Imagem anterior', next: 'Imagem seguinte', zoom: 'Ampliar', unzoom: 'Reduzir', zoomed: 'Imagem ampliada. As setas do teclado percorrem-na', of: 'de', image: 'Imagem',
 };
 const text = (v) => (typeof v === 'string' ? v.trim() : '');
 
@@ -47,13 +47,34 @@ const size = ({ width, height }) => (width > 0 && height > 0 ? ` width="${esc(wi
  */
 export function picture(image, { small = false, eager = false, named = false } = {}) {
   if (text(image.html)) return named ? `<span class="galeria-desenho" role="img" aria-label="${esc(image.alt)}">${image.html}</span>` : `<span class="galeria-desenho">${image.html}</span>`;
-  return `<img class="galeria-foto ${fitOf(image)}" src="${esc((small && text(image.small)) || image.src)}" alt="${named ? esc(image.alt) : ''}"${size(image)} decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} draggable="false">`;
+  const little = small && text(image.small);
+  return `<img class="galeria-foto ${fitOf(image)}" src="${esc(little || image.src)}" alt="${named ? esc(image.alt) : ''}"${size(image)} decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} draggable="false"${little ? ` data-grande="${esc(image.src)}"` : ''}>`;
 }
 
 let count = 0; // Para os id não se repetirem com duas galerias na mesma página.
 /** Uma imagem de capa, para cartões. spare: HTML de confiança a mostrar se a fotografia não abrir. */
-export const coverOf = (image, spare = '') => (text(image?.html) || !text(image?.src) ? image?.html || spare : `<span class="galeria-capa">${picture(image, { small: true })}${spare}</span>`);
-globalThis.document?.addEventListener('error', ({ target }) => { if (target.matches?.('.galeria-capa > img')) target.remove(); }, true);
+export function coverOf(image, spare = '') {
+  if (text(image?.html)) return `<span class="galeria-capa">${image.html}</span>`;
+  return text(image?.src) ? `<span class="galeria-capa">${picture(image, { small: true })}${spare}</span>` : spare;
+}
+/** A versão pequena não abriu: tenta a grande. false se já não há outra. */
+function tryLarge(img) {
+  const { grande } = img.dataset;
+  if (!grande) return false;
+  delete img.dataset.grande;
+  img.src = grande;
+  return true;
+}
+globalThis.document?.addEventListener('error', ({ target }) => { if (target.matches?.('.galeria-capa > img') && !tryLarge(target)) target.remove(); }, true);
+
+const AGAIN = 400; // Até quando, em milissegundos, um segundo toque no mesmo sítio é o mesmo gesto.
+let closing = null; // Onde e quando se tocou em “Fechar”.
+/** O segundo toque de um toque duplo chega quando a vista já fechou e carregava no que está por baixo. Longe dali, ou depois, conta. */
+globalThis.document?.addEventListener('click', (e) => {
+  if (!closing || !e.detail || e.timeStamp - closing.at > AGAIN || Math.hypot(e.clientX - closing.x, e.clientY - closing.y) > 30) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}, true);
 
 customElements.define('image-gallery', class extends HTMLElement {
   #level = { all: false, index: null };
@@ -114,7 +135,7 @@ customElements.define('image-gallery', class extends HTMLElement {
     const groups = groupImages(this.#images), named = groups.length > 1;
     const title = (g) => g.name || t.rest;
     this.innerHTML = `<section class="galeria" aria-label="${esc(name)}">
-      <div class="galeria-quadro"><ul class="galeria-mosaico" data-total="${Math.min(total, SHOWN)}" data-desvanecer="x">${this.#images.map((image, i) => `<li>${item(image, i, { small: i > 0, eager: i === 0 })}</li>`).join('')}</ul>
+      <div class="galeria-quadro"><div class="galeria-moldura"><ul class="galeria-mosaico" data-total="${Math.min(total, SHOWN)}" data-desvanecer="x">${this.#images.map((image, i) => `<li>${item(image, i, { small: i > 0, eager: i === 0 })}</li>`).join('')}</ul></div>
       ${total > 1 ? `<span class="galeria-conta" aria-hidden="true">1 / ${total}</span><button type="button" class="galeria-todas-botao" data-todas>${icon('grelha')}<span>${esc(t.all)} (${total})</span></button>` : ''}</div>${note}</section>
     <dialog class="galeria-vista galeria-todas" aria-labelledby="galeria-${id}">
       <header class="galeria-topo"><button type="button" class="botao-icone" data-fechar aria-label="${esc(t.close)}">${icon('fechar')}</button><h2 id="galeria-${id}">${esc(t.title)} <span class="galeria-total">(${total})</span></h2></header>
@@ -147,7 +168,7 @@ customElements.define('image-gallery', class extends HTMLElement {
       const { imagem, ir, passo } = button.dataset;
       if (imagem) this.#ask('abrir', { ...this.#level, index: Number(imagem) });
       else if (button.matches('[data-todas]')) this.#ask('abrir', { all: true, index: null });
-      else if (button.matches('[data-fechar]')) this.#close();
+      else if (button.matches('[data-fechar]')) { closing = { x: e.clientX, y: e.clientY, at: e.timeStamp }; this.#close(); }
       else if (button.matches('[data-ampliar]')) this.#zoom(!this.stage.classList.contains('ampliada'));
       else if (passo) this.#go(this.#level.index + Number(passo));
       else if (ir) {
@@ -167,7 +188,15 @@ customElements.define('image-gallery', class extends HTMLElement {
       dialog.addEventListener('close', () => { if (this.isConnected && !dialog.open && (dialog === this.viewer ? this.#level.index !== null : this.#level.all && this.#level.index === null)) this.#again() ? this.#show(this.#level) : this.#close(); });
     }
     this.viewer.addEventListener('keydown', (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || this.stage.classList.contains('ampliada')) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (this.stage.classList.contains('ampliada')) {
+        // As setas percorrem a fotografia, mesmo com o foco num botão.
+        const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+        if (!way) return;
+        e.preventDefault();
+        this.stage.scrollBy({ left: way[0] * this.stage.clientWidth / 8, top: way[1] * this.stage.clientHeight / 8, behavior: 'instant' });
+        return;
+      }
       const { index } = this.#level, to = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: this.#images.length - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
@@ -177,17 +206,23 @@ customElements.define('image-gallery', class extends HTMLElement {
     if (this.listening) return;
     this.listening = true;
     // error e load não sobem na página: apanham-se à descida.
-    this.addEventListener('error', (e) => { if (e.target.matches?.('img.galeria-foto')) this.#drop(e.target.getAttribute('src')); }, true);
+    this.addEventListener('error', (e) => { if (e.target.matches?.('img.galeria-foto') && !this.#larger(e.target)) this.#drop(e.target.getAttribute('src')); }, true);
     this.addEventListener('load', ({ target }) => {
       if (!target.matches?.('img.galeria-foto')) return;
       // Sem medidas nos dados, sabem-se agora.
       target.classList.toggle('inteira', fitOf({ width: target.naturalWidth, height: target.naturalHeight }) === 'inteira');
     }, true);
   }
+  #larger(img) {
+    const small = img.getAttribute('src');
+    if (!tryLarge(img)) return false;
+    this.#images = this.#images.map((x) => (x.small === small ? { ...x, small: '' } : x)); // Ao redesenhar, já não se tenta.
+    return true;
+  }
   /** Uma imagem que não abre sai, e as outras ocupam o lugar. */
   #drop(src) {
     const shown = this.#images[this.#level.index];
-    const left = this.#images.filter((x) => x.src !== src && x.small !== src);
+    const left = this.#images.filter((x) => x.src !== src);
     if (left.length === this.#images.length) return;
     if (!left.length && this.#spare) {
       const { images, note } = this.#spare;
@@ -244,8 +279,15 @@ customElements.define('image-gallery', class extends HTMLElement {
     const button = this.viewer.querySelector('[data-ampliar]'), { stage } = this;
     if (on && button.hidden) return;
     stage.classList.toggle('ampliada', on);
-    stage.toggleAttribute('tabindex', on);
-    if (on) { stage.tabIndex = 0; stage.dataset.desvanecer = 'y'; } else delete stage.dataset.desvanecer;
+    if (on) {
+      stage.tabIndex = 0;
+      stage.setAttribute('role', 'region');
+      stage.setAttribute('aria-label', this.#texts.zoomed);
+      stage.dataset.desvanecer = 'y';
+    } else {
+      for (const name of ['tabindex', 'role', 'aria-label']) stage.removeAttribute(name);
+      delete stage.dataset.desvanecer;
+    }
     button.setAttribute('aria-pressed', on);
     button.setAttribute('aria-label', on ? this.#texts.unzoom : this.#texts.zoom);
     if (on) stage.scrollTo({ left: stage.scrollWidth * x - stage.clientWidth / 2, top: stage.scrollHeight * y - stage.clientHeight / 2, behavior: 'instant' });

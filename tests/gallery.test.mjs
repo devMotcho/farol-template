@@ -15,6 +15,26 @@ test('só entram imagens que se podem mostrar', () => {
   assert.deepEqual(usable([{ src: 'a.jpg' }, { src: ' ' }, null, {}, { html: '<svg></svg>' }, 'x']).length, 2);
   for (const nothing of [undefined, null, 'a.jpg', {}]) assert.deepEqual(usable(nothing), []);
 });
+test('se a versão pequena não abrir, há a grande para tentar', () => {
+  assert.match(picture({ src: 'a.jpg', small: 'p.jpg' }, { small: true }), /src="p\.jpg"[^>]* data-grande="a\.jpg"/);
+  assert.doesNotMatch(picture({ src: 'a.jpg' }, { small: true }) + picture({ src: 'a.jpg', small: 'p.jpg' }), /data-grande/);
+});
+test('prestadores da mesma especialidade têm capas diferentes, sempre a mesma em cada um', async () => {
+  const { data } = await import('../js/core/data.js'), { pictureOf } = await import('../js/wiring.js');
+  const all = Array.from({ length: 7 }, (_, i) => ({ id: `p${i}`, name: `P${i}`, category: 'casa', specialty: 'canalizacao', images: [] }));
+  Object.assign(data, { listings: all, taxonomy: { categories: [], districts: [], specialties } });
+  const covers = all.map(pictureOf);
+  assert.equal(new Set(covers.slice(0, 5)).size, 5);
+  for (let i = 1; i < all.length; i++) assert.notEqual(covers[i], covers[i - 1]);
+  for (const [i, l] of all.entries()) {
+    const { images } = imagesOf(l);
+    assert.ok(covers[i].includes(images[0].html), 'a capa é a primeira da galeria');
+    assert.equal(new Set(images.map((x) => x.html)).size, 5, 'e as outras continuam todas lá');
+  }
+  data.listings = [...all, { ...all[0], id: 'novo' }];
+  assert.deepEqual(all.map(pictureOf), covers, 'juntar um prestador no fim não muda as capas dos outros');
+  Object.assign(data, { listings: [], taxonomy: { categories: [], districts: [], specialties: [] } });
+});
 test('uma imagem muito alta ou muito larga mostra-se inteira, sem cortar o que interessa', () => {
   assert.equal(fitOf({ width: 1200, height: 800 }), 'cheia');
   assert.equal(fitOf({ width: 1600, height: 900 }), 'cheia');

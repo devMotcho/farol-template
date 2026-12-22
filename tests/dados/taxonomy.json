@@ -1,0 +1,765 @@
+{
+  "categories": [
+    {
+      "id": "casa",
+      "name": "Casa e reparações",
+      "icon": "casa",
+      "keywords": [
+        "casa"
+      ],
+      "text": "Do cano que pinga à parede por pintar, encontre quem faça o trabalho."
+    },
+    {
+      "id": "aulas",
+      "name": "Aulas e explicações",
+      "icon": "livro",
+      "keywords": [
+        "aula",
+        "curso",
+        "professor",
+        "ensino"
+      ],
+      "text": "Apoio na escola, línguas ou música, em pessoa ou à distância."
+    },
+    {
+      "id": "tecnologia",
+      "name": "Tecnologia",
+      "icon": "ecra",
+      "keywords": [
+        "tecnologia",
+        "informática",
+        "técnico"
+      ],
+      "text": "Computadores, redes e sites explicados e resolvidos sem complicações."
+    },
+    {
+      "id": "eventos",
+      "name": "Eventos",
+      "icon": "festa",
+      "keywords": [
+        "evento",
+        "festa"
+      ],
+      "text": "Junte quem trata da comida, da música e das fotografias."
+    },
+    {
+      "id": "animais",
+      "name": "Animais",
+      "icon": "pata",
+      "keywords": [
+        "animal"
+      ],
+      "related": [
+        "veterinário",
+        "gato"
+      ],
+      "text": "Passeios, banhos e companhia para quem faz parte da família."
+    },
+    {
+      "id": "mobilidade",
+      "name": "Mobilidade",
+      "icon": "roda",
+      "keywords": [
+        "mobilidade"
+      ],
+      "text": "Mudanças, entregas e oficinas para o que precisa de andar."
+    }
+  ],
+  "specialties": [
+    {
+      "id": "canalizacao",
+      "name": "Canalização",
+      "category": "casa",
+      "keywords": [
+        "sem água",
+        "canalizador",
+        "cano",
+        "torneira",
+        "água",
+        "pinga",
+        "pingar",
+        "fuga",
+        "entupido",
+        "desentupir",
+        "esgoto",
+        "sanita",
+        "autoclismo",
+        "lavatório",
+        "ralo",
+        "inundação",
+        "infiltração",
+        "avariado",
+        "arranjar"
+      ]
+    },
+    {
+      "id": "eletricidade",
+      "name": "Eletricidade",
+      "category": "casa",
+      "keywords": [
+        "sem luz",
+        "eletricista",
+        "quadro elétrico",
+        "luz",
+        "tomada",
+        "interruptor",
+        "disjuntor",
+        "lâmpada",
+        "candeeiro",
+        "curto-circuito",
+        "avariado",
+        "arranjar"
+      ]
+    },
+    {
+      "id": "pintura",
+      "name": "Pintura",
+      "category": "casa",
+      "keywords": [
+        "pintor",
+        "pintar",
+        "parede",
+        "tinta",
+        "teto",
+        "fachada",
+        "humidade"
+      ]
+    },
+    {
+      "id": "limpeza",
+      "name": "Limpeza",
+      "category": "casa",
+      "keywords": [
+        "limpar",
+        "limpo",
+        "sujo",
+        "vidros",
+        "janelas",
+        "pó"
+      ]
+    },
+    {
+      "id": "montagem",
+      "name": "Montagem e reparações",
+      "category": "casa",
+      "keywords": [
+        "móvel",
+        "mobília",
+        "montar",
+        "reparar",
+        "estante",
+        "armário",
+        "roupeiro",
+        "prateleira",
+        "partido",
+        "arranjar"
+      ]
+    },
+    {
+      "id": "matematica",
+      "name": "Matemática e ciências",
+      "category": "aulas",
+      "keywords": [
+        "explicador",
+        "explicação",
+        "apoio escolar",
+        "explicações",
+        "exame"
+      ]
+    },
+    {
+      "id": "musica",
+      "name": "Música",
+      "category": "aulas",
+      "keywords": [
+        "músico",
+        "instrumento",
+        "tocar"
+      ]
+    },
+    {
+      "id": "linguas",
+      "name": "Línguas",
+      "category": "aulas",
+      "keywords": [
+        "idioma",
+        "conversação"
+      ]
+    },
+    {
+      "id": "estudo",
+      "name": "Apoio ao estudo",
+      "category": "aulas",
+      "keywords": [
+        "explicador",
+        "explicação",
+        "apoio escolar",
+        "escola",
+        "explicações",
+        "trabalhos de casa"
+      ]
+    },
+    {
+      "id": "computadores",
+      "name": "Computadores",
+      "category": "tecnologia",
+      "keywords": [
+        "portátil",
+        "reparar",
+        "pc",
+        "lento",
+        "lenta",
+        "vírus",
+        "formatar",
+        "avariado",
+        "arranjar",
+        "disco"
+      ]
+    },
+    {
+      "id": "redes",
+      "name": "Redes e internet",
+      "category": "tecnologia",
+      "keywords": [
+        "sem internet",
+        "wifi",
+        "router",
+        "internet",
+        "sinal",
+        "lento",
+        "lenta"
+      ]
+    },
+    {
+      "id": "sites",
+      "name": "Sites",
+      "category": "tecnologia",
+      "keywords": [
+        "website",
+        "página web",
+        "loja online"
+      ]
+    },
+    {
+      "id": "telemoveis",
+      "name": "Telemóveis",
+      "category": "tecnologia",
+      "keywords": [
+        "smartphone",
+        "ecrã",
+        "reparar",
+        "vidro",
+        "partido",
+        "bateria",
+        "avariado",
+        "arranjar"
+      ]
+    },
+    {
+      "id": "catering",
+      "name": "Catering",
+      "category": "eventos",
+      "keywords": [
+        "comida",
+        "refeição",
+        "almoço",
+        "jantar",
+        "buffet"
+      ]
+    },
+    {
+      "id": "fotografia",
+      "name": "Fotografia",
+      "category": "eventos",
+      "keywords": [
+        "fotógrafo",
+        "foto",
+        "fotos",
+        "fotografar",
+        "retrato",
+        "álbum"
+      ]
+    },
+    {
+      "id": "festas",
+      "name": "Festas",
+      "category": "eventos",
+      "keywords": [
+        "decorador",
+        "aniversário",
+        "animação",
+        "decoração",
+        "festejar"
+      ]
+    },
+    {
+      "id": "som",
+      "name": "Som e música",
+      "category": "eventos",
+      "keywords": [
+        "músico",
+        "banda",
+        "concerto",
+        "colunas",
+        "microfone",
+        "luzes"
+      ]
+    },
+    {
+      "id": "passeios",
+      "name": "Passeios",
+      "category": "animais",
+      "keywords": [
+        "cão",
+        "passear",
+        "passeador",
+        "trela"
+      ]
+    },
+    {
+      "id": "tosquia",
+      "name": "Tosquia e banho",
+      "category": "animais",
+      "keywords": [
+        "cão",
+        "tosquiar",
+        "tosquiador",
+        "banho",
+        "unhas"
+      ]
+    },
+    {
+      "id": "alojamento-animal",
+      "name": "Alojamento de animais",
+      "category": "animais",
+      "keywords": [
+        "hotel",
+        "canil",
+        "gatil",
+        "férias"
+      ]
+    },
+    {
+      "id": "oficina-bicicletas",
+      "name": "Oficina de bicicletas",
+      "category": "mobilidade",
+      "keywords": [
+        "reparar",
+        "reparação",
+        "furo",
+        "pneu",
+        "travões",
+        "corrente",
+        "avariado",
+        "arranjar"
+      ]
+    },
+    {
+      "id": "mudancas",
+      "name": "Mudanças e transportes",
+      "category": "mobilidade",
+      "keywords": [
+        "transportador",
+        "carrinha",
+        "transportar",
+        "transporte",
+        "caixas"
+      ]
+    },
+    {
+      "id": "oficina-auto",
+      "name": "Oficina de automóveis",
+      "category": "mobilidade",
+      "keywords": [
+        "carro",
+        "automóvel",
+        "mecânico",
+        "pneu",
+        "travões",
+        "óleo",
+        "revisão",
+        "motor",
+        "bateria",
+        "avariado",
+        "arranjar",
+        "reparar"
+      ]
+    },
+    {
+      "id": "aluguer-bicicletas",
+      "name": "Aluguer de bicicletas",
+      "category": "mobilidade",
+      "keywords": [
+        "alugar"
+      ]
+    }
+  ],
+  "districts": [
+    {"id": "aveiro", "name": "Aveiro", "towns": [
+      {"id": "agueda", "name": "Águeda", "lat": 40.58, "lng": -8.415, "code": "0101"},
+      {"id": "albergaria-a-velha", "name": "Albergaria-a-Velha", "lat": 40.691, "lng": -8.494, "code": "0102"},
+      {"id": "anadia", "name": "Anadia", "lat": 40.44, "lng": -8.43, "common": true, "code": "0103"},
+      {"id": "arouca", "name": "Arouca", "lat": 40.931, "lng": -8.25, "code": "0104"},
+      {"id": "aveiro", "name": "Aveiro", "lat": 40.64, "lng": -8.65, "code": "0105"},
+      {"id": "castelo-de-paiva", "name": "Castelo de Paiva", "lat": 41.04, "lng": -8.27, "code": "0106"},
+      {"id": "espinho", "name": "Espinho", "lat": 41.008, "lng": -8.641, "common": true, "code": "0107"},
+      {"id": "estarreja", "name": "Estarreja", "lat": 40.75, "lng": -8.57, "code": "0108"},
+      {"id": "ilhavo", "name": "Ílhavo", "lat": 40.597, "lng": -8.674, "code": "0110"},
+      {"id": "mealhada", "name": "Mealhada", "lat": 40.381, "lng": -8.443, "prep": "na", "code": "0111"},
+      {"id": "murtosa", "name": "Murtosa", "lat": 40.738, "lng": -8.654, "prep": "na", "common": true, "code": "0112"},
+      {"id": "oliveira-de-azemeis", "name": "Oliveira de Azeméis", "lat": 40.841, "lng": -8.483, "code": "0113"},
+      {"id": "oliveira-do-bairro", "name": "Oliveira do Bairro", "lat": 40.513, "lng": -8.504, "code": "0114"},
+      {"id": "ovar", "name": "Ovar", "lat": 40.85, "lng": -8.652, "code": "0115"},
+      {"id": "santa-maria-da-feira", "name": "Santa Maria da Feira", "lat": 40.924, "lng": -8.567, "code": "0109"},
+      {"id": "sao-joao-da-madeira", "name": "São João da Madeira", "lat": 40.896, "lng": -8.49, "code": "0116"},
+      {"id": "sever-do-vouga", "name": "Sever do Vouga", "lat": 40.733, "lng": -8.379, "code": "0117"},
+      {"id": "vagos", "name": "Vagos", "lat": 40.555, "lng": -8.703, "common": true, "code": "0118"},
+      {"id": "vale-de-cambra", "name": "Vale de Cambra", "lat": 40.85, "lng": -8.39, "code": "0119"}
+    ]},
+    {"id": "beja", "name": "Beja", "common": true, "towns": [
+      {"id": "aljustrel", "name": "Aljustrel", "lat": 37.871, "lng": -8.135, "code": "0201"},
+      {"id": "almodovar", "name": "Almodôvar", "lat": 37.506, "lng": -8.045, "code": "0202"},
+      {"id": "alvito", "name": "Alvito", "lat": 38.219, "lng": -7.998, "common": true, "code": "0203"},
+      {"id": "barrancos", "name": "Barrancos", "lat": 38.143, "lng": -7.051, "code": "0204"},
+      {"id": "beja", "name": "Beja", "lat": 38.033, "lng": -7.85, "common": true, "code": "0205"},
+      {"id": "castro-verde", "name": "Castro Verde", "lat": 37.713, "lng": -8.091, "code": "0206"},
+      {"id": "cuba", "name": "Cuba", "lat": 38.176, "lng": -7.892, "common": true, "code": "0207"},
+      {"id": "ferreira-do-alentejo", "name": "Ferreira do Alentejo", "lat": 38.035, "lng": -8.142, "code": "0208"},
+      {"id": "mertola", "name": "Mértola", "lat": 37.694, "lng": -7.672, "code": "0209"},
+      {"id": "moura", "name": "Moura", "lat": 38.128, "lng": -7.403, "common": true, "code": "0210"},
+      {"id": "odemira", "name": "Odemira", "lat": 37.6, "lng": -8.64, "code": "0211"},
+      {"id": "ourique", "name": "Ourique", "lat": 37.645, "lng": -8.245, "common": true, "code": "0212"},
+      {"id": "serpa", "name": "Serpa", "lat": 37.884, "lng": -7.561, "common": true, "code": "0213"},
+      {"id": "vidigueira", "name": "Vidigueira", "lat": 38.221, "lng": -7.788, "prep": "na", "code": "0214"}
+    ]},
+    {"id": "braga", "name": "Braga", "towns": [
+      {"id": "amares", "name": "Amares", "lat": 41.63, "lng": -8.338, "common": true, "code": "0301"},
+      {"id": "barcelos", "name": "Barcelos", "lat": 41.531, "lng": -8.617, "code": "0302"},
+      {"id": "braga", "name": "Braga", "lat": 41.55, "lng": -8.42, "code": "0303"},
+      {"id": "cabeceiras-de-basto", "name": "Cabeceiras de Basto", "lat": 41.553, "lng": -8.019, "code": "0304"},
+      {"id": "celorico-de-basto", "name": "Celorico de Basto", "lat": 41.39, "lng": -8.0, "code": "0305"},
+      {"id": "esposende", "name": "Esposende", "lat": 41.534, "lng": -8.781, "code": "0306"},
+      {"id": "fafe", "name": "Fafe", "lat": 41.448, "lng": -8.177, "code": "0307"},
+      {"id": "guimaraes", "name": "Guimarães", "lat": 41.44, "lng": -8.29, "code": "0308"},
+      {"id": "povoa-de-lanhoso", "name": "Póvoa de Lanhoso", "lat": 41.579, "lng": -8.267, "prep": "na", "code": "0309"},
+      {"id": "terras-de-bouro", "name": "Terras de Bouro", "lat": 41.72, "lng": -8.31, "code": "0310"},
+      {"id": "vieira-do-minho", "name": "Vieira do Minho", "lat": 41.621, "lng": -8.153, "code": "0311"},
+      {"id": "vila-nova-de-famalicao", "name": "Vila Nova de Famalicão", "lat": 41.398, "lng": -8.531, "alias": ["Famalicão"], "code": "0312"},
+      {"id": "vila-verde", "name": "Vila Verde", "lat": 41.648, "lng": -8.441, "code": "0313"},
+      {"id": "vizela", "name": "Vizela", "lat": 41.364, "lng": -8.284, "code": "0314"}
+    ]},
+    {"id": "braganca", "name": "Bragança", "towns": [
+      {"id": "alfandega-da-fe", "name": "Alfândega da Fé", "lat": 41.346, "lng": -6.948, "alias": ["Alfândega"], "code": "0401"},
+      {"id": "braganca", "name": "Bragança", "lat": 41.81, "lng": -6.76, "code": "0402"},
+      {"id": "carrazeda-de-ansiaes", "name": "Carrazeda de Ansiães", "lat": 41.243, "lng": -7.304, "alias": ["Carrazeda"], "code": "0403"},
+      {"id": "freixo-de-espada-a-cinta", "name": "Freixo de Espada à Cinta", "lat": 41.104, "lng": -6.817, "alias": ["Freixo"], "code": "0404"},
+      {"id": "macedo-de-cavaleiros", "name": "Macedo de Cavaleiros", "lat": 41.537, "lng": -6.966, "alias": ["Macedo"], "code": "0405"},
+      {"id": "miranda-do-douro", "name": "Miranda do Douro", "lat": 41.526, "lng": -6.273, "code": "0406"},
+      {"id": "mirandela", "name": "Mirandela", "lat": 41.477, "lng": -7.178, "code": "0407"},
+      {"id": "mogadouro", "name": "Mogadouro", "lat": 41.317, "lng": -6.712, "code": "0408"},
+      {"id": "torre-de-moncorvo", "name": "Torre de Moncorvo", "lat": 41.18, "lng": -7.069, "alias": ["Moncorvo"], "code": "0409"},
+      {"id": "vila-flor", "name": "Vila Flor", "lat": 41.279, "lng": -7.134, "code": "0410"},
+      {"id": "vimioso", "name": "Vimioso", "lat": 41.582, "lng": -6.521, "code": "0411"},
+      {"id": "vinhais", "name": "Vinhais", "lat": 41.831, "lng": -7.004, "code": "0412"}
+    ]},
+    {"id": "castelo-branco", "name": "Castelo Branco", "towns": [
+      {"id": "belmonte", "name": "Belmonte", "lat": 40.345, "lng": -7.342, "code": "0501"},
+      {"id": "castelo-branco", "name": "Castelo Branco", "lat": 39.823, "lng": -7.47, "code": "0502"},
+      {"id": "covilha", "name": "Covilhã", "lat": 40.276, "lng": -7.522, "prep": "na", "code": "0503"},
+      {"id": "fundao", "name": "Fundão", "lat": 40.154, "lng": -7.494, "prep": "no", "code": "0504"},
+      {"id": "idanha-a-nova", "name": "Idanha-a-Nova", "lat": 39.905, "lng": -7.196, "code": "0505"},
+      {"id": "oleiros", "name": "Oleiros", "lat": 39.921, "lng": -7.889, "common": true, "code": "0506"},
+      {"id": "penamacor", "name": "Penamacor", "lat": 40.18, "lng": -7.111, "code": "0507"},
+      {"id": "proenca-a-nova", "name": "Proença-a-Nova", "lat": 39.717, "lng": -7.914, "code": "0508"},
+      {"id": "serta", "name": "Sertã", "lat": 39.824, "lng": -8.082, "prep": "na", "common": true, "code": "0509"},
+      {"id": "vila-de-rei", "name": "Vila de Rei", "lat": 39.659, "lng": -8.134, "code": "0510"},
+      {"id": "vila-velha-de-rodao", "name": "Vila Velha de Ródão", "lat": 39.683, "lng": -7.675, "code": "0511"}
+    ]},
+    {"id": "coimbra", "name": "Coimbra", "towns": [
+      {"id": "arganil", "name": "Arganil", "lat": 40.213, "lng": -8.042, "code": "0601"},
+      {"id": "cantanhede", "name": "Cantanhede", "lat": 40.347, "lng": -8.612, "code": "0602"},
+      {"id": "coimbra", "name": "Coimbra", "lat": 40.21, "lng": -8.43, "code": "0603"},
+      {"id": "condeixa-a-nova", "name": "Condeixa-a-Nova", "lat": 40.099, "lng": -8.479, "code": "0604"},
+      {"id": "figueira", "name": "Figueira da Foz", "lat": 40.15, "lng": -8.86, "prep": "na", "alias": ["Figueira"], "code": "0605"},
+      {"id": "gois", "name": "Góis", "lat": 40.129, "lng": -8.12, "common": true, "code": "0606"},
+      {"id": "lousa", "name": "Lousã", "lat": 40.095, "lng": -8.241, "prep": "na", "code": "0607"},
+      {"id": "mira", "name": "Mira", "lat": 40.414, "lng": -8.741, "common": true, "code": "0608"},
+      {"id": "miranda-do-corvo", "name": "Miranda do Corvo", "lat": 40.095, "lng": -8.328, "code": "0609"},
+      {"id": "montemor-o-velho", "name": "Montemor-o-Velho", "lat": 40.192, "lng": -8.68, "code": "0610"},
+      {"id": "oliveira-do-hospital", "name": "Oliveira do Hospital", "lat": 40.355, "lng": -7.85, "code": "0611"},
+      {"id": "pampilhosa-da-serra", "name": "Pampilhosa da Serra", "lat": 40.055, "lng": -7.953, "prep": "na", "code": "0612"},
+      {"id": "penacova", "name": "Penacova", "lat": 40.284, "lng": -8.282, "code": "0613"},
+      {"id": "penela", "name": "Penela", "lat": 40.03, "lng": -8.39, "common": true, "code": "0614"},
+      {"id": "soure", "name": "Soure", "lat": 40.055, "lng": -8.615, "common": true, "code": "0615"},
+      {"id": "tabua", "name": "Tábua", "lat": 40.364, "lng": -8.029, "common": true, "code": "0616"},
+      {"id": "vila-nova-de-poiares", "name": "Vila Nova de Poiares", "lat": 40.21, "lng": -8.26, "code": "0617"}
+    ]},
+    {"id": "evora", "name": "Évora", "towns": [
+      {"id": "alandroal", "name": "Alandroal", "lat": 38.668, "lng": -7.338, "prep": "no", "code": "0701"},
+      {"id": "arraiolos", "name": "Arraiolos", "lat": 38.77, "lng": -8.018, "code": "0702"},
+      {"id": "borba", "name": "Borba", "lat": 38.812, "lng": -7.438, "common": true, "code": "0703"},
+      {"id": "estremoz", "name": "Estremoz", "lat": 38.848, "lng": -7.592, "code": "0704"},
+      {"id": "evora", "name": "Évora", "lat": 38.572, "lng": -7.909, "code": "0705"},
+      {"id": "montemor-o-novo", "name": "Montemor-o-Novo", "lat": 38.65, "lng": -8.22, "code": "0706"},
+      {"id": "mora", "name": "Mora", "lat": 38.953, "lng": -8.182, "common": true, "code": "0707"},
+      {"id": "mourao", "name": "Mourão", "lat": 38.369, "lng": -7.303, "common": true, "code": "0708"},
+      {"id": "portel", "name": "Portel", "lat": 38.31, "lng": -7.699, "common": true, "code": "0709"},
+      {"id": "redondo", "name": "Redondo", "lat": 38.648, "lng": -7.602, "prep": "no", "common": true, "code": "0710"},
+      {"id": "reguengos-de-monsaraz", "name": "Reguengos de Monsaraz", "lat": 38.42, "lng": -7.553, "code": "0711"},
+      {"id": "vendas-novas", "name": "Vendas Novas", "lat": 38.683, "lng": -8.475, "code": "0712"},
+      {"id": "viana-do-alentejo", "name": "Viana do Alentejo", "lat": 38.342, "lng": -8.004, "code": "0713"},
+      {"id": "vila-vicosa", "name": "Vila Viçosa", "lat": 38.78, "lng": -7.42, "code": "0714"}
+    ]},
+    {"id": "faro", "name": "Faro", "towns": [
+      {"id": "albufeira", "name": "Albufeira", "lat": 37.099, "lng": -8.231, "code": "0801"},
+      {"id": "alcoutim", "name": "Alcoutim", "lat": 37.451, "lng": -7.544, "code": "0802"},
+      {"id": "aljezur", "name": "Aljezur", "lat": 37.293, "lng": -8.794, "code": "0803"},
+      {"id": "castro-marim", "name": "Castro Marim", "lat": 37.231, "lng": -7.478, "code": "0804"},
+      {"id": "faro", "name": "Faro", "lat": 37.02, "lng": -7.93, "code": "0805"},
+      {"id": "lagoa", "name": "Lagoa", "lat": 37.116, "lng": -8.443, "common": true, "code": "0806"},
+      {"id": "lagos", "name": "Lagos", "lat": 37.113, "lng": -8.687, "common": true, "code": "0807"},
+      {"id": "loule", "name": "Loulé", "lat": 37.14, "lng": -8.02, "code": "0808"},
+      {"id": "monchique", "name": "Monchique", "lat": 37.319, "lng": -8.578, "code": "0809"},
+      {"id": "olhao", "name": "Olhão", "lat": 37.016, "lng": -7.839, "code": "0810"},
+      {"id": "portimao", "name": "Portimão", "lat": 37.184, "lng": -8.541, "code": "0811"},
+      {"id": "sao-bras-de-alportel", "name": "São Brás de Alportel", "lat": 37.184, "lng": -7.884, "code": "0812"},
+      {"id": "silves", "name": "Silves", "lat": 37.221, "lng": -8.434, "common": true, "code": "0813"},
+      {"id": "tavira", "name": "Tavira", "lat": 37.196, "lng": -7.667, "code": "0814"},
+      {"id": "vila-do-bispo", "name": "Vila do Bispo", "lat": 37.096, "lng": -8.901, "code": "0815"},
+      {"id": "vila-real-de-santo-antonio", "name": "Vila Real de Santo António", "lat": 37.188, "lng": -7.422, "code": "0816"}
+    ]},
+    {"id": "guarda", "name": "Guarda", "prep": "na", "common": true, "towns": [
+      {"id": "aguiar-da-beira", "name": "Aguiar da Beira", "lat": 40.816, "lng": -7.555, "code": "0901"},
+      {"id": "almeida", "name": "Almeida", "lat": 40.729, "lng": -6.905, "common": true, "code": "0902"},
+      {"id": "celorico-da-beira", "name": "Celorico da Beira", "lat": 40.64, "lng": -7.39, "code": "0903"},
+      {"id": "figueira-de-castelo-rodrigo", "name": "Figueira de Castelo Rodrigo", "lat": 40.911, "lng": -6.963, "code": "0904"},
+      {"id": "fornos-de-algodres", "name": "Fornos de Algodres", "lat": 40.604, "lng": -7.563, "code": "0905"},
+      {"id": "gouveia", "name": "Gouveia", "lat": 40.487, "lng": -7.573, "code": "0906"},
+      {"id": "guarda", "name": "Guarda", "lat": 40.541, "lng": -7.253, "prep": "na", "common": true, "code": "0907"},
+      {"id": "manteigas", "name": "Manteigas", "lat": 40.421, "lng": -7.526, "code": "0908"},
+      {"id": "meda", "name": "Mêda", "lat": 40.973, "lng": -7.251, "prep": "na", "code": "0909"},
+      {"id": "pinhel", "name": "Pinhel", "lat": 40.779, "lng": -7.074, "code": "0910"},
+      {"id": "sabugal", "name": "Sabugal", "lat": 40.342, "lng": -7.074, "prep": "no", "code": "0911"},
+      {"id": "seia", "name": "Seia", "lat": 40.419, "lng": -7.687, "code": "0912"},
+      {"id": "trancoso", "name": "Trancoso", "lat": 40.782, "lng": -7.361, "common": true, "code": "0913"},
+      {"id": "vila-nova-de-foz-coa", "name": "Vila Nova de Foz Côa", "lat": 41.097, "lng": -7.146, "alias": ["Foz Côa"], "code": "0914"}
+    ]},
+    {"id": "leiria", "name": "Leiria", "towns": [
+      {"id": "alcobaca", "name": "Alcobaça", "lat": 39.514, "lng": -8.968, "code": "1001"},
+      {"id": "alvaiazere", "name": "Alvaiázere", "lat": 39.831, "lng": -8.395, "code": "1002"},
+      {"id": "ansiao", "name": "Ansião", "lat": 39.94, "lng": -8.429, "common": true, "code": "1003"},
+      {"id": "batalha", "name": "Batalha", "lat": 39.659, "lng": -8.838, "prep": "na", "common": true, "code": "1004"},
+      {"id": "bombarral", "name": "Bombarral", "lat": 39.249, "lng": -9.168, "prep": "no", "code": "1005"},
+      {"id": "caldas-da-rainha", "name": "Caldas da Rainha", "lat": 39.404, "lng": -9.124, "prep": "nas", "code": "1006"},
+      {"id": "castanheira-de-pera", "name": "Castanheira de Pêra", "lat": 40.018, "lng": -8.201, "code": "1007"},
+      {"id": "figueiro-dos-vinhos", "name": "Figueiró dos Vinhos", "lat": 39.881, "lng": -8.272, "code": "1008"},
+      {"id": "leiria", "name": "Leiria", "lat": 39.716, "lng": -8.787, "code": "1009"},
+      {"id": "marinha-grande", "name": "Marinha Grande", "lat": 39.769, "lng": -8.955, "prep": "na", "code": "1010"},
+      {"id": "nazare", "name": "Nazaré", "lat": 39.615, "lng": -9.052, "prep": "na", "code": "1011"},
+      {"id": "obidos", "name": "Óbidos", "lat": 39.36, "lng": -9.16, "code": "1012"},
+      {"id": "pedrogao-grande", "name": "Pedrógão Grande", "lat": 39.958, "lng": -8.157, "code": "1013"},
+      {"id": "peniche", "name": "Peniche", "lat": 39.362, "lng": -9.384, "code": "1014"},
+      {"id": "pombal", "name": "Pombal", "lat": 39.907, "lng": -8.647, "common": true, "code": "1015"},
+      {"id": "porto-de-mos", "name": "Porto de Mós", "lat": 39.605, "lng": -8.822, "code": "1016"}
+    ]},
+    {"id": "lisboa", "name": "Lisboa", "towns": [
+      {"id": "alenquer", "name": "Alenquer", "lat": 39.061, "lng": -8.996, "code": "1101"},
+      {"id": "amadora", "name": "Amadora", "lat": 38.76, "lng": -9.23, "prep": "na", "code": "1115"},
+      {"id": "arruda-dos-vinhos", "name": "Arruda dos Vinhos", "lat": 38.995, "lng": -9.071, "code": "1102"},
+      {"id": "azambuja", "name": "Azambuja", "lat": 39.066, "lng": -8.872, "prep": "na", "code": "1103"},
+      {"id": "cadaval", "name": "Cadaval", "lat": 39.22, "lng": -9.124, "prep": "no", "common": true, "code": "1104"},
+      {"id": "cascais", "name": "Cascais", "lat": 38.711, "lng": -9.454, "code": "1105"},
+      {"id": "lisboa", "name": "Lisboa", "lat": 38.72, "lng": -9.14, "code": "1106"},
+      {"id": "loures", "name": "Loures", "lat": 38.843, "lng": -9.198, "code": "1107"},
+      {"id": "lourinha", "name": "Lourinhã", "lat": 39.256, "lng": -9.298, "prep": "na", "code": "1108"},
+      {"id": "mafra", "name": "Mafra", "lat": 38.956, "lng": -9.336, "code": "1109"},
+      {"id": "odivelas", "name": "Odivelas", "lat": 38.791, "lng": -9.182, "code": "1116"},
+      {"id": "oeiras", "name": "Oeiras", "lat": 38.69, "lng": -9.31, "code": "1110"},
+      {"id": "sintra", "name": "Sintra", "lat": 38.8, "lng": -9.38, "code": "1111"},
+      {"id": "sobral-de-monte-agraco", "name": "Sobral de Monte Agraço", "lat": 39.025, "lng": -9.15, "code": "1112"},
+      {"id": "torres-vedras", "name": "Torres Vedras", "lat": 39.09, "lng": -9.26, "code": "1113"},
+      {"id": "vila-franca-de-xira", "name": "Vila Franca de Xira", "lat": 38.918, "lng": -8.958, "code": "1114"}
+    ]},
+    {"id": "portalegre", "name": "Portalegre", "towns": [
+      {"id": "alter-do-chao", "name": "Alter do Chão", "lat": 39.195, "lng": -7.638, "code": "1201"},
+      {"id": "arronches", "name": "Arronches", "lat": 39.12, "lng": -7.28, "code": "1202"},
+      {"id": "avis", "name": "Avis", "lat": 39.067, "lng": -7.902, "common": true, "code": "1203"},
+      {"id": "campo-maior", "name": "Campo Maior", "lat": 39.01, "lng": -7.07, "code": "1204"},
+      {"id": "castelo-de-vide", "name": "Castelo de Vide", "lat": 39.42, "lng": -7.46, "code": "1205"},
+      {"id": "crato", "name": "Crato", "lat": 39.294, "lng": -7.599, "prep": "no", "common": true, "code": "1206"},
+      {"id": "elvas", "name": "Elvas", "lat": 38.88, "lng": -7.16, "code": "1207"},
+      {"id": "fronteira", "name": "Fronteira", "lat": 39.071, "lng": -7.667, "common": true, "code": "1208"},
+      {"id": "gaviao", "name": "Gavião", "lat": 39.454, "lng": -7.933, "prep": "no", "common": true, "code": "1209"},
+      {"id": "marvao", "name": "Marvão", "lat": 39.368, "lng": -7.329, "code": "1210"},
+      {"id": "monforte", "name": "Monforte", "lat": 39.031, "lng": -7.41, "common": true, "code": "1211"},
+      {"id": "nisa", "name": "Nisa", "lat": 39.52, "lng": -7.65, "code": "1212"},
+      {"id": "ponte-de-sor", "name": "Ponte de Sor", "lat": 39.29, "lng": -7.964, "code": "1213"},
+      {"id": "portalegre", "name": "Portalegre", "lat": 39.29, "lng": -7.43, "code": "1214"},
+      {"id": "sousel", "name": "Sousel", "lat": 38.965, "lng": -7.68, "code": "1215"}
+    ]},
+    {"id": "porto", "name": "Porto", "prep": "no", "towns": [
+      {"id": "amarante", "name": "Amarante", "lat": 41.271, "lng": -8.079, "code": "1301"},
+      {"id": "baiao", "name": "Baião", "lat": 41.118, "lng": -8.094, "code": "1302"},
+      {"id": "felgueiras", "name": "Felgueiras", "lat": 41.37, "lng": -8.2, "code": "1303"},
+      {"id": "gondomar", "name": "Gondomar", "lat": 41.13, "lng": -8.534, "code": "1304"},
+      {"id": "lousada", "name": "Lousada", "lat": 41.303, "lng": -8.25, "code": "1305"},
+      {"id": "maia", "name": "Maia", "lat": 41.268, "lng": -8.617, "prep": "na", "common": true, "code": "1306"},
+      {"id": "marco-de-canaveses", "name": "Marco de Canaveses", "lat": 41.19, "lng": -8.15, "prep": "no", "code": "1307"},
+      {"id": "matosinhos", "name": "Matosinhos", "lat": 41.18, "lng": -8.69, "code": "1308"},
+      {"id": "pacos-de-ferreira", "name": "Paços de Ferreira", "lat": 41.275, "lng": -8.377, "code": "1309"},
+      {"id": "paredes", "name": "Paredes", "lat": 41.214, "lng": -8.341, "common": true, "code": "1310"},
+      {"id": "penafiel", "name": "Penafiel", "lat": 41.204, "lng": -8.289, "code": "1311"},
+      {"id": "porto", "name": "Porto", "lat": 41.15, "lng": -8.61, "prep": "no", "code": "1312"},
+      {"id": "povoa-de-varzim", "name": "Póvoa de Varzim", "lat": 41.382, "lng": -8.758, "prep": "na", "code": "1313"},
+      {"id": "santo-tirso", "name": "Santo Tirso", "lat": 41.335, "lng": -8.481, "code": "1314"},
+      {"id": "trofa", "name": "Trofa", "lat": 41.34, "lng": -8.56, "prep": "na", "common": true, "code": "1318"},
+      {"id": "valongo", "name": "Valongo", "lat": 41.189, "lng": -8.497, "code": "1315"},
+      {"id": "vila-do-conde", "name": "Vila do Conde", "lat": 41.359, "lng": -8.746, "code": "1316"},
+      {"id": "gaia", "name": "Vila Nova de Gaia", "lat": 41.13, "lng": -8.61, "alias": ["Gaia"], "code": "1317"}
+    ]},
+    {"id": "santarem", "name": "Santarém", "towns": [
+      {"id": "abrantes", "name": "Abrantes", "lat": 39.497, "lng": -8.196, "code": "1401"},
+      {"id": "alcanena", "name": "Alcanena", "lat": 39.466, "lng": -8.671, "code": "1402"},
+      {"id": "almeirim", "name": "Almeirim", "lat": 39.189, "lng": -8.64, "code": "1403"},
+      {"id": "alpiarca", "name": "Alpiarça", "lat": 39.238, "lng": -8.574, "code": "1404"},
+      {"id": "benavente", "name": "Benavente", "lat": 38.948, "lng": -8.804, "code": "1405"},
+      {"id": "cartaxo", "name": "Cartaxo", "lat": 39.168, "lng": -8.803, "prep": "no", "code": "1406"},
+      {"id": "chamusca", "name": "Chamusca", "lat": 39.368, "lng": -8.437, "prep": "na", "code": "1407"},
+      {"id": "constancia", "name": "Constância", "lat": 39.483, "lng": -8.326, "common": true, "code": "1408"},
+      {"id": "coruche", "name": "Coruche", "lat": 38.921, "lng": -8.488, "code": "1409"},
+      {"id": "entroncamento", "name": "Entroncamento", "lat": 39.46, "lng": -8.47, "prep": "no", "common": true, "code": "1410"},
+      {"id": "ferreira-do-zezere", "name": "Ferreira do Zêzere", "lat": 39.682, "lng": -8.262, "code": "1411"},
+      {"id": "golega", "name": "Golegã", "lat": 39.409, "lng": -8.477, "prep": "na", "code": "1412"},
+      {"id": "macao", "name": "Mação", "lat": 39.569, "lng": -8.021, "code": "1413"},
+      {"id": "ourem", "name": "Ourém", "lat": 39.66, "lng": -8.58, "code": "1421"},
+      {"id": "rio-maior", "name": "Rio Maior", "lat": 39.349, "lng": -8.946, "code": "1414"},
+      {"id": "salvaterra-de-magos", "name": "Salvaterra de Magos", "lat": 39.038, "lng": -8.777, "code": "1415"},
+      {"id": "santarem", "name": "Santarém", "lat": 39.194, "lng": -8.737, "code": "1416"},
+      {"id": "sardoal", "name": "Sardoal", "lat": 39.547, "lng": -8.158, "prep": "no", "common": true, "code": "1417"},
+      {"id": "tomar", "name": "Tomar", "lat": 39.558, "lng": -8.351, "common": true, "code": "1418"},
+      {"id": "torres-novas", "name": "Torres Novas", "lat": 39.461, "lng": -8.542, "code": "1419"},
+      {"id": "vila-nova-da-barquinha", "name": "Vila Nova da Barquinha", "lat": 39.468, "lng": -8.428, "code": "1420"}
+    ]},
+    {"id": "setubal", "name": "Setúbal", "towns": [
+      {"id": "alcacer-do-sal", "name": "Alcácer do Sal", "lat": 38.401, "lng": -8.619, "code": "1501"},
+      {"id": "alcochete", "name": "Alcochete", "lat": 38.712, "lng": -8.867, "code": "1502"},
+      {"id": "almada", "name": "Almada", "lat": 38.675, "lng": -9.164, "code": "1503"},
+      {"id": "barreiro", "name": "Barreiro", "lat": 38.669, "lng": -9.059, "prep": "no", "common": true, "code": "1504"},
+      {"id": "grandola", "name": "Grândola", "lat": 38.177, "lng": -8.562, "code": "1505"},
+      {"id": "moita", "name": "Moita", "lat": 38.647, "lng": -8.98, "prep": "na", "common": true, "code": "1506"},
+      {"id": "montijo", "name": "Montijo", "lat": 38.708, "lng": -9.021, "prep": "no", "code": "1507"},
+      {"id": "palmela", "name": "Palmela", "lat": 38.586, "lng": -8.874, "code": "1508"},
+      {"id": "santiago-do-cacem", "name": "Santiago do Cacém", "lat": 38.0, "lng": -8.674, "code": "1509"},
+      {"id": "seixal", "name": "Seixal", "lat": 38.646, "lng": -9.092, "prep": "no", "common": true, "code": "1510"},
+      {"id": "sesimbra", "name": "Sesimbra", "lat": 38.492, "lng": -9.126, "code": "1511"},
+      {"id": "setubal", "name": "Setúbal", "lat": 38.52, "lng": -8.865, "code": "1512"},
+      {"id": "sines", "name": "Sines", "lat": 37.947, "lng": -8.78, "code": "1513"}
+    ]},
+    {"id": "viana-do-castelo", "name": "Viana do Castelo", "towns": [
+      {"id": "arcos-de-valdevez", "name": "Arcos de Valdevez", "lat": 41.847, "lng": -8.407, "code": "1601"},
+      {"id": "caminha", "name": "Caminha", "lat": 41.87, "lng": -8.84, "common": true, "code": "1602"},
+      {"id": "melgaco", "name": "Melgaço", "lat": 42.11, "lng": -8.26, "code": "1603"},
+      {"id": "moncao", "name": "Monção", "lat": 42.07, "lng": -8.465, "common": true, "code": "1604"},
+      {"id": "paredes-de-coura", "name": "Paredes de Coura", "lat": 41.906, "lng": -8.562, "code": "1605"},
+      {"id": "ponte-da-barca", "name": "Ponte da Barca", "lat": 41.801, "lng": -8.402, "code": "1606"},
+      {"id": "ponte-de-lima", "name": "Ponte de Lima", "lat": 41.761, "lng": -8.572, "code": "1607"},
+      {"id": "valenca", "name": "Valença", "lat": 42.02, "lng": -8.646, "common": true, "code": "1608"},
+      {"id": "viana-do-castelo", "name": "Viana do Castelo", "lat": 41.706, "lng": -8.816, "code": "1609"},
+      {"id": "vila-nova-de-cerveira", "name": "Vila Nova de Cerveira", "lat": 41.944, "lng": -8.736, "code": "1610"}
+    ]},
+    {"id": "vila-real", "name": "Vila Real", "towns": [
+      {"id": "alijo", "name": "Alijó", "lat": 41.285, "lng": -7.461, "code": "1701"},
+      {"id": "boticas", "name": "Boticas", "lat": 41.694, "lng": -7.662, "code": "1702"},
+      {"id": "chaves", "name": "Chaves", "lat": 41.74, "lng": -7.47, "common": true, "code": "1703"},
+      {"id": "mesao-frio", "name": "Mesão Frio", "lat": 41.162, "lng": -7.882, "code": "1704"},
+      {"id": "mondim-de-basto", "name": "Mondim de Basto", "lat": 41.402, "lng": -7.948, "code": "1705"},
+      {"id": "montalegre", "name": "Montalegre", "lat": 41.838, "lng": -7.786, "code": "1706"},
+      {"id": "murca", "name": "Murça", "lat": 41.412, "lng": -7.453, "common": true, "code": "1707"},
+      {"id": "peso-da-regua", "name": "Peso da Régua", "lat": 41.17, "lng": -7.791, "prep": "no", "alias": ["Régua"], "code": "1708"},
+      {"id": "ribeira-de-pena", "name": "Ribeira de Pena", "lat": 41.517, "lng": -7.819, "code": "1709"},
+      {"id": "sabrosa", "name": "Sabrosa", "lat": 41.269, "lng": -7.567, "common": true, "code": "1710"},
+      {"id": "santa-marta-de-penaguiao", "name": "Santa Marta de Penaguião", "lat": 41.21, "lng": -7.78, "code": "1711"},
+      {"id": "valpacos", "name": "Valpaços", "lat": 41.601, "lng": -7.305, "code": "1712"},
+      {"id": "vila-pouca-de-aguiar", "name": "Vila Pouca de Aguiar", "lat": 41.502, "lng": -7.63, "code": "1713"},
+      {"id": "vila-real", "name": "Vila Real", "lat": 41.303, "lng": -7.74, "code": "1714"}
+    ]},
+    {"id": "viseu", "name": "Viseu", "towns": [
+      {"id": "armamar", "name": "Armamar", "lat": 41.099, "lng": -7.684, "code": "1801"},
+      {"id": "carregal-do-sal", "name": "Carregal do Sal", "lat": 40.442, "lng": -8.018, "code": "1802"},
+      {"id": "castro-daire", "name": "Castro Daire", "lat": 40.914, "lng": -7.912, "code": "1803"},
+      {"id": "cinfaes", "name": "Cinfães", "lat": 41.058, "lng": -8.087, "code": "1804"},
+      {"id": "lamego", "name": "Lamego", "lat": 41.101, "lng": -7.8, "code": "1805"},
+      {"id": "mangualde", "name": "Mangualde", "lat": 40.606, "lng": -7.759, "code": "1806"},
+      {"id": "moimenta-da-beira", "name": "Moimenta da Beira", "lat": 40.987, "lng": -7.605, "code": "1807"},
+      {"id": "mortagua", "name": "Mortágua", "lat": 40.384, "lng": -8.203, "code": "1808"},
+      {"id": "nelas", "name": "Nelas", "lat": 40.525, "lng": -7.861, "common": true, "code": "1809"},
+      {"id": "oliveira-de-frades", "name": "Oliveira de Frades", "lat": 40.731, "lng": -8.187, "code": "1810"},
+      {"id": "penalva-do-castelo", "name": "Penalva do Castelo", "lat": 40.68, "lng": -7.7, "code": "1811"},
+      {"id": "penedono", "name": "Penedono", "lat": 40.991, "lng": -7.398, "code": "1812"},
+      {"id": "resende", "name": "Resende", "lat": 41.102, "lng": -7.945, "common": true, "code": "1813"},
+      {"id": "santa-comba-dao", "name": "Santa Comba Dão", "lat": 40.409, "lng": -8.141, "code": "1814"},
+      {"id": "sao-joao-da-pesqueira", "name": "São João da Pesqueira", "lat": 41.141, "lng": -7.419, "code": "1815"},
+      {"id": "sao-pedro-do-sul", "name": "São Pedro do Sul", "lat": 40.757, "lng": -8.068, "code": "1816"},
+      {"id": "satao", "name": "Sátão", "lat": 40.75, "lng": -7.751, "code": "1817"},
+      {"id": "sernancelhe", "name": "Sernancelhe", "lat": 40.888, "lng": -7.482, "code": "1818"},
+      {"id": "tabuaco", "name": "Tabuaço", "lat": 41.114, "lng": -7.569, "code": "1819"},
+      {"id": "tarouca", "name": "Tarouca", "lat": 41.015, "lng": -7.786, "code": "1820"},
+      {"id": "tondela", "name": "Tondela", "lat": 40.518, "lng": -8.08, "code": "1821"},
+      {"id": "vila-nova-de-paiva", "name": "Vila Nova de Paiva", "lat": 40.853, "lng": -7.735, "code": "1822"},
+      {"id": "viseu", "name": "Viseu", "lat": 40.662, "lng": -7.908, "code": "1823"},
+      {"id": "vouzela", "name": "Vouzela", "lat": 40.722, "lng": -8.121, "code": "1824"}
+    ]},
+    {"id": "corvo", "name": "Ilha do Corvo", "prep": "na", "towns": [
+      {"id": "corvo", "name": "Corvo", "lat": 39.7, "lng": -31.106, "prep": "no", "common": true, "code": "4901"}
+    ]},
+    {"id": "faial", "name": "Ilha do Faial", "prep": "na", "towns": [
+      {"id": "horta", "name": "Horta", "lat": 38.529, "lng": -28.644, "prep": "na", "common": true, "code": "4701"}
+    ]},
+    {"id": "flores", "name": "Ilha das Flores", "prep": "na", "towns": [
+      {"id": "lajes-das-flores", "name": "Lajes das Flores", "lat": 39.393, "lng": -31.208, "prep": "nas", "code": "4801"},
+      {"id": "santa-cruz-das-flores", "name": "Santa Cruz das Flores", "lat": 39.457, "lng": -31.188, "code": "4802"}
+    ]},
+    {"id": "graciosa", "name": "Ilha da Graciosa", "prep": "na", "towns": [
+      {"id": "santa-cruz-da-graciosa", "name": "Santa Cruz da Graciosa", "lat": 39.083, "lng": -28.023, "code": "4401"}
+    ]},
+    {"id": "madeira", "name": "Ilha da Madeira", "prep": "na", "alias": ["Madeira"], "common": true, "towns": [
+      {"id": "calheta", "name": "Calheta", "lat": 32.759, "lng": -17.146, "prep": "na", "common": true, "code": "3101"},
+      {"id": "camara-de-lobos", "name": "Câmara de Lobos", "lat": 32.659, "lng": -16.987, "code": "3102"},
+      {"id": "funchal", "name": "Funchal", "lat": 32.652, "lng": -16.921, "prep": "no", "code": "3103"},
+      {"id": "machico", "name": "Machico", "lat": 32.738, "lng": -16.781, "code": "3104"},
+      {"id": "ponta-do-sol", "name": "Ponta do Sol", "lat": 32.722, "lng": -17.083, "prep": "na", "code": "3105"},
+      {"id": "porto-moniz", "name": "Porto Moniz", "lat": 32.849, "lng": -17.18, "prep": "no", "code": "3106"},
+      {"id": "ribeira-brava", "name": "Ribeira Brava", "lat": 32.694, "lng": -17.042, "prep": "na", "code": "3107"},
+      {"id": "santa-cruz", "name": "Santa Cruz", "lat": 32.543, "lng": -16.525, "code": "3108"},
+      {"id": "santana", "name": "Santana", "lat": 32.795, "lng": -16.886, "common": true, "code": "3109"},
+      {"id": "sao-vicente", "name": "São Vicente", "lat": 32.78, "lng": -17.035, "code": "3110"}
+    ]},
+    {"id": "pico", "name": "Ilha do Pico", "prep": "na", "towns": [
+      {"id": "lajes-do-pico", "name": "Lajes do Pico", "lat": 38.435, "lng": -28.267, "prep": "nas", "code": "4601"},
+      {"id": "madalena", "name": "Madalena", "lat": 38.526, "lng": -28.494, "prep": "na", "common": true, "code": "4602"},
+      {"id": "sao-roque-do-pico", "name": "São Roque do Pico", "lat": 38.49, "lng": -28.313, "code": "4603"}
+    ]},
+    {"id": "porto-santo", "name": "Ilha de Porto Santo", "prep": "na", "towns": [
+      {"id": "porto-santo", "name": "Porto Santo", "lat": 33.072, "lng": -16.344, "prep": "no", "code": "3201"}
+    ]},
+    {"id": "santa-maria", "name": "Ilha de Santa Maria", "prep": "na", "towns": [
+      {"id": "vila-do-porto", "name": "Vila do Porto", "lat": 36.97, "lng": -25.157, "code": "4101"}
+    ]},
+    {"id": "sao-jorge", "name": "Ilha de São Jorge", "prep": "na", "towns": [
+      {"id": "calheta-de-sao-jorge", "name": "Calheta de São Jorge", "lat": 38.6, "lng": -28.01, "prep": "na", "code": "4501"},
+      {"id": "velas", "name": "Velas", "lat": 38.701, "lng": -28.199, "prep": "nas", "common": true, "code": "4502"}
+    ]},
+    {"id": "sao-miguel", "name": "Ilha de São Miguel", "prep": "na", "towns": [
+      {"id": "lagoa-sao-miguel", "name": "Lagoa", "lat": 37.754, "lng": -25.585, "common": true, "code": "4201"},
+      {"id": "nordeste", "name": "Nordeste", "lat": 37.8, "lng": -25.16, "prep": "no", "common": true, "code": "4202"},
+      {"id": "ponta-delgada", "name": "Ponta Delgada", "lat": 37.757, "lng": -25.671, "code": "4203"},
+      {"id": "povoacao", "name": "Povoação", "lat": 37.772, "lng": -25.257, "prep": "na", "common": true, "code": "4204"},
+      {"id": "ribeira-grande", "name": "Ribeira Grande", "lat": 37.783, "lng": -25.49, "prep": "na", "code": "4205"},
+      {"id": "vila-franca-do-campo", "name": "Vila Franca do Campo", "lat": 37.76, "lng": -25.44, "code": "4206"}
+    ]},
+    {"id": "terceira", "name": "Ilha Terceira", "prep": "na", "towns": [
+      {"id": "angra-do-heroismo", "name": "Angra do Heroísmo", "lat": 38.66, "lng": -27.22, "alias": ["Angra"], "code": "4301"},
+      {"id": "praia-da-vitoria", "name": "Praia da Vitória", "lat": 38.713, "lng": -27.106, "prep": "na", "code": "4302"}
+    ]}
+  ]
+}

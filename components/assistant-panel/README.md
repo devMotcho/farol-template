@@ -42,3 +42,7 @@ Fechado e aberto. Dentro da página do assistente não abre: leva ao campo de me
 - O foco entra no campo de mensagem e volta ao botão que abriu o painel.
 - O início e o fim da resposta são anunciados, uma vez cada.
 - Em ecrãs muito baixos, o espaço fica para a conversa.
+
+## Usar noutro projeto
+
+- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/assistant-panel/`, `components/chat/`, `components/reveal/`, `components/panel/`, `components/illustration/`, `components/button/`, `js/core/chat-markdown.js`, `js/core/links.js`.

@@ -14,7 +14,8 @@ import { placeHint, searchMap } from './search-map.js';
 const PAGE = 12;
 const QUICK = FLAGS.map(([name, text]) => [name, '1', text]);
 const CLEAR = { cat: '', distrito: '', concelho: '', modo: '', aberto: '', perto: '', zona: '' };
-const PHONE = '(max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait))'; // Como em css/percurso.css: o mapa fica por cima e a lista é uma folha.
+const PHONE = '(min-height: 26em) and (max-width: 56.25em) and ((max-width: 34.99em) or (min-height: 31.01em) or (orientation: portrait)), (min-height: 26em) and (max-width: 64em) and (orientation: portrait)';
+const SHORT = '(max-width: 34.99em) and (max-height: 25.99em)'; // Sem folha: o mapa e, a seguir, a lista. // Como em css/percurso.css: o mapa fica por cima e a lista é uma folha.
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const list = (items) => new Intl.ListFormat('pt', { type: 'conjunction' }).format(items);
 const address = (filters) => to.search(toQuery(filters));
@@ -37,7 +38,7 @@ export function noResults(filters, near, taxonomy) {
   if (only?.kind === 'zona' || only?.kind === 'concelho') {
     // Cada zona com resultados é um passo seguinte; nenhuma é escolhida pela pessoa.
     const zones = taxonomy.districts.map((d) => [d, near.items.filter((l) => l.district === d.id).length]).filter(([, n]) => n);
-    return box(`Sem resultados ${only.where}`, `Há noutras zonas: ${list(zones.map(([d, n]) => `${n} ${inZone(d)}`))}.`,
+    return box(`Sem resultados ${only.where}`, `Há noutras zonas: ${list(zones.map(([d, n]) => `${n} ${inZone(d)}`))}.${Number.isFinite(near.items[0].distance) ? ' Estão do mais perto para o mais longe.' : ''}`,
       zones.slice(0, 4).map(([d]) => link(`Ver ${inZone(d)}`, { ...near.filters, distrito: d.id })).join(''));
   }
   const without = `Mostramos os mais próximos, sem contar com ${list(near.ignored.map((x) => x.text + (x.where ? ` (${x.where})` : '')))}.`;
@@ -66,16 +67,19 @@ export const searchView = { render(root, query) {
   aside.append(form);
   startFilterForm(form, filters);
   const results = $('.pesquisa'), band = $('.procura'), folha = $('pull-sheet'), mapBox = $('.pesquisa-mapa'), swap = $('.trocar-vista'), phone = matchMedia(PHONE);
-  let map = null;
+  let map = null, near = null;
 
   // O endereço espera por uma pausa na escrita: o Safari bloqueia muitas mudanças seguidas.
   const save = later(() => { if (recall().pagina === page) history.replaceState({ ...history.state, limite: limit, foco: '' }, '', address(filters)); }, 400);
+  // Quem ouve a página só ouve o total quando para de escrever.
+  const announce = later(() => { if (here.isConnected) $('[data-total]').textContent = $('.total').textContent; }, 500);
   const show = () => {
     const scoreOf = filters.ordem === 'avaliacao' ? rankings() : undefined;
     const found = searchListings(data.listings, filters, data.taxonomy, { origin, scoreOf });
-    const near = found.length ? null : nearest(data.listings, filters, data.taxonomy, { origin, scoreOf });
+    near = found.length ? null : nearest(data.listings, filters, data.taxonomy, { origin, scoreOf });
     const items = near?.items ?? found, total = plural(items.length, 'resultado', 'resultados');
-    $('.total').textContent = $('[data-total]').textContent = !near ? total : items.length ? `${items.length} ${items.length === 1 ? 'aproximado' : 'aproximados'}` : 'Sem resultados';
+    $('.total').textContent = !near ? total : items.length ? `${items.length} ${items.length === 1 ? 'aproximado' : 'aproximados'}` : 'Sem resultados';
+    announce();
     $('.mostrar').textContent = !near ? `Ver ${total}` : items.length ? 'Ver os mais próximos' : 'Fechar';
     $('.ordenar').hidden = !!near || items.length < 2;
     $('.ordenar option').textContent = filters.perto && origin ? 'Mais perto' : 'Sugestão';
@@ -94,7 +98,7 @@ export const searchView = { render(root, query) {
     if (near && near.ignored.every((x) => ['palavras', 'assunto'].includes(x.kind))) hintSoon();
   };
   /** O que se escreveu pode ser uma freguesia, ou uma morada. Os nomes só se carregam se for preciso. */
-  const hintSoon = later(() => { const asked = filters; placeHint(asked).then((html) => { if (html && here.isConnected && asked === filters) $('.explica').innerHTML = html; }).catch((e) => console.warn('Sítios:', e.message)); }, 350);
+  const hintSoon = later(() => { const asked = filters, lost = [...(near?.ignored ?? []).map((x) => x.text).join(' ').matchAll(/“([^”]+)”/g)].map(([, w]) => w); placeHint(asked, lost).then((html) => { if (html && here.isConnected && asked === filters) $('.explica').innerHTML = html; }).catch((e) => console.warn('Sítios:', e.message)); }, 350);
   /** Põe a página com ou sem mapa. O mapa fica no endereço, por isso voltar e partilhar funcionam. */
   const layout = () => {
     const on = !!filters.mapa;
@@ -108,6 +112,8 @@ export const searchView = { render(root, query) {
       mapBox.addEventListener('focusin', () => { if (folha.active && folha.level === 'alta') folha.level = 'meia'; });
     }
     folha.active = on && phone.matches;
+    if (map) map.element.setAttribute('gestos', matchMedia(SHORT).matches ? 'pagina' : 'lado');
+    mapBox.style.setProperty('--folha', `${folha.active ? folha.height : 0}px`);
     if (map) map.element.inset = { top: matchMedia('(min-width: 56.26em)').matches ? 48 : 0, bottom: folha.active ? folha.height : 0 };
     swapLabel();
   };
@@ -164,11 +170,21 @@ export const searchView = { render(root, query) {
   $('.ver-mapa').onclick = () => { toggleMap(); if (scrollY > results.offsetTop) scrollTo({ top: 0, behavior: 'instant' }); };
   swap.onclick = () => {
     if (!filters.mapa) { toggleMap(); folha.level = 'meia'; scrollTo({ top: 0, behavior: 'instant' }); } else folha.level = folha.level === 'alta' ? 'meia' : 'alta';
+    // A meia altura este botão desaparece: o foco passa para a pega, que faz o mesmo.
+    if (!swap.checkVisibility()) folha.handle.focus({ preventScroll: true });
   };
-  folha.addEventListener('altura', ({ detail }) => { swapLabel(); if (map && detail.level !== 'alta') map.element.inset = { bottom: detail.height }; });
+  folha.addEventListener('altura', ({ detail }) => {
+    swapLabel();
+    if (!folha.active || recall().pagina !== page) return;
+    remember({ folha: folha.getAttribute('altura') });
+    if (detail.level === 'alta') return;
+    mapBox.style.setProperty('--folha', `${detail.height}px`);
+    if (map) map.element.inset = { bottom: detail.height };
+  });
   mapBox.addEventListener('escolher', (e) => { if (folha.active && e.detail.by === 'pessoa') folha.level = 'baixa'; });
-  const resized = () => { if (!here.isConnected) return phone.removeEventListener('change', resized); layout(); };
-  phone.addEventListener('change', resized);
+  // Por um evento da folha, e não pela janela: ao mudar de página, nada segura esta.
+  let wasPhone = phone.matches, wasShort = matchMedia(SHORT).matches;
+  folha.addEventListener('tamanho', () => { const short = matchMedia(SHORT).matches; if (phone.matches !== wasPhone || short !== wasShort) { wasPhone = phone.matches; wasShort = short; layout(); } });
   const cardAt = (e) => map?.highlight(e.target.closest('listing-card')?.dataset.id ?? null);
   for (const name of ['pointerover', 'focusin']) cards.addEventListener(name, cardAt);
   for (const name of ['pointerleave', 'focusout']) cards.addEventListener(name, () => map?.highlight(null));
@@ -179,6 +195,7 @@ export const searchView = { render(root, query) {
   closeOnBackdrop(sheet);
   $('.resultados').addEventListener('click', () => save.now(), true);
   for (const area of [$('.resultados'), mapBox]) leaveTrail(area, () => ({ nome: 'Voltar aos resultados', hash: address(filters) }));
+  if (recall().folha) folha.level = recall().folha;
   layout();
   show();
   restoreFocus(cards);

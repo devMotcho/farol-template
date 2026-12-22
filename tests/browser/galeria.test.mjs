@@ -87,7 +87,7 @@ for (const total of [1, 2, 3, 4, 5, 9]) {
       const places = [...list.children].map((x) => x.getBoundingClientRect()).filter((r) => r.width);
       return { area: box.width * box.height, filled: places.reduce((sum, r) => sum + r.width * r.height, 0), shown: places.length };
     });
-    assert.equal(shown, Math.min(total, 5));
+    assert.equal(shown, Math.min(total, 4), 'ao lado do cartão cabem quatro');
     assert.ok(filled / area > 0.95, `só ${Math.round((filled / area) * 100)}% está ocupado`);
     assert.equal((await page.all('button', `Ver todas (${total})`)).length, total > 1 ? 1 : 0);
     assert.ok(!(await page.run(() => document.body.innerText)).includes('Ilustrações de exemplo'), 'são fotografias');
@@ -141,4 +141,137 @@ browserTest('partilhar copia a ligação da ficha, sem o nível aberto', { befor
   await page.click('button', 'Partilhar');
   await page.sees('Ligação copiada');
   assert.ok((await page.run(() => window.copied)).endsWith('/#/servico/s01'));
+});
+
+const REAL = [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1366, 650], [1024, 768], [768, 1024], [375, 667], [360, 640], [844, 390], [667, 375], [568, 320]];
+browserTest('“Pedir contacto” está inteiro à vista ao abrir a ficha, em todos os ecrãs', async (page) => {
+  const wrong = [];
+  for (const [width, height] of REAL) {
+    await page.size(width, height);
+    await page.open(FILE);
+    const seen = await page.run(() => [...document.querySelectorAll('.ficha .botao, .ficha-barra .botao')].filter((b) => b.getClientRects().length && b.innerText === 'Pedir contacto').map((b) => {
+      const r = b.getBoundingClientRect(), hit = [[r.left + 4, r.top + 4], [r.right - 4, r.bottom - 4]].map(([x, y]) => document.elementFromPoint(x, y));
+      return { bottom: Math.round(r.bottom), clear: hit.every((h) => b.contains(h)) };
+    }));
+    if (seen.length !== 1 || !seen[0].clear || seen[0].bottom > height) wrong.push([width, height, seen]);
+  }
+  assert.deepEqual(wrong, []);
+});
+browserTest('o esbatido do fim da página nunca passa por cima de uma ação', async (page) => {
+  const wrong = [];
+  for (const address of [FILE, '#/contacto?servico=s01', '#/pesquisar', '#/apoio']) for (const [width, height] of [[1280, 620], [1024, 768], [375, 667]]) {
+    await page.size(width, height);
+    await page.open(address);
+    if (address === FILE) await page.until('o botão do mapa', () => { document.querySelector('.ficha-mapa').scrollIntoView(); return document.querySelector('.mapa-acordar'); });
+    const found = await page.run(async () => {
+      const fade = document.querySelector('.desvanecer-pagina'), bad = new Set();
+      fade.style.pointerEvents = 'auto'; // Para elementFromPoint dizer quando é ele que está por cima.
+      for (const b of document.querySelectorAll('main .botao, main .ficha-lado, main .contacto-resumo')) {
+        if (!b.getClientRects().length) continue;
+        b.scrollIntoView({ block: 'end', behavior: 'instant' });
+        for (const move of [0, 30, 60, 90, 120]) {
+          scrollBy({ top: move ? -30 : 0, behavior: 'instant' });
+          await new Promise(requestAnimationFrame);
+          const r = b.getBoundingClientRect();
+          for (const y of [r.top + 3, (r.top + r.bottom) / 2, r.bottom - 3]) if (y > 0 && y < innerHeight && document.elementFromPoint(r.left + r.width / 2, y) === fade) bad.add(b.innerText.slice(0, 30));
+        }
+      }
+      return [...bad];
+    });
+    if (found.length) wrong.push([address, width, found]);
+  }
+  assert.deepEqual(wrong, []);
+});
+const private1 = (more) => ({ '/data/listings.json': (text) => { const all = JSON.parse(text); Object.assign(all.find((l) => l.id === 's01'), { address: 'Rua do Segredo, 7', lat: 38.72345, lng: -9.13456, exact: false }, more); return JSON.stringify(all); } });
+browserTest('sem exact, a ficha não mostra a morada nem a ligação para ela', { files: private1() }, async (page) => {
+  await page.open(FILE);
+  await page.sees('combina-se com o prestador');
+  assert.ok(!(await page.run(() => document.querySelector('main').innerHTML)).match(/Segredo|openstreetmap/));
+});
+browserTest('com exact, mostra a morada e não diz que se combina', { files: private1({ exact: true }) }, async (page) => {
+  await page.open(FILE);
+  await page.sees('Rua do Segredo, 7');
+  await page.get('link', 'Ver no mapa');
+  assert.ok(!(await page.run(() => document.querySelector('main').innerText)).includes('O sítio certo combina-se'));
+});
+browserTest('cinquenta mudanças entre fichas não acumulam memória', async (page) => {
+  await page.open(FILE);
+  const visit = async (from, to) => { for (let i = from; i < to; i++) { const id = `s0${(i % 8) + 2}`; await page.run((h) => { location.hash = h; }, `#/servico/${id}`); await page.until(`a ficha ${id}`, (h) => location.hash === h && !!document.querySelector('.ficha-nota') && !document.documentElement.dataset.passagem, `#/servico/${id}`); } };
+  const measure = async () => { for (let i = 0; i < 3; i++) await page.send('HeapProfiler.collectGarbage'); return page.send('Memory.getDOMCounters'); };
+  await visit(0, 10);
+  const before = await measure();
+  await visit(10, 60);
+  const after = await measure();
+  assert.ok(after.nodes - before.nodes < 3000 && after.jsEventListeners - before.jsEventListeners < 100, JSON.stringify({ before, after }));
+});
+browserTest('se só a versão pequena falhar, mostra-se a grande, na galeria e no cartão', { files: withImages([{ src: 'f/1.svg', alt: 'Obra 1' }, { src: 'f/2.svg', small: 'f/falta.svg', alt: 'Obra 2' }]), routes, expect: [/404/] }, async (page, site) => {
+  await page.open(FILE);
+  await page.until('a imagem grande', () => { const img = document.querySelector('.galeria-mosaico [data-imagem="1"] img'); return img?.getAttribute('src') === 'f/2.svg' && img.naturalWidth; });
+  await page.get('button', 'Ver todas (2)');
+  Object.assign(site.changes, withImages([{ src: 'f/1.svg', small: 'f/falta.svg', alt: 'Obra 1' }]));
+  await page.open('#/pesquisar?q=canalizador');
+  await page.until('a imagem grande no cartão', () => document.querySelector('.galeria-capa > img')?.getAttribute('src') === 'f/1.svg');
+});
+browserTest('um toque duplo em “Fechar” não carrega no que está por baixo', async (page) => {
+  for (const [level, wait, left] of [['?imagem=2', 60, 0], ['?imagem=2', 200, 0], ['?imagens=todas', 60, 0], ['?imagens=todas', 200, 0], ['?imagens=todas&imagem=2', 120, 1]]) for (const shared of [true, false]) {
+    if (shared) await page.open(`${FILE}${level}`);
+    else {
+      await page.open(FILE);
+      if (level.includes('todas')) await page.click('button', 'Ver todas (5)');
+      if (level.includes('imagem=2')) await page.click('button', /^Abrir: .*Sif/, level.includes('todas') ? ['dialog', ALL] : undefined);
+      await hash(page, `${FILE}${level}`);
+    }
+    await page.until('a vista abrir', () => { const d = [...document.querySelectorAll('dialog[open]')].at(-1); return d && getComputedStyle(d).opacity === '1'; });
+    const [x, y] = await page.run(() => { const r = [...document.querySelectorAll('dialog[open]')].at(-1).querySelector('[data-fechar]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+    const tap = async () => { for (const type of ['mousePressed', 'mouseReleased']) await page.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
+    await tap();
+    await new Promise((ok) => setTimeout(ok, wait));
+    await tap();
+    await new Promise((ok) => setTimeout(ok, 500));
+    assert.equal(await opened(page), left, `${level}, ${wait} ms, ${shared ? 'partilhado' : 'aberto na página'}`);
+  }
+  // Passado esse instante, o menu abre como sempre.
+  await page.open(FILE);
+  await page.click('button', 'Abrir menu');
+  await page.until('o menu', () => document.querySelectorAll('dialog[open]').length === 1);
+});
+browserTest('no visor, a ilustração fica inteira dentro da moldura', async (page) => {
+  for (const [width, height] of [[844, 390], [1366, 768], [375, 667], [1920, 1080]]) {
+    await page.size(width, height);
+    await page.open(`${FILE}?imagem=1`);
+    const { ratio, inside } = await page.run(() => {
+      const r = document.querySelector('.galeria-imagem svg').getBoundingClientRect(), s = document.querySelector('.galeria-imagem').getBoundingClientRect();
+      return { ratio: r.width / r.height, inside: r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 };
+    });
+    assert.ok(Math.abs(ratio - 1.5) < 0.02 && inside, `${width}×${height}: ${ratio}`);
+  }
+});
+browserTest('uma fotografia ampliada tem nome e percorre-se com as setas a partir de “Reduzir”', { files: withImages([{ src: 'f/1.svg', alt: 'Obra' }, { src: 'f/3.svg', alt: 'Outra' }]), routes }, async (page) => {
+  await page.open(`${FILE}?imagem=1`);
+  await page.until('a fotografia', () => document.querySelector('.galeria-imagem img')?.naturalWidth);
+  await page.click('button', 'Ampliar');
+  await page.hasFocus('Reduzir');
+  await page.get('region', /ampliada/);
+  const at = () => page.run(() => { const s = document.querySelector('.galeria-imagem'); return [s.scrollLeft, s.scrollTop]; });
+  const [x, y] = await at();
+  await page.press('ArrowRight'); await page.press('ArrowDown');
+  await page.waitFor('a fotografia andar', async () => { const [a, b] = await at(); return a > x && b > y; });
+  await count(page, '1/2');
+  await page.click('button', 'Reduzir');
+  assert.equal((await page.all('region', /ampliada/)).length, 0);
+});
+browserTest('a barra da ficha tem uma linha, e o lugar reservado é o real', async (page) => {
+  for (const text of ['normal', 'maior']) for (const [width, height] of [[320, 640], [360, 640], [375, 667], [430, 900], [768, 1024]]) {
+    await page.size(width, height);
+    await page.open('#/');
+    await page.run((t) => localStorage.setItem('farol:prefs', JSON.stringify({ text: t })), text);
+    await page.open(FILE);
+    const { real, kept, lines, over } = await page.run(() => {
+      const bar = document.querySelector('.ficha-barra'), probe = document.body.appendChild(Object.assign(document.createElement('div')));
+      probe.style.height = 'var(--barra)';
+      const kept = probe.offsetHeight; probe.remove();
+      return { real: bar.offsetHeight, kept, lines: new Set([...bar.querySelectorAll('.botao, .botao-icone')].map((b) => Math.round((b.getBoundingClientRect().top + b.getBoundingClientRect().bottom) / 2 / 8))).size, over: document.documentElement.scrollWidth - innerWidth };
+    });
+    assert.ok(lines === 1 && Math.abs(real - kept) <= 1 && over <= 0, JSON.stringify({ text, width, real, kept, lines, over }));
+  }
 });

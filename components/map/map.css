@@ -59,7 +59,7 @@ area-map[aumentado] {
   color: var(--tinta-2);
 }
 .mapa-cor-nome-mar {
-  color: light-dark(color-mix(in oklab, var(--marca), white 38%), color-mix(in oklab, var(--fundo-escuro), white 50%));
+  color: light-dark(color-mix(in oklab, var(--marca), white 14%), color-mix(in oklab, var(--fundo-escuro), white 72%));
 }
 .mapa-cor-zona {
   color: var(--acao);
@@ -133,28 +133,28 @@ area-map[data-arrasta] * {
 .mapa-ponto:focus-visible {
   z-index: 5;
 }
-.mapa-ponto.mapa-pequeno {
-  z-index: 0;
-  min-width: 0;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
+/* Vários resultados: um círculo cheio com o total. Não se confunde com um preço. */
+.mapa-ponto.mapa-conta {
+  z-index: 2;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--e-2);
+  border: 2px solid var(--mapa-caixa);
+  border-radius: 18px;
+  background: var(--acao);
+  color: var(--sobre-acao);
 }
-.mapa-pequeno > span {
-  display: none;
+.mapa-ponto.mapa-conta::after {
+  inset: -6px;
 }
-.mapa-pequeno::after {
-  inset: 6px;
-  border: 2px solid var(--superficie);
-  border-radius: 50%;
+.mapa-ponto.mapa-conta:hover {
+  z-index: 4;
+}
+.mapa-ponto.mapa-conta.mapa-aceso {
+  z-index: 3;
+  border-color: var(--mapa-caixa);
   background: var(--escolha);
-  box-shadow: 0 1px 4px rgb(8 28 31/.35);
-}
-.mapa-pequeno:hover {
-  scale: 1.35;
+  color: var(--sobre-escolha);
 }
 .mapa-marca {
   min-width: 0;
@@ -185,7 +185,7 @@ area-map[data-arrasta] * {
   outline-offset: 2px;
 }
 .mapa-cartao.mapa-cartao-fundo {
-  inset: auto 0 calc(var(--mapa-baixo) + var(--e-3));
+  inset: auto 0 calc(var(--mapa-baixo) + var(--mapa-pe, 28px)); /* Acima da fonte dos limites, que tem de se ler sempre. */
   width: min(420px, calc(100% - 2 * var(--e-3)));
   margin-inline: auto;
 }
@@ -299,6 +299,33 @@ area-map[data-arrasta] * {
   right: 42px;
 }
 
+/* Ecrã pequeno: o cartão mais baixo que se consegue, para o ponto continuar à vista. */
+@media (max-width: 34.99em) and (max-height: 42em), (max-height: 31em) {
+  .mapa-cartao-fundo .cartao-mapa {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .mapa-cartao-fundo .cartao-mapa-imagem {
+    min-height: 88px;
+  }
+  .mapa-cartao-fundo .cartao-mapa-corpo {
+    gap: 0;
+    padding: var(--e-2) var(--e-3);
+  }
+  /* No fim, onde os botões do canto não chegam. */
+  .mapa-cartao-fundo .cartao-mapa-detalhe {
+    order: 1;
+  }
+}
+
+@media (max-height: 31em) {
+  .mapa-cartao-fundo .cartao-mapa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mapa-cartao-fundo .cartao-mapa-imagem {
+    display: none;
+  }
+}
+
 /* Botões e legenda */
 .mapa-botoes {
   position: absolute;
@@ -307,6 +334,21 @@ area-map[data-arrasta] * {
   right: var(--e-3);
   display: grid;
   gap: var(--e-2);
+}
+.mapa-rumo-caixa {
+  position: relative;
+}
+.mapa-rumo {
+  position: absolute;
+  top: 0;
+  right: calc(100% + var(--e-2));
+  display: flex;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgb(8 28 31/.18), 0 3px 10px rgb(8 28 31/.14);
+}
+.mapa-rumo[hidden] {
+  display: none;
 }
 .mapa-zoom {
   display: grid;
@@ -326,19 +368,23 @@ area-map[data-arrasta] * {
   color: var(--tinta);
   box-shadow: 0 1px 2px rgb(8 28 31/.18), 0 3px 10px rgb(8 28 31/.14);
 }
-.mapa-zoom .mapa-botao {
+:is(.mapa-zoom, .mapa-rumo) .mapa-botao {
   border-radius: 0;
   box-shadow: none;
 }
 .mapa-zoom .mapa-botao + .mapa-botao {
   border-top: 1px solid var(--linha);
 }
-.mapa-zoom .mapa-botao:focus-visible {
+:is(.mapa-zoom, .mapa-rumo) .mapa-botao:focus-visible {
   outline-offset: -4px;
   border-radius: 22px;
 }
 .mapa-botao:hover {
   background: var(--suave);
+}
+.mapa-botao[aria-expanded=true] {
+  background: var(--escolha);
+  color: var(--sobre-escolha);
 }
 .mapa-botao[aria-disabled=true] {
   color: var(--contorno);
@@ -429,9 +475,6 @@ area-map[parado] :is(.mapa-botoes, .mapa-tela) {
   .mapa-botao,
   .mapa-cartao {
     border: 1px solid;
-  }
-  .mapa-pequeno::after {
-    background: CanvasText;
   }
   .mapa-ponto.mapa-aceso {
     forced-color-adjust: none;

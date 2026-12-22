@@ -1,0 +1,20 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	header {
+		# A mesma política com que os testes no navegador correm. Ao ligar um servidor noutro domínio, acrescente connect-src.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+		# Os nomes dos ficheiros não mudam entre versões: o navegador confirma sempre se há uma mais recente.
+		Cache-Control no-cache
+		-Server
+	}
+	file_server
+}

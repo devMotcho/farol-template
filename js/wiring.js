@@ -1,11 +1,11 @@
 // Junta os componentes aos dados, aos textos, aos endereços e ao que fica guardado.
 // Os componentes não conhecem este ficheiro: noutro projeto, é este que se reescreve.
 import { config } from './config.js';
-import { category, data, district, loadData, loadMap, town } from './core/data.js';
+import { category, data, district, loadData, loadMap, loadPlaces, town } from './core/data.js';
 import { euros } from './core/dom.js';
 import { openStatus } from './core/hours.js';
 import { icon } from './core/icons.js';
-import { pointOf, toQuery } from './core/search.js';
+import { normalize, pointOf, toQuery } from './core/search.js';
 import { chat, chatOptions } from './core/chat-session.js';
 import { ratingOf } from './core/reviews.js';
 import { store } from './core/store.js';
@@ -13,7 +13,7 @@ import { THEMES } from './core/theme.js';
 import { MENU, NAMES, to } from './routes.js';
 import { categoryGrid } from '../components/category-card/category-card.js';
 import { coverOf } from '../components/gallery/gallery.js';
-import { specialtyScene } from '../components/illustration/illustration.js';
+import { sceneSet } from '../components/illustration/illustration.js';
 import * as card from '../components/listing-card/listing-card.js';
 import { mapCard } from '../components/map/map-card.js';
 
@@ -37,8 +37,16 @@ export const placeOf = (l) => [...new Set([town(l.town)?.name, district(l.distri
 const priceOf = (l) => (l.priceFrom === null || !Number.isFinite(Number(l.priceFrom ?? NaN)) ? null : { before: 'desde', value: euros(Number(l.priceFrom)) });
 /** “desde 35 €”, ou nada se o preço não for um número. */
 export const priceTag = (l) => card.priceTag(priceOf(l));
+/**
+ * As ilustrações de um prestador, para a galeria. A primeira é a capa e roda entre os da mesma especialidade, pela ordem dos dados:
+ * cada um mantém a sua, e juntar outro no fim não muda as anteriores.
+ */
+export function scenesOf(l) {
+  const { listings, taxonomy } = data, place = listings.filter((x) => x.specialty === l.specialty).findIndex((x) => x.id === l.id);
+  return sceneSet(l.specialty, l.category, taxonomy.specialties.find((s) => s.id === l.specialty)?.name, Math.max(place, 0));
+}
 /** A imagem que representa um prestador em cartões, pedido e comparação: a primeira da galeria. */
-export const pictureOf = (l) => coverOf(l.images?.[0], specialtyScene(l.specialty, l.category));
+export const pictureOf = (l) => { const [scene] = scenesOf(l); return coverOf(l.images?.[0] ?? scene, scene?.html); };
 const modeName = (m) => config.modes[m]?.name ?? m;
 /** Formas de atendimento em texto corrido: “Ao domicílio, online”. */
 const modeText = (l) => [l.modes ?? []].flat().map((m, i) => (i ? modeName(m).toLowerCase() : modeName(m))).join(', ');
@@ -46,7 +54,7 @@ const contactAction = (l) => ({ label: contact.action, href: to.contact(l.id), h
 const saveOf = (l) => ({ id: l.id, name: l.name, active: store.saved().includes(l.id), toggle: () => store.toggleSaved(l.id), link: { label: 'Ver guardados e comparar', href: to.saved() } });
 /** Um registo de data/listings.json, pronto para <listing-card>. */
 export function cardOf(l) {
-  const place = [placeOf(l), Number.isFinite(l.distance) && `cerca de ${Math.round(l.distance)} km`].filter(Boolean).join(' · ');
+  const place = [placeOf(l), Number.isFinite(l.distance) && (l.from ? `a ${Math.max(1, Math.round(l.distance))} km ${l.from}` : `cerca de ${Math.round(l.distance)} km`)].filter(Boolean).join(' · ');
   return {
     id: l.id, name: l.name, summary: l.summary, href: to.listing(l.id),
     image: pictureOf(l) || icon(category(l.category)?.icon),
@@ -97,9 +105,28 @@ export const categoryLinks = (categories, countOf) => categoryGrid(categories.ma
 const choices = () => ({ categories: data.taxonomy.categories, districts: data.taxonomy.districts });
 /** Filtros de sim ou não, ligados a uma só tecla: [nome, texto]. */
 export const FLAGS = [['aberto', 'Aberto agora'], ['perto', 'Perto de mim']];
+/** Sítios que começam pelo que se escreveu: distritos, concelhos e, quando faltam, freguesias. Devolve [{ label, exact, value: { distrito, concelho } }]. */
+export async function suggestPlaces(text, max = 8) {
+  const w = normalize(text), { districts } = data.taxonomy;
+  if (w.length < 2) return [];
+  const item = (name, label, distrito, concelho = '') => ({ label, exact: [name, label].some((x) => normalize(x) === w), value: { distrito, concelho } });
+  const fits = (name) => normalize(name).startsWith(w);
+  const found = [
+    ...districts.map((d) => item(d.name, d.name, d.id)),
+    ...districts.flatMap((d) => d.towns.map((t) => item(t.name, t.name === d.name ? `${t.name} (concelho)` : `${t.name}, ${d.name}`, d.id, t.id))),
+  ].filter((p) => fits(p.label));
+  if (found.length < max) {
+    const homes = new Map(districts.flatMap((d) => d.towns.map((t) => [t.code, [d.id, t.id]]))), { geocoder } = await loadPlaces();
+    // “Izeda” chega para “Izeda, Calvelhe e Paradinha Nova”, se não houver outra.
+    const only = geocoder.exact(text), one = only.length === 1 ? only[0].label : '';
+    found.push(...geocoder.search(text, { max: 40 }).filter((p) => p.kind === 'freguesia' && homes.has(p.town)).map((p) => ({ label: p.label, exact: p.label === one || normalize(p.label) === w, value: item('', '', ...homes.get(p.town)).value })));
+  }
+  return [...new Map(found.map((p) => [p.label, p])).values()].slice(0, max);
+}
 export function startSearchBox(box) {
-  box.options = { ...choices(), flags: FLAGS, labels: { category: words.category[0], ...config.search } };
-  box.addEventListener('procurar', (e) => { location.hash = to.search(toQuery(e.detail)); });
+  box.options = { categories: data.taxonomy.categories, suggest: suggestPlaces, flags: FLAGS, labels: { category: words.category[0], ...config.search } };
+  // Um sítio que não se reconhece segue no texto: a página de resultados explica-o.
+  box.addEventListener('procurar', ({ detail: { onde, ...f } }) => { location.hash = to.search(toQuery(onde ? { ...f, q: `${f.q} em ${onde}`.trim() } : f)); });
 }
 export function startFilterForm(form, value = {}) {
   form.options = { ...choices(), modes: Object.entries(config.modes).map(([id, { name }]) => ({ id, name })), labels: { category: words.category[0] } };

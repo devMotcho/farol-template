@@ -42,7 +42,7 @@ export function normalizeData(raw) {
       summary: text(l.summary), does: texts(l.does), modes: texts(l.modes), keywords: texts(l.keywords),
       priceFrom: price !== null && price >= 0 ? price : null,
       images: pictures(l.images),
-      phone: text(l.phone), email: text(l.email), address: text(l.address),
+      phone: text(l.phone), email: text(l.email), address: l.exact === true ? text(l.address) : '', // Só de quem quis mostrá-la.
       lat: near(at.lat), lng: near(at.lng), exact,
     };
   });

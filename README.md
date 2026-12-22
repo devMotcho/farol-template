@@ -63,6 +63,7 @@ npm test
 - [Arquitetura](docs/ARQUITETURA.md): como o projeto está organizado
 - [Componentes](docs/COMPONENTES.md): lista, regras e como criar um novo
 - [Navegação e movimento](docs/NAVEGACAO.md): como mudam as páginas, com medidas e fontes
+- [Publicar](docs/PUBLICAR.md): o que enviar, Docker e cabeçalhos de segurança
 - [Usabilidade](docs/USABILIDADE.md): princípios e verificação antes de publicar
 - [Temas](docs/TEMAS.md): cores, aparência e ilustrações
 - [Mobile](docs/MOBILE.md): instalação e caminho para as lojas

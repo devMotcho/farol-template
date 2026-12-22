@@ -1,5 +1,5 @@
 // Aumente a versão em cada publicação, mesmo que só mude um texto: quem já visitou o site só recebe a versão completa seguinte.
-const CACHE = 'farol-v15';
+const CACHE = 'farol-v16';
 const FILES = [
   './', // index.html. Pedido assim porque alguns alojamentos redirecionam o nome completo.
   './catalogo.html',
@@ -147,12 +147,16 @@ const FILES = [
   './js/core/geocode.js',
   './js/views/photos.js',
   './js/views/search-map.js',
+];
+// Grandes e só para quem abre um mapa: guardam-se na primeira utilização e, a partir daí, também servem sem rede.
+const LATER = [
   './data/mapa/concelhos.json',
   './data/mapa/localidades.json',
   './data/mapa/vizinhos.json',
 ];
 const ROOT = new URL('./', self.location).pathname;
-const KNOWN = new Set(FILES.map((f) => new URL(f, self.location).pathname));
+const paths = (list) => new Set(list.map((f) => new URL(f, self.location).pathname));
+const KNOWN = paths([...FILES, ...LATER]), FIRST_USE = paths(LATER);
 const LOCAL = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))));
 // A versão nova espera: só entra quando a pessoa aceita ou fecha todos os separadores do site.
@@ -160,10 +164,11 @@ self.addEventListener('message', (e) => { if (e.data === 'atualizar') e.waitUnti
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('farol-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 // Publicado: a cópia guardada, sem esperar pela rede. Em desenvolvimento: a rede, para ver logo o que se editou.
 async function answer(request, key) {
-  const saved = await (await caches.open(CACHE)).match(key);
+  const cache = await caches.open(CACHE), saved = await cache.match(key);
+  const keep = async (fresh) => { if (FIRST_USE.has(key) && fresh.ok) await cache.put(key, fresh.clone()).catch(() => {}); return fresh; }; // Sem espaço, segue sem guardar.
   // Um redirecionamento guardado não serve para abrir uma página.
-  if (!LOCAL) return saved && !saved.redirected ? saved : fetch(request);
-  return fetch(request, { cache: 'no-cache' }).catch(() => saved ?? Response.error());
+  if (!LOCAL) return saved && !saved.redirected ? saved : fetch(request).then(keep);
+  return fetch(request, { cache: 'no-cache' }).then(keep).catch(() => saved ?? Response.error());
 }
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);

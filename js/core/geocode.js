@@ -1,5 +1,5 @@
 // Nome de um sítio → coordenadas, e o inverso. Sem DOM. Os nomes vêm de data/mapa/localidades.json, que só se carrega quando é preciso.
-import { distanceKm, shapeAt } from './geo.js';
+import { distanceKm, shapeAt, shapeNear } from './geo.js';
 export const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const KINDS = ['concelho', 'distrito', 'freguesia']; // Com o mesmo nome, por esta ordem.
 /** Uma letra a mais, a menos, trocada ou fora de ordem. */
@@ -58,12 +58,12 @@ export function createGeocoder({ concelhos = [], freguesias = [] }) {
     },
     /** Só o nome completo, sem aproximar. */
     exact: (text) => present([...(index.get(plain(text)) ?? [])].sort(rank)),
-    /** O concelho de umas coordenadas. Com as formas é certo; sem elas, é o da localidade mais próxima, e di-lo. */
+    /** O concelho de umas coordenadas. Com as formas é certo, ou o mais próximo até 1 km; sem elas, é o da localidade mais próxima, e di-lo. */
     reverse(point, shapes) {
-      const shape = shapes && shapeAt(shapes, point);
+      const shape = shapes && shapeNear(shapes, point);
       if (shapes && !shape) return null;
       const t = shape ? towns.get(shape.id) : [...towns.values()].reduce((best, x) => (!best || distanceKm(point, x) < distanceKm(point, best) ? x : best), null);
-      return t && { kind: 'concelho', name: t.name, label: t.name, town: t.id, district: t.district, lat: t.lat, lng: t.lng, approx: !shape };
+      return t && { kind: 'concelho', name: t.name, label: t.name, town: t.id, district: t.district, lat: t.lat, lng: t.lng, approx: !shape || shape !== shapeAt(shapes, point) };
     },
   };
 }

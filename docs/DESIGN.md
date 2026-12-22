@@ -41,7 +41,7 @@ Os valores ficam em variáveis, em `css/tokens.css`. Um componente não inventa 
 |---|---|
 | Início | Abertura com pesquisa · serviços em carrossel · prestadores em cartões · como funciona, com os factos · rede · app e redes numa só faixa · perguntas e ajuda |
 | Pesquisar | Campo de pesquisa em cima · filtros ativos · resultados com imagem maior e preço junto da ação · filtros ao lado, discretos |
-| Ficha | Voltar · nome, zona, estado e nota · galeria · detalhes em secções curtas, com preço e ação sempre visíveis ao lado · semelhantes. No telemóvel, a galeria vem primeiro |
+| Ficha | Voltar · nome, zona, estado e nota · galeria · detalhes em secções curtas · semelhantes. O preço e a ação ficam ao lado desde o topo, à vista ao abrir. No telemóvel, a galeria vem primeiro e a ação fica numa barra em baixo |
 | Guardados | Lista com seleção e comparação lado a lado |
 | Apoio | Uma tarefa: o formulário. Perguntas e contactos em segundo plano |
 | Assistente | A conversa ao centro, sem distrações |

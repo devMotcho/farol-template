@@ -38,3 +38,7 @@ Lojas disponíveis, só uma disponível e nenhuma.
 
 - O telefone é decorativo e é ignorado por leitores de ecrã.
 - Se usar os distintivos oficiais, siga as regras de cada loja.
+
+## Usar noutro projeto
+
+- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/app-card/`, `components/illustration/`, `components/button/`.

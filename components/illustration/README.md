@@ -17,7 +17,7 @@ Dá identidade e ajuda a reconhecer categorias.
 | `heroScene(classe?)` | função | Rua com farol |
 | `categoryScene(id)` | função | Cena da categoria, ou texto vazio se não existir |
 | `specialtyScene(especialidade, categoria)` | função | Cena da especialidade; se não existir, usa a da categoria |
-| `sceneSet(especialidade, categoria, nome)` | função | Cinco cenas para uma [galeria](../gallery/README.md): `[{ html, alt, caption, group }]`. Sem cenas próprias, só a capa |
+| `sceneSet(especialidade, categoria, nome, primeira?)` | função | Cinco cenas para uma [galeria](../gallery/README.md): `[{ html, alt, caption, group }]`. Sem cenas próprias, só a capa. `primeira` diz qual vem à frente |
 
 ## Exemplo
 

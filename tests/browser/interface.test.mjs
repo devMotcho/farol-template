@@ -78,7 +78,8 @@ browserTest('sem essa definição, há movimento', { before: watchMotion }, asyn
 
 const version = /CACHE\s*=\s*'([^']+)'/.exec(readFileSync(`${ROOT}sw.js`, 'utf8'))[1];
 const controlled = (page) => page.until('o site ficar guardado no dispositivo', () => !!navigator.serviceWorker?.controller);
-browserTest('depois da primeira visita, todo o site abre sem rede', async (page, site) => {
+// O mapa guarda-se só quando se usa: sem rede e sem nunca o ter aberto, a ficha abre sem ele. Ver tests/browser/mapa.test.mjs.
+browserTest('depois da primeira visita, todo o site abre sem rede', { expect: [/\/data\/mapa\//] }, async (page, site) => {
   await page.open();
   await controlled(page);
   assert.deepEqual(await page.run(() => caches.keys()), [version]);

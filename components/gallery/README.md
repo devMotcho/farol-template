@@ -40,11 +40,11 @@ gallery.images = [
 - **Sem imagens:** não mostra nada.
 - **Uma:** ocupa a largura, sem “Ver todas”.
 - **Duas, três, quatro, cinco:** cada número tem a sua disposição, sem lugares vazios.
-- **Mais de cinco:** o mosaico mostra cinco e “Ver todas” diz quantas há.
+- **Mais de cinco:** o mosaico mostra cinco e “Ver todas” diz quantas há. Numa coluna até 52rem, mostra quatro.
 - **Todas as imagens:** por grupos, com índice quando há mais do que um.
 - **Visor:** uma imagem, com contador, setas e legenda.
 - **Ampliada:** só fotografias.
-- **Imagem que não abre:** sai, e as outras ocupam o lugar.
+- **Imagem que não abre:** se falhou só `small`, tenta `src`. Se também falhar, sai, e as outras ocupam o lugar.
 
 ## Usabilidade
 
@@ -53,12 +53,15 @@ gallery.images = [
 - Uma imagem muito alta ou muito larga aparece inteira, em vez de cortada.
 - Fechar sobe um só nível e volta à imagem de onde se partiu.
 - As imagens vizinhas carregam antes, para não se esperar entre elas.
+- “Ver todas” fica por baixo do mosaico. No telemóvel é só um ícone, no canto.
+- Um toque duplo em “Fechar” conta como um: não carrega no que está por baixo.
 - Dois toques ampliam uma fotografia no ponto tocado.
 
 ## Acessibilidade
 
 - As vistas são `<dialog>`: o foco fica lá dentro e Escape fecha.
 - No visor, as setas, Início e Fim do teclado mudam de imagem.
+- Ampliada, a imagem é uma zona com nome e as setas percorrem-na, com o foco em qualquer botão.
 - Há sempre botões, além dos gestos.
 - O número e a descrição da imagem são anunciados.
 - Nas pontas, a seta usa `aria-disabled`, para o foco não se perder.

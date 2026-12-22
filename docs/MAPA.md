@@ -23,6 +23,8 @@ Os limites e pontos foram preparados a partir da **Carta Administrativa Oficial 
 
 ## Coordenadas nos registos
 
+Todos os campos de um prestador estão em [ARQUITETURA.md](ARQUITETURA.md#dados). Aqui ficam só os do mapa.
+
 Cada registo em `data/listings.json` pode ter coordenadas próprias (opcionais):
 
 ```json
@@ -51,7 +53,8 @@ Por omissão, `js/core/geocode.js` trabalha apenas no dispositivo com `data/mapa
 
 O mapa **não tem ruas**. Para pesquisar moradas exatas, ligue um servidor seu em `config.map.endpoint` (`js/config.js`):
 
-- **Pedido:** `POST` com JSON `{ "q": "morada" }` (enviado no corpo, nunca no URL, por ser um dado pessoal).
+- **Pedido:** `POST` com JSON `{ "q": "morada" }`, enviado no corpo.
+- **Privacidade:** o servidor de moradas não a recebe no endereço, mas o que se escreve na pesquisa fica no endereço da página (`q=…`) e, por isso, no histórico do navegador e nas ligações que se partilham. Avise disso se ligar um servidor de moradas.
 - **Resposta:** `{ "results": [{ "name": "…", "lat": 41.806, "lng": -6.757, "exact": true }] }`.
 - Se `endpoint` estiver vazio (omissão) ou falhar, o site continua a funcionar apenas com concelhos e freguesias.
 
@@ -62,7 +65,13 @@ O mapa **não tem ruas**. Para pesquisar moradas exatas, ligue um servidor seu e
 - **Telemóvel deitado.** Lista e mapa ficam lado a lado, porque uma folha não deixava ver o mapa.
 - **“Procurar nesta zona”.** Só aparece depois de a pessoa mover o mapa. O resultado é um filtro que se retira.
 - **Nomes.** O nome de um concelho fica dentro do concelho. Se não couber, só aparece ao ampliar. O de uma capital pode sair, encostado ao seu sítio.
-- **Vários serviços no mesmo sítio.** “2 aqui” abre um cartão com “1 de 2” e setas para escolher.
+- **Grupos.** Os serviços que se tapavam juntam-se num círculo com o total certo. Tocar amplia até se separarem. No mesmo sítio, abre um cartão com “1 de 2” e setas. A soma do que se vê no mapa é sempre o número de resultados.
+- **Voltar.** Zona, ampliação, cartão e altura da folha ficam no histórico do navegador. Voltar da ficha, ou recarregar, repõe tudo.
+- **Pouca altura.** Abaixo de 416 px de altura não há folha: vem o mapa e, a seguir, a lista. O tablet ao alto usa a folha, porque o mapa ao lado ficava estreito e quase vazio.
+
+## Sem rede
+
+Os três ficheiros de `data/mapa/` (cerca de 414 KB) não vão na instalação de todos. O `sw.js` guarda-os na primeira vez que alguém abre um mapa, ou escreve um sítio; a partir daí, funcionam sem rede.
 
 ## Desempenho
 

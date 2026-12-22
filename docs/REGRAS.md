@@ -125,6 +125,7 @@ Regras completas em [MAPA.md](MAPA.md).
 | 49 | A zona escolhida fica ao centro da parte do mapa que se vê. “Procurar nesta zona” só aparece depois de a pessoa mover o mapa | Tapar o mapa com a lista não é uma escolha da pessoa | Pedido | Teste no navegador |
 | 50 | O botão “Lista” ou “Mapa” só existe quando faz falta e nunca tapa ações nem o rodapé | O que tapa uma ação impede-a | Pedido | Teste no navegador |
 | 51 | O nome de um concelho escreve-se dentro dele | Um nome sobre o mar ou sobre Espanha engana | Pedido | Revisão |
+| 52 | No mapa, nenhum resultado fica escondido por outro: os que se tapavam juntam-se num grupo com o total certo | Um prestador sem marca não existe para quem escolhe pelo mapa | Decisão | Teste e teste no navegador |
 
 ## Acrescentar ou mudar uma regra
 

@@ -62,3 +62,7 @@ Vazia, à espera, a responder, completa, interrompida, com falha, a editar a úl
 - Se um botão usado desaparece, o foco passa para a conversa. Durante a resposta, o foco não muda.
 - Botões sem efeito no momento usam `aria-disabled` e mantêm o foco.
 - Com movimento reduzido, o texto entra por frases e os saltos são imediatos.
+
+## Usar noutro projeto
+
+- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/chat/`, `components/reveal/`, `components/panel/`, `components/illustration/`, `components/button/`, `js/core/chat-markdown.js`, `js/core/links.js`.

@@ -13,7 +13,7 @@ const paths = {
   telefone: '<path d="M6 3h3l2 5-2.5 2a12 12 0 0 0 5.5 5.5l2-2.5 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>', correio: '<path d="M3 5h18v14H3zM3 7l9 6 9-6"/>',
   grelha: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.500 7.500v6M7.500 10.500h6"/>', partilhar: '<path d="M12 15V3M7.500 7 12 2.500 16.500 7M8 11H5v10h14V11h-3"/>',
   // Mapa
-  mapa: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/>', lista: '<path d="M4 6h16M4 12h16M4 18h16"/>', menos: '<path d="M5 12h14"/>', enquadrar: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2.5"/>', reduzir: '<path d="M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"/>',
+  mapa: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/>', lista: '<path d="M4 6h16M4 12h16M4 18h16"/>', menos: '<path d="M5 12h14"/>', enquadrar: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2.5"/>', mover: '<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>', reduzir: '<path d="M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"/>',
   // Conversa
   nova: '<path d="M12 5v14M5 12h14"/>', conversas: '<path d="M4 6h16M4 12h16M4 18h9"/>', ampliar: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
   cima: '<path d="m6 14 6-6 6 6"/>', baixo: '<path d="m6 10 6 6 6-6"/>', voltar: '<path d="M20 12H5M11 6l-6 6 6 6"/>', enviar: '<path d="M12 19V5M6 11l6-6 6 6"/>', parar: '<path d="M7 7h10v10H7z" fill="currentColor"/>',

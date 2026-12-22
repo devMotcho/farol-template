@@ -2,7 +2,7 @@ import { cover, galleryScenes } from './gallery-scenes.js';
 import { specialtyScenes } from './specialties.js';
 // Ilustrações originais. As classes usam as cores do tema:
 // a = marca, b = luz, c = claro, d = tom intermédio, l = só linha.
-const wrap = (w, h, body, cls) => `<svg class="ilustracao ${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const wrap = (w, h, body, cls, fit = '') => `<svg class="ilustracao ${cls}" viewBox="0 0 ${w} ${h}"${fit} aria-hidden="true">${body}</svg>`;
 const win = (x, y, on) => `<path class="${on ? 'b' : 'a'}" d="M${x} ${y}h16v22h-16z"/>`;
 
 /** Símbolo do site, com as cores do tema. O ícone da app instalada continua em assets/. */
@@ -32,12 +32,15 @@ export const specialtyScene = (specialty, category) => Object.hasOwn(specialtySc
 /**
  * Cenas para uma galeria: [{ html, alt, caption, group }]. A primeira é o objeto da especialidade, em grande.
  * Sem conjunto próprio, devolve só essa; sem especialidade nem categoria conhecidas, nada.
+ * first: qual vem à frente, para prestadores da mesma especialidade não parecerem iguais.
  */
-export function sceneSet(specialty, category, name = '') {
+export function sceneSet(specialty, category, name = '', first = 0) {
   const object = specialtyScenes[specialty] ?? scenes[category];
   if (!object) return [];
-  const full = (body) => wrap(360, 240, body, 'cena-inteira');
+  const full = (body) => wrap(360, 240, body, 'cena-inteira', ' preserveAspectRatio="xMidYMid slice"');
   const groups = ['O serviço', 'O serviço', 'O serviço', 'Material e local', 'Material e local'];
-  return [[name || 'Símbolo do serviço', cover(object)], ...(galleryScenes[specialty] ?? [])]
+  const set = [[name || 'Símbolo do serviço', cover(object)], ...(galleryScenes[specialty] ?? [])]
     .map(([caption, body], i, all) => ({ html: full(body), alt: `Ilustração: ${caption}`, caption, group: all.length > 1 ? groups[i] : '' }));
+  const [chosen] = set.splice(first % set.length, 1);
+  return [chosen, ...set];
 }

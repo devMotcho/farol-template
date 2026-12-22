@@ -18,6 +18,21 @@ image-gallery {
   .galeria-mosaico {
     overflow: hidden;
   }
+  /* “Ver todas” fica por baixo, na linha da nota: não tapa nenhuma imagem. */
+  .galeria {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--e-4);
+  }
+  .galeria-quadro {
+    display: contents;
+  }
+  .galeria-moldura {
+    grid-column: 1 / -1;
+  }
+}
+.galeria-moldura {
+  container: galeria / inline-size;
 }
 /* Cada lugar tem 3:2. As colunas são calculadas para as linhas baterem certo, sem buracos. */
 .galeria-mosaico > li {
@@ -38,8 +53,13 @@ image-gallery {
   aspect-ratio: auto;
   height: min(22rem, 60vw, max(50vh, 14rem));
 }
-.galeria-mosaico[data-total="1"] :is(img, .cena-inteira) {
+.galeria-mosaico[data-total="1"] img {
   object-fit: contain;
+}
+.galeria-mosaico[data-total="1"] .cena-inteira {
+  width: auto;
+  aspect-ratio: 3 / 2;
+  margin-inline: auto;
 }
 .galeria-mosaico[data-total="2"] {
   grid-template-columns: 1fr 1fr;
@@ -66,6 +86,23 @@ image-gallery {
 /* Com 3:2 ficaria tudo alto de mais: a altura para antes. */
 :is(.galeria-mosaico[data-total="3"], .galeria-mosaico[data-total="4"]) > :not(:first-child) {
   aspect-ratio: 16 / 9;
+}
+/* Numa coluna, cinco lugares ficariam pequenos: uma grande e três ao lado, todas em 3:2. */
+@media (min-width: 40.01em) {
+  @container galeria (max-width: 52rem) {
+    .galeria-mosaico[data-total="5"] {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+    .galeria-mosaico[data-total="5"] > :first-child {
+      grid-row: span 3;
+    }
+    .galeria-mosaico[data-total="5"] > :nth-child(n+5) {
+      display: none;
+    }
+    .galeria-mosaico[data-total="4"] > :not(:first-child) {
+      aspect-ratio: 3 / 2;
+    }
+  }
 }
 .galeria-item {
   position: relative;
@@ -106,21 +143,20 @@ image-gallery {
 }
 .galeria-todas-botao,
 .galeria-quadro > .galeria-conta {
-  position: absolute;
-  bottom: var(--e-4);
   background: var(--superficie);
   color: var(--tinta);
   font-size: var(--t-pequeno);
   font-weight: var(--forte);
 }
 .galeria-todas-botao {
-  right: var(--e-4);
+  grid-column: 2;
+  margin-top: var(--e-2);
   display: inline-flex;
   align-items: center;
   gap: var(--e-2);
   min-height: 44px;
   padding: var(--e-1) var(--e-4) var(--e-1) var(--e-3);
-  border: 1.5px solid transparent;
+  border: 1.5px solid var(--contorno);
   border-radius: var(--raio);
 }
 .galeria-todas-botao:hover {
@@ -135,6 +171,10 @@ image-gallery {
 }
 .galeria-nota {
   margin-top: var(--e-2);
+}
+.galeria > .galeria-nota {
+  grid-area: 2 / 1;
+  align-self: center;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .galeria-item > * {
@@ -167,6 +207,7 @@ image-gallery {
   }
   .galeria-todas-botao,
   .galeria-quadro > .galeria-conta {
+    position: absolute;
     bottom: var(--e-3);
   }
   /* Só o ícone, para não tapar a imagem. O texto fica para leitores de ecrã. */
@@ -175,6 +216,7 @@ image-gallery {
     justify-content: center;
     width: 44px;
     padding: 0;
+    border-color: transparent;
   }
   .galeria-todas-botao span {
     position: absolute;
@@ -188,27 +230,26 @@ image-gallery {
 .galeria-capa {
   display: contents;
 }
-.galeria-capa:has(> img) {
+.galeria-capa:has(> :is(img, .cena-inteira)) {
   place-self: stretch;
   position: relative;
   display: block;
   aspect-ratio: 3 / 2;
 }
-.galeria-capa > img {
+.galeria-capa > :is(img, .cena-inteira) {
   position: absolute;
   inset: 0;
 }
 .galeria-capa > img ~ * {
   display: none;
 }
-:is(.comparar-imagem, .contacto-imagem):has(.galeria-capa > img) {
+:is(.comparar-imagem, .contacto-imagem):has(.galeria-capa > :is(img, .cena-inteira)) {
   padding: 0;
   overflow: hidden;
 }
-/* A mesma altura da ilustração ao lado, para os nomes ficarem alinhados. */
-.comparar-imagem .galeria-capa:has(> img) {
-  aspect-ratio: 5 / 3;
-  max-height: calc(119px + var(--e-3));
+/* Todas do mesmo tamanho e sem cortes, para os nomes ficarem alinhados. */
+.comparar-imagem:has(.galeria-capa) {
+  max-width: 220px;
 }
 
 /* As duas vistas em ecrã inteiro. */
@@ -366,7 +407,7 @@ image-gallery {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  overflow: hidden;
+  container-type: size;
   color-scheme: light dark; /* Uma ilustração mantém as cores que tinha na página. */
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -386,14 +427,14 @@ image-gallery {
   height: auto;
   object-fit: contain;
 }
+/* Sempre 3:2, do tamanho que couber: o desenho não passa da moldura. */
 .galeria-imagem .galeria-desenho {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: min(100cqw, 150cqh, 1080px);
+  height: auto;
+  aspect-ratio: 3 / 2;
 }
-.galeria-imagem svg {
-  max-width: 1080px;
-  margin: auto;
-  background: none;
+.galeria-imagem:not(.ampliada) {
+  overflow: hidden;
 }
 .galeria-imagem.pinca {
   touch-action: auto;

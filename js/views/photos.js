@@ -1,12 +1,10 @@
 // A galeria da ficha: que imagens mostra e como cada nível fica no endereço e no histórico.
 import { announce } from '../core/dom.js';
-import { data } from '../core/data.js';
 import { to } from '../routes.js';
-import { sceneSet } from '../../components/illustration/illustration.js';
+import { scenesOf } from '../wiring.js';
 import { recall, remember } from '../../components/page-transition/page-transition.js';
 
 const EXAMPLES = 'Ilustrações de exemplo. Não mostram trabalhos deste prestador.';
-const scenesOf = (l) => sceneSet(l.specialty, l.category, data.taxonomy.specialties.find((s) => s.id === l.specialty)?.name);
 /** As fotografias do prestador ou, sem elas, as ilustrações da especialidade: { images, note }. */
 export function imagesOf(l) {
   if (!l.images?.length) return { images: scenesOf(l), note: EXAMPLES };

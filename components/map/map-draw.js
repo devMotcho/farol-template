@@ -82,14 +82,16 @@ export function createPainter(canvas, host) {
     const shown = names.filter((n) => (n.kind === 'capital' ? view.zoom > 5.4 : n.kind === 'town' ? view.zoom > 7.4 : view.zoom > 10.7) && Math.abs(n.x - view.x) < w && Math.abs(n.y - view.y) < h);
     const mine = (n) => (n.kind !== 'parish' && chosen.ids.includes(n.ids[0]) ? 1 : 0);
     const items = (chosen.ids.length ? shown.toSorted((a, b) => mine(b) - mine(a)) : shown).map((n) => ({ text: n.text, kind: n.kind, x: (n.x - base.x) * s, y: (n.y - base.y) * s, w: widthOf(n.text, n.kind), h: font.high, home: n.home, more: n.spot && [0, -22, 22].map((d) => [(n.spot.x - n.x) * s, (n.spot.y - n.y) * s + d]) }));
-    // Um nome fica dentro da sua zona. Só o de uma capital pode sair dela, e só encostado ao seu sítio.
+    // Um nome fica dentro da sua zona. Só o de uma capital pode sair dela, e só para o mar.
     const inside = (home, px, py) => { const p = { x: px / s + base.x, y: py / s + base.y }; return home.some((shape) => p.x >= shape.box[0] && p.x <= shape.box[2] && p.y >= shape.box[1] && p.y <= shape.box[3] && inRings(shape.rings, p)); };
     const rate = ({ home, kind, w: wide }, px, py) => {
       if (!home) return 2;
       const ends = [px - wide * .45, px + wide * .45];
-      if (!inside(home, px, py)) return kind === 'capital' ? 1 : 0;
+      const abroad = (x) => inRings(map.land ?? [], { x: x / s + base.x, y: py / s + base.y });
+      if (!inside(home, px, py)) return kind === 'capital' && !inside(map.shapes, px, py) && !abroad(px) ? 1 : 0;
       if (ends.every((e) => inside(home, e, py))) return 2;
-      return ends.every((e) => inside(map.shapes, e, py)) ? 1 : kind === 'capital' ? 1 : 0;
+      if (ends.every((e) => inside(map.shapes, e, py))) return 1;
+      return kind === 'capital' && ![px - wide * .3, px + wide * .3].some(abroad) ? 1 : 0;
     };
     spots = { zoom: view.zoom, x: view.x, y: view.y, avoid, list: placeNames(items, { avoid, gap: view.zoom < 9 ? 5 : 9, shifts: [0, -26, 26, -42, 42], side: 36, rate }) };
     return spots.list;

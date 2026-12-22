@@ -5,7 +5,7 @@ import { browserTest, cards, RESULTS, save } from './lib/page.mjs';
 browserTest('procurar por texto e zona a partir do início', async (page) => {
   await page.open();
   await page.fill('searchbox', 'O que procura?', 'canalizador');
-  await page.choose('Onde?', 'Lisboa');
+  await page.fill('combobox', 'Onde?', 'Lisboa');
   await page.click('button', 'Procurar');
   await page.arrive('Que serviço procura?');
   await page.get('region', '1 resultado');

@@ -14,7 +14,7 @@ export const MODES = Object.fromEntries(Object.entries(config.modes).map(([id, m
 const MODE_WORDS = Object.fromEntries(Object.entries(config.modes).flatMap(([id, m]) => m.words.map((w) => [normalize(w), id])));
 /** Como se escreve um atendimento numa pesquisa: o nome, se for reconhecido, ou a primeira palavra. */
 const modeQuery = (id) => (tokens(MODES[id]).some((w) => Object.hasOwn(MODE_WORDS, w)) ? MODES[id] : config.modes[id].words[0]);
-const SMALL = new Set('a o as os um uma uns umas de do da dos das em no na nos nas num numa para por pelo pela com sem e ou ao aos que me mim meu minha meus minhas preciso procuro quero queria gostava gostaria necessito busco encontrar alguem perto ola servico servicos prestador prestadores quem qual quais quando onde como quero ha existe existem tem teem ter pode podem posso poderia sabe sabem saber conhece conhecem recomenda recomendam indica indicam sugere sugerem ajudar ajude ajudem faz fazem fazer da dao de deem bom boa bons boas melhor melhores algum alguma alguns algumas isto isso este esta eu voce voces se sao ser favor obrigado obrigada'.split(' '));
+const SMALL = new Set('a o as os um uma uns umas de do da dos das em no na nos nas num numa para por pelo pela com sem e ou ao aos que me mim meu minha meus minhas preciso procuro quero queria gostava gostaria necessito busco encontrar alguem perto ola servico servicos prestador prestadores quem qual quais quando onde como quero ha existe existem tem teem ter pode podem posso poderia sabe sabem saber conhece conhecem recomenda recomendam indica indicam sugere sugerem ajudar ajude ajudem faz fazem fazer da dao de deem bom boa bons boas melhor melhores algum alguma alguns algumas isto isso este esta eu voce voces se sao ser favor obrigado obrigada nao tenho'.split(' '));
 
 export function fromQuery(query = '') {
   const params = new URLSearchParams(query);
@@ -52,7 +52,7 @@ function stem(w) {
   if (/...es(es|as?)$/.test(w)) return stem(w.replace(/(es|as?)$/, '')); // ingleses, inglesa → inglês
   if (/.[aeou]is$/.test(w) && w.length > 4) return w.replace(/is$/, 'l'); // animais → animal
   if (/ns$/.test(w)) return w.replace(/ns$/, 'm');
-  return w.replace(/s$/, '').replace(/(..)e$/, '$1').replace(/(or|eir|ari|graf|ic)[ao]$/, '$1');
+  return w.replace(/s$/, '').replace(/(..)e$/, '$1').replace(/(or|eir|ari|graf|ic|...ad|...id)[ao]$/, '$1'); // avariada → avariad, como avariado
 }
 const hasRun = (list, run) => list.some((_, i) => run.every((w, n) => list[i + n] === w));
 
@@ -134,7 +134,9 @@ export function searchListings(listings, filters, taxonomy, { now = new Date(), 
     const fields = fieldsOf(l, cats.get(l.category), towns.get(l.town), districts.get(l.district), trades.get(l.specialty));
     // "Padaria Lisboa" é um nome, mesmo que a padaria fique no Porto.
     const named = words.length + places.length > 0 && hasRun(fields[0], typed);
-    return { l, named, scores: words.map((w) => score(w, fields)) };
+    // "sem luz" é um problema de eletricidade, e não alguém que se chama Luz.
+    const problem = (trades.get(l.specialty)?.keywords ?? []).map(tokens).some((k) => k.length > 1 && hasRun(typed, k));
+    return { l, named, problem, scores: words.map((w) => score(w, fields)) };
   });
   // O início de uma palavra só conta enquanto não houver a palavra certa: "casa" não é "casamento".
   const least = words.map((_, i) => (items.some((x) => x.scores[i] >= 10) ? 10 : 1));
@@ -148,7 +150,7 @@ export function searchListings(listings, filters, taxonomy, { now = new Date(), 
     (!filters.modo || x.l.modes?.includes(filters.modo)) &&
     (!area || inArea(x.l)) &&
     (!filters.aberto || isOpen(x.l, now)));
-  const rank = (x) => (x.named ? 1000 : 0) + x.scores.reduce((a, b) => a + b, 0);
+  const rank = (x) => (x.named ? 1000 : 0) + (x.problem ? 5 : 0) + x.scores.reduce((a, b) => a + b, 0);
   const result = found.sort((a, b) => rank(b) - rank(a)).map((x) => x.l);
   // Sem preço ou sem localização, fica no fim.
   const last = (v) => (Number.isFinite(v) ? v : Number.MAX_VALUE);
@@ -167,6 +169,8 @@ export function searchListings(listings, filters, taxonomy, { now = new Date(), 
 
 /** "no Porto", "em Lisboa". Serve para distritos e concelhos. */
 export const inZone = (zone) => `${zone.prep || 'em'} ${zone.name}`;
+/** "do Porto", "de Lisboa". */
+export const ofZone = (zone) => `${zone.prep ? zone.prep.replace(/^n/, 'd') : 'de'} ${zone.name}`;
 /** Filtros ligados, com o nome que se mostra. O texto escrito e a ordem não contam. Função pura. */
 export function activeFilters(filters, taxonomy) {
   const home = taxonomy.districts.find((d) => d.id === filters.distrito);
@@ -188,7 +192,7 @@ const quoted = (words) => new Intl.ListFormat('pt', { type: 'conjunction' }).for
  * Sem resultados certos, procura os mais próximos: retira o mínimo do pedido, começando pelo que menos importa.
  * Devolve null se houver resultados certos; senão { items, filters, ignored: [{ kind, text, where? }] }.
  * filters abre exatamente estes resultados. kind: palavras, assunto, aberto, mapa, concelho, zona, modo ou cat.
- * Fora da zona do mapa, vêm primeiro os mais próximos dela.
+ * Fora da zona do mapa, vêm primeiro os mais próximos dela. Fora do concelho ou distrito pedido também, e cada um traz { distance, from }: “a 45 km de Mirandela”.
  */
 export function nearest(listings, filters, taxonomy, options = {}) {
   const run = (f) => searchListings(listings, f, taxonomy, options);
@@ -201,6 +205,15 @@ export function nearest(listings, filters, taxonomy, options = {}) {
   const words = asked.words.map((text, i) => ({ text, i, strength: strength(text) }));
   let known = words.filter((w) => w.strength).sort((a, b) => b.strength - a.strength || a.i - b.i).slice(0, MOST_WORDS);
   let cat = filters.cat;
+  /** O ponto de um concelho, ou o da sede de um distrito. */
+  const middleOf = (z) => {
+    const d = districts.get(z.distrito ?? z.id), own = z.concelho ? townOf(z.concelho) : d ? d.towns.find((t) => t.name === d.name) ?? d.towns[0] : z;
+    return own && isPoint(own) ? own : null;
+  };
+  const beside = (found, middle, name, sort) => {
+    const list = found.map((l) => { const p = pointOf(l, taxonomy); return p ? { ...l, distance: distanceKm(middle, p), from: name } : l; });
+    return sort ? list.sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity)) : list;
+  };
   const subject = words.length > 0 && !known.length;
   if (subject) {
     cat = relatedCategory(asked.words, taxonomy)?.id;
@@ -217,13 +230,14 @@ export function nearest(listings, filters, taxonomy, options = {}) {
   }
   for (const { dropped, open, area, mode, service, wide } of ways.sort((a, b) => a.cost - b.cost)) {
     const kept = known.filter((w) => !dropped.includes(w)).sort((a, b) => a.i - b.i).map((w) => w.text);
-    const places = area === 4.5 ? [] : asked.places.map((p) => (area ? districts.get(p.distrito) : p).name);
+    const places = area === 4.5 ? [] : asked.places.map((p) => (area ? districts.get(p.distrito) : p)).map((p) => (p.common ? inZone(p) : p.name)); // Só com “em” é que Paredes continua a ser um sítio.
     const q = [...kept, ...places, ...(asked.modo && !mode ? [modeQuery(asked.modo)] : [])].join(' ');
     const f = { ...filters, q, cat: service ? '' : cat, ...(area && { concelho: '' }), ...(area === 4.5 && { distrito: '' }), ...(mode && { modo: '' }), ...(open && { aberto: '', ordem: 'abre' }), ...(wide && { zona: '' }) };
     const found = run(f);
     if (!found.length) continue;
     const from = wide && !filters.ordem && !open && centreOf(map), away = (l) => { const p = pointOf(l, taxonomy); return p ? distanceKm(from, p) : Infinity; };
-    const items = from ? found.map((l) => [away(l), l]).sort((a, b) => a[0] - b[0]).map(([, l]) => l) : found;
+    const target = townOf(filters.concelho) ?? districts.get(filters.distrito) ?? (asked.places.length === 1 ? asked.places[0] : null), middle = area && target && !(filters.perto && options.origin) && middleOf(target);
+    const items = from ? found.map((l) => [away(l), l]).sort((a, b) => a[0] - b[0]).map(([, l]) => l) : middle ? beside(found, middle, ofZone(target), !filters.ordem && !open) : found;
     const lost = words.filter((w) => !kept.includes(w.text)).map((w) => w.text);
     const zones = [townOf(filters.concelho) ?? districts.get(filters.distrito), ...asked.places].filter(Boolean).map(inZone);
     const ignored = [

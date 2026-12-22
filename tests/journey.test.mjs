@@ -11,7 +11,8 @@ const { config } = await import('../js/config.js');
 const { checkRequest } = await import('../components/support-form/support-form.js');
 const { compare } = await import('../components/compare/compare.js');
 const { compareData } = await import('../js/views/saved.js');
-const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+/** Dados fixos: a lógica não depende do que o negócio puser em data/. */
+const load = (f) => JSON.parse(readFileSync(new URL(`./dados/${f}.json`, import.meta.url)));
 const listings = load('listings'), tax = load('taxonomy');
 /** Hora de Lisboa. Em dezembro coincide com UTC; 21 de dezembro de 2026 é segunda-feira. */
 const at = (day, time) => new Date(`2026-12-${day}T${time}:00Z`);
@@ -35,7 +36,7 @@ test('a pesquisa proposta dá exatamente os aproximados mostrados', () => {
   for (const q of ['q=festa de anos', 'q=canalizador em Braga', 'q=guitarra&cat=casa', 'cat=animais&distrito=faro', 'q=canalizador online', 'q=guitarra barata&distrito=lisboa', 'q=veterinário em Lisboa']) {
     const r = near(q);
     assert.ok(r.items.length, q);
-    assert.deepEqual(searchListings(listings, r.filters, tax, { now: at(21, '10:00') }).map((l) => l.id), r.items.map((l) => l.id), q);
+    assert.deepEqual(searchListings(listings, r.filters, tax, { now: at(21, '10:00') }).map((l) => l.id).sort(), r.items.map((l) => l.id).sort(), q); // A ordem pode mudar: fora da zona, vêm primeiro os mais próximos.
   }
 });
 test('a causa de não haver resultados é a que se pode resolver', () => {

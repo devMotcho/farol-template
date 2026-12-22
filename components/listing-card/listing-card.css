@@ -183,6 +183,7 @@ listing-card:first-child .servico {
     padding: 0 0 var(--e-6);
   }
   .lista-grelha listing-card .servico {
+    --cima: 0px;
     border: 0;
   }
   .lista-grelha .servico-imagem {

@@ -42,3 +42,7 @@ Aberto e fechado. Em ecrã largo há sempre um aberto, com uma seta para a respo
 - Cada botão indica se está aberto com `aria-expanded`.
 - Em ecrã largo, o facto aberto tem `aria-disabled`, porque não se pode fechar.
 - As perguntas são títulos, fáceis de percorrer com leitor de ecrã.
+
+## Usar noutro projeto
+
+- **Copie:** a [base](../../docs/COMPONENTES.md#a-base) e `components/fact-explorer/`, `components/reveal/`, `components/button/`.
